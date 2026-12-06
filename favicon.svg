@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1c1c22"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <clipPath id="badge">
+      <rect x="0" y="0" width="64" height="64" rx="14"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#badge)">
+    <rect width="64" height="64" fill="url(#bg)"/>
+    <rect x="0" y="58" width="64" height="6" fill="#ED2B17"/>
+    <path
+      d="M615 507H475Q467 621 322 621Q264 621 230.0 596.5Q196 572 196 531Q196 491 225.0 471.5Q254 452 334 436L448 414Q549 394 595.0 346.5Q641 299 641 213Q641 102 562.0 39.5Q483 -23 342 -23Q202 -23 124.5 39.0Q47 101 40 218H186Q190 159 232.0 128.0Q274 97 350 97Q418 97 457.5 123.0Q497 149 497 195Q497 239 466.0 263.0Q435 287 360 301L258 321Q147 342 100.0 387.0Q53 432 53 517Q53 624 125.5 682.5Q198 741 329 741Q367 741 402.5 736.0Q438 731 478.0 715.5Q518 700 547.0 675.5Q576 651 595.5 607.5Q615 564 615 507Z"
+      transform="translate(8.85, 48.53) scale(0.068, -0.053)"
+      fill="#ED2B17"
+      stroke="#ED2B17"
+      stroke-width="18"
+      stroke-linejoin="miter"
+      paint-order="stroke fill"
+    />
+  </g>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+</svg>
