@@ -36,6 +36,8 @@
   <meta name="twitter:image" content="https://leonvelazquez.github.io/supra-seguridad-industrial/og-image.jpg" />
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js" defer></script>
   <style>
     :root {
       --supra-bg: #09090b;
@@ -154,9 +156,9 @@
       <nav class="hidden md:flex items-center gap-6 text-sm text-[#d4d4d8]">
         <a href="#configurador" class="hover:text-white smooth-color no-underline">A la medida</a>
         <a href="#catalogo" class="hover:text-white smooth-color no-underline">Catálogo</a>
-        <a href="#pruebas" class="hover:text-white smooth-color no-underline">Pruebas reales</a>
-        <a href="#linea-ejecutiva" class="hover:text-white smooth-color no-underline">Línea ejecutiva</a>
-        <a href="#cotizar" class="hover:text-white smooth-color no-underline">Distribuidores</a>
+        <a href="#pruebas" class="hover:text-white smooth-color no-underline">Normativa y pruebas</a>
+        <a href="#linea-ejecutiva" class="hover:text-white smooth-color no-underline">Dotación corporativa</a>
+        <a href="#cotizar" class="hover:text-white smooth-color no-underline">Cotizar (RFQ)</a>
       </nav>
 
       <button id="open-cart-btn" type="button" class="text-sm font-medium text-white hover:text-[#ed2b17] smooth-color flex items-center gap-2 cursor-pointer bg-transparent border-0 p-0">
@@ -285,17 +287,17 @@
             <span id="cfg-norm" class="text-[#d4d4d8] sm:text-right">NOM-113-STPS-2009 (14,000 V a 60 Hz · 200 J · 15 kN)</span>
           </div>
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
-            <span class="text-[#a1a1aa]">Cobertura y entrega</span>
-            <span id="cfg-lead" class="text-[#d4d4d8] sm:text-right">Envío nacional directo desde fábrica</span>
+            <span class="text-[#a1a1aa]">Modalidad y MOQ</span>
+            <span id="cfg-lead" class="text-[#d4d4d8] sm:text-right">Surtido estándar de fábrica · Entrega nacional desde León</span>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
           <button id="cfg-download-btn" type="button" class="text-sm font-medium text-[#d4d4d8] hover:text-white underline cursor-pointer bg-transparent border-0 p-0 smooth-color">
-            Descargar ficha de configuración (.txt)
+            Descargar especificación técnica (PDF)
           </button>
           <button id="cfg-add-btn" type="button" class="btn-supra px-6 py-3 rounded text-sm font-semibold cursor-pointer border-0">
-            Agregar configuración a pedido
+            Agregar configuración a RFQ
           </button>
         </div>
       </div>
@@ -336,7 +338,7 @@
           <input
             id="catalog-search"
             type="search"
-            placeholder="Buscar por modelo (Panther, Covel, Work Master), industria o protección..."
+            placeholder="Buscar por modelo (Panther, DOVEL-PUTPU, Work Master), industria o protección..."
             class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#121215] text-white placeholder:text-[#71717a] text-sm focus:outline-none focus:border-[#dc1e25] smooth-color"
           />
         </div>
@@ -370,68 +372,150 @@
     <div id="catalog-mobile-list" class="md:hidden border border-white/10 rounded-lg bg-[#121215] divide-y divide-white/10"></div>
   </section>
 
-  <!-- Real Resistance Tests Section (3 real MP4 videos of Modelo Panther) -->
+  <!-- Normative, Metrological Evidence & Secondary Field Demonstrations -->
   <section id="pruebas" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 border-t border-white/10">
-    <div class="max-w-2xl mb-10">
-      <h2 class="section-title text-white">Resistencia probada en video y respaldada por NOM-113-STPS</h2>
+    <div class="max-w-3xl mb-10">
+      <h2 class="section-title text-white">Respaldo normativo, metrológico y pruebas de campo</h2>
       <p class="mt-2 text-[#a1a1aa]">
-        Demostraciones reales con el Modelo Panther y casco de policarbonato. Cada lote industrial se entrega alineado a pruebas de laboratorio de impacto (200 J), compresión (15 kN) y rigidez dieléctrica (14,000 V a 60 Hz).
+        Para comités de EH&amp;S, licitaciones y homologación de proveedores, priorizamos evidencia verificable bajo NOM-113-STPS-2009 y nuestro Sistema de Gestión de Calidad ISO 9001:2015.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <figure class="bg-[#121215] border border-white/10 rounded-lg overflow-hidden flex flex-col">
-        <video
-          src="test_auto.mp4"
-          poster="poster_auto.jpg"
-          controls
-          muted
-          playsinline
-          preload="metadata"
-          class="w-full aspect-[9/14] object-cover bg-black"
-        ></video>
-        <figcaption class="p-4 border-t border-white/10 space-y-1">
-          <div class="font-semibold text-white text-sm">Compresión con vehículo real</div>
-          <p class="text-xs text-[#a1a1aa]">Paso directo de llanta delantera sobre puntera de policarbonato del Modelo Panther sin deformación estructural.</p>
-        </figcaption>
-      </figure>
+    <!-- Primary Block: Metrological & Normative Evidence -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-14">
+      <div class="lg:col-span-7 bg-[#121215] border border-white/15 rounded-lg p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-[#ed2b17] font-semibold">Rigor metrológico · NOM-113-STPS-2009</p>
+            <h3 class="text-base font-bold text-white mt-0.5">Parámetros de ensayo por lote industrial</h3>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded bg-white/5 border border-white/10 text-[#d4d4d8]">Expediente EH&amp;S</span>
+        </div>
 
-      <figure class="bg-[#121215] border border-white/10 rounded-lg overflow-hidden flex flex-col">
-        <video
-          src="test_tabique.mp4"
-          poster="poster_tabique.jpg"
-          controls
-          muted
-          playsinline
-          preload="metadata"
-          class="w-full aspect-[9/14] object-cover bg-black"
-        ></video>
-        <figcaption class="p-4 border-t border-white/10 space-y-1">
-          <div class="font-semibold text-white text-sm">Impacto con marro sobre tabique</div>
-          <p class="text-xs text-[#a1a1aa]">Fractura de tabique rojo directamente sobre el casco protector manteniendo intacto el pie del operario.</p>
-        </figcaption>
-      </figure>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded bg-[#09090b] border border-white/10">
+            <div class="text-xs text-[#a1a1aa]">Impacto calibrado</div>
+            <div class="text-xl font-extrabold text-white mt-1">200 J</div>
+            <div class="text-xs text-[#a1a1aa] mt-1">Caída libre normalizada (Tipo II)</div>
+          </div>
+          <div class="p-4 rounded bg-[#09090b] border border-white/10">
+            <div class="text-xs text-[#a1a1aa]">Compresión estática</div>
+            <div class="text-xl font-extrabold text-white mt-1">15 kN</div>
+            <div class="text-xs text-[#a1a1aa] mt-1">Resistencia estructural en puntera</div>
+          </div>
+          <div class="p-4 rounded bg-[#09090b] border border-white/10">
+            <div class="text-xs text-[#a1a1aa]">Rigidez dieléctrica</div>
+            <div class="text-xl font-extrabold text-white mt-1">14,000 V</div>
+            <div class="text-xs text-[#a1a1aa] mt-1">A 60 Hz en modelos Tipo III</div>
+          </div>
+        </div>
 
-      <figure class="bg-[#121215] border border-white/10 rounded-lg overflow-hidden flex flex-col">
-        <video
-          src="test_block.mp4"
-          poster="poster_block.jpg"
-          controls
-          muted
-          playsinline
-          preload="metadata"
-          class="w-full aspect-[9/14] object-cover bg-black"
-        ></video>
-        <figcaption class="p-4 border-t border-white/10 space-y-1">
-          <div class="font-semibold text-white text-sm">Impacto con marro sobre block sólido</div>
-          <p class="text-xs text-[#a1a1aa]">Ruptura de block de concreto sobre la puntera con absorción de impacto y estabilidad en suela PU/TPU.</p>
-        </figcaption>
-      </figure>
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-white/10">
+          <p class="text-xs text-[#a1a1aa] max-w-md">
+            Los extractos de informe de ensayo de laboratorio acreditado ante la EMA se integran directamente al expediente técnico de cada cotización formal (RFQ).
+          </p>
+          <button id="request-lab-btn" type="button" class="btn-supra px-4 py-2.5 rounded text-xs font-semibold cursor-pointer border-0 shrink-0">
+            Solicitar informes de laboratorio (RFQ)
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-[#121215] border border-white/15 rounded-lg p-6 flex flex-col justify-between space-y-5">
+        <div class="space-y-3">
+          <p class="text-xs uppercase tracking-wider text-[#ed2b17] font-semibold">Trazabilidad de manufactura</p>
+          <h3 class="text-base font-bold text-white">Certificación ISO 9001:2015 vigente</h3>
+          <dl class="divide-y divide-white/10 text-xs pt-1">
+            <div class="py-2.5 flex justify-between gap-3">
+              <dt class="text-[#a1a1aa]">Número de certificado</dt>
+              <dd class="font-semibold text-white text-right">A501QA25-SGC-0805</dd>
+            </div>
+            <div class="py-2.5 flex justify-between gap-3">
+              <dt class="text-[#a1a1aa]">Organismo emisor</dt>
+              <dd class="font-semibold text-white text-right">QAlliance (acreditado EMA)</dd>
+            </div>
+            <div class="py-2.5 flex justify-between gap-3">
+              <dt class="text-[#a1a1aa]">Vigencia</dt>
+              <dd class="font-semibold text-white text-right">02 oct 2025 – 01 oct 2028</dd>
+            </div>
+            <div class="py-2.5 flex justify-between gap-3">
+              <dt class="text-[#a1a1aa]">Planta auditada</dt>
+              <dd class="font-semibold text-white text-right">León, Guanajuato, México</dd>
+            </div>
+          </dl>
+        </div>
+
+        <a
+          href="certificado_iso_9001.jpg"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center w-full px-4 py-2.5 rounded border border-white/20 bg-[#09090b] text-xs font-semibold text-white hover:border-[#ed2b17] smooth-color no-underline"
+        >
+          Ver certificado ISO 9001:2015 en alta resolución
+        </a>
+      </div>
     </div>
 
-    <p class="mt-6 text-xs text-[#a1a1aa]">
-      Nota técnica para comités de EH&amp;S: estas demostraciones ilustran la resistencia estructural del casco y complementan los reportes oficiales de ensayo de laboratorio NOM-113-STPS-2009 entregados en cotización.
-    </p>
+    <!-- Secondary Block: Visual Field Demonstrations -->
+    <div class="border-t border-white/10 pt-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        <div>
+          <h3 class="text-base font-bold text-white">Demostraciones visuales de campo (referencia complementaria)</h3>
+          <p class="text-xs text-[#a1a1aa] mt-1 max-w-2xl">
+            Pruebas visuales reales con el Modelo Panther y casco de policarbonato. Este material es únicamente demostrativo y complementa —no sustituye— los reportes calibrados de laboratorio NOM-113-STPS-2009.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <figure class="bg-[#121215] border border-white/10 rounded-lg overflow-hidden flex flex-col">
+          <video
+            src="test_auto.mp4"
+            poster="poster_auto.jpg"
+            controls
+            muted
+            playsinline
+            preload="metadata"
+            class="w-full aspect-[4/5] object-cover bg-black"
+          ></video>
+          <figcaption class="p-4 border-t border-white/10 space-y-1">
+            <div class="font-semibold text-white text-sm">Prueba de campo: compresión vehicular</div>
+            <p class="text-xs text-[#a1a1aa]">Demostración visual de paso vehicular sobre puntera de policarbonato del Modelo Panther.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="bg-[#121215] border border-white/10 rounded-lg overflow-hidden flex flex-col">
+          <video
+            src="test_tabique.mp4"
+            poster="poster_tabique.jpg"
+            controls
+            muted
+            playsinline
+            preload="metadata"
+            class="w-full aspect-[4/5] object-cover bg-black"
+          ></video>
+          <figcaption class="p-4 border-t border-white/10 space-y-1">
+            <div class="font-semibold text-white text-sm">Prueba de campo: impacto sobre tabique</div>
+            <p class="text-xs text-[#a1a1aa]">Demostración visual de integridad del casco protector frente a fractura de tabique rojo.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="bg-[#121215] border border-white/10 rounded-lg overflow-hidden flex flex-col">
+          <video
+            src="test_block.mp4"
+            poster="poster_block.jpg"
+            controls
+            muted
+            playsinline
+            preload="metadata"
+            class="w-full aspect-[4/5] object-cover bg-black"
+          ></video>
+          <figcaption class="p-4 border-t border-white/10 space-y-1">
+            <div class="font-semibold text-white text-sm">Prueba de campo: impacto sobre block</div>
+            <p class="text-xs text-[#a1a1aa]">Demostración visual de estabilidad en suela PU/TPU y casco protector con block sólido.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
 
   <!-- Editorial Craftsmanship & Verified ISO 9001:2015 Section -->
@@ -474,42 +558,54 @@
     </div>
   </section>
 
-  <!-- Prominent Executive & Administrative Line Section (with real SUPRA visual) -->
+  <!-- Corporate Administrative & Office Footwear Section (Explicitly separated from PPE) -->
   <section id="linea-ejecutiva" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 border-t border-white/10">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-6 space-y-5">
-        <h2 class="section-title text-white">Nueva línea ejecutiva para personal administrativo</h2>
+        <div class="inline-flex flex-wrap items-center gap-2 text-xs px-3 py-1.5 rounded bg-white/5 border border-white/15 text-[#d4d4d8]">
+          <span class="font-semibold text-white">Alcance normativo:</span>
+          <span>Línea administrativa de vestir · Consultar versión con puntera para supervisión en áreas mixtas</span>
+        </div>
+
+        <h2 class="section-title text-white">Dotación corporativa para oficinas y personal administrativo</h2>
         <p class="text-[#a1a1aa]">
-          Más que calzado de seguridad, calidad en tus pies. Ampliamos nuestra nueva línea de producción en León para cubrir también la dotación de oficinas, supervisión y dirección dentro de tu misma empresa.
+          Unifica el suministro de calzado corporativo desde la misma planta en León, Guanajuato. Pensada para áreas administrativas, dirección y equipos comerciales fuera de zonas de riesgo mecánico o eléctrico.
         </p>
 
         <div class="divide-y divide-white/10 border-t border-b border-white/10 text-sm">
           <div class="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-            <span class="font-semibold text-white">Dress Shoe cuero elegante</span>
-            <span class="text-[#a1a1aa]">Vestir corporativo para dirección y oficina</span>
+            <span class="font-semibold text-white">Dress Shoe (Piel)</span>
+            <span class="text-[#a1a1aa]">Vestir corporativo para dirección y oficinas</span>
           </div>
           <div class="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-            <span class="font-semibold text-white">Chelsea moda versátil</span>
-            <span class="text-[#a1a1aa]">Piel de alta durabilidad para gerencia y planta</span>
+            <span class="font-semibold text-white">Bota Chelsea (Piel)</span>
+            <span class="text-[#a1a1aa]">Calzado cerrado de alta durabilidad para gerencia</span>
           </div>
           <div class="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-            <span class="font-semibold text-white">Loafer urbano confort</span>
-            <span class="text-[#a1a1aa]">Diseño sobrio para jornadas largas en oficina</span>
+            <span class="font-semibold text-white">Loafer Corporativo</span>
+            <span class="text-[#a1a1aa]">Diseño sobrio para jornadas prolongadas en oficina</span>
           </div>
           <div class="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-            <span class="font-semibold text-white">Sneaker casual urbano</span>
-            <span class="text-[#a1a1aa]">Comodidad ligera para equipos comerciales</span>
+            <span class="font-semibold text-white">Sneaker Corporativo</span>
+            <span class="text-[#a1a1aa]">Comodidad ligera para equipos administrativos y comerciales</span>
           </div>
         </div>
 
-        <div class="pt-3">
+        <div class="pt-3 flex flex-wrap items-center gap-4">
+          <button
+            id="exec-rfq-btn"
+            type="button"
+            class="btn-supra inline-flex items-center justify-center px-6 py-3 rounded text-sm font-semibold cursor-pointer border-0"
+          >
+            Cotizar dotación administrativa (RFQ)
+          </button>
           <a
-            href="https://wa.me/524772169531?text=Hola%20SUPRA%2C%20me%20interesa%20recibir%20el%20cat%C3%A1logo%20de%20la%20nueva%20L%C3%ADnea%20Ejecutiva%20(Dress%20Shoe%2C%20Chelsea%2C%20Loafer%20y%20Sneaker)%20para%20mi%20empresa."
+            href="https://wa.me/524772169531?text=Hola%20SUPRA%2C%20requiero%20informaci%C3%B3n%20sobre%20la%20l%C3%ADnea%20de%20dotaci%C3%B3n%20administrativa%20y%20disponibilidad%20para%20supervisi%C3%B3n."
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-supra inline-flex items-center justify-center px-6 py-3 rounded text-sm font-semibold no-underline"
+            class="text-xs font-medium text-[#a1a1aa] hover:text-white underline smooth-color"
           >
-            Pedir catálogo ejecutivo por WhatsApp
+            Consulta rápida por WhatsApp
           </a>
         </div>
       </div>
@@ -517,43 +613,47 @@
       <div class="lg:col-span-6 overflow-hidden rounded-lg border border-white/10 bg-[#121215]">
         <img
           src="linea_ejecutiva.jpg"
-          alt="Nueva línea ejecutiva y casual SUPRA: Dress Shoe, Sneaker Casual, Chelsea y Loafer Urbano"
+          alt="Línea corporativa administrativa SUPRA: Dress Shoe, Sneaker Corporativo, Bota Chelsea y Loafer"
           class="w-full h-auto object-cover"
         />
       </div>
     </div>
   </section>
 
-  <!-- Corporate Reorder, Plant Trials & National Distributors -->
+  <!-- Formal RFQ, Bulk BOM Upload & National Distributors -->
   <section id="cotizar" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 border-t border-white/10">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
       <div class="lg:col-span-5 space-y-5">
-        <h2 class="section-title text-white">Atención a plantas y red de distribuidores en México</h2>
+        <h2 class="section-title text-white">Solicitud formal de cotización (RFQ) y distribuidores</h2>
         <p class="text-[#a1a1aa]">
-          Atendemos directamente cuentas industriales y fabricación a la medida en toda la República Mexicana, además de alianzas con distribuidores certificados de EPP.
+          Genera un folio de cotización formal con acuse descargable en PDF para tu expediente de compras o licitación. Atendemos plantas en toda la República Mexicana y red de distribuidores de EPP.
         </p>
 
         <div class="py-3 border-t border-b border-white/10 space-y-2 text-sm">
           <div class="flex items-center justify-between gap-4">
-            <span class="text-[#a1a1aa]">WhatsApp directo fábrica (León)</span>
-            <a href="https://wa.me/524772169531?text=Hola%20SUPRA%2C%20me%20interesa%20cotizar%20calzado%20industrial." target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:text-[#ed2b17] smooth-color no-underline">
+            <span class="text-[#a1a1aa]">Asistencia técnica inmediata (WhatsApp)</span>
+            <a href="https://wa.me/524772169531?text=Hola%20SUPRA%2C%20requiero%20asistencia%20t%C3%A9cnica%20para%20una%20cotizaci%C3%B3n%20corporativa." target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:text-[#ed2b17] smooth-color no-underline">
               +52 477 216 9531
             </a>
           </div>
           <div class="flex items-center justify-between gap-4 text-xs">
-            <span class="text-[#a1a1aa]">Instagram oficial</span>
-            <a href="https://www.instagram.com/suprasafety.mx/" target="_blank" rel="noopener noreferrer" class="text-[#d4d4d8] hover:text-white smooth-color no-underline">
-              @suprasafety.mx
-            </a>
+            <span class="text-[#a1a1aa]">Planta y fábrica León, Gto.</span>
+            <span class="text-[#d4d4d8]">Vicente Suárez 105, C.P. 37190</span>
           </div>
         </div>
 
         <div class="pt-1 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <label for="bulk-input" class="text-sm font-semibold text-white">Carga rápida de reorden (SKU, Talla, Pares)</label>
-            <button id="load-sample-btn" type="button" class="text-xs font-medium text-[#ed2b17] hover:underline cursor-pointer bg-transparent border-0 p-0">
-              Cargar ejemplo
-            </button>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="bulk-input" class="text-sm font-semibold text-white">Carga rápida de reorden (BOM)</label>
+            <div class="flex items-center gap-3">
+              <label for="bulk-csv-input" class="text-xs font-medium text-[#d4d4d8] hover:text-white underline cursor-pointer">
+                Importar .csv
+              </label>
+              <input id="bulk-csv-input" type="file" accept=".csv,.txt" class="hidden" />
+              <button id="load-sample-btn" type="button" class="text-xs font-medium text-[#ed2b17] hover:underline cursor-pointer bg-transparent border-0 p-0">
+                Cargar ejemplo
+              </button>
+            </div>
           </div>
           <textarea
             id="bulk-input"
@@ -562,8 +662,8 @@
             class="w-full p-3 rounded border border-white/15 bg-[#121215] text-white placeholder:text-[#71717a] text-sm focus:outline-none focus:border-[#ed2b17] smooth-color"
           ></textarea>
           <div class="flex items-center justify-between gap-3">
-            <span id="bulk-feedback" class="text-xs text-[#a1a1aa]">Compatible con listas de Excel.</span>
-            <button id="parse-bulk-btn" type="button" class="text-sm font-semibold text-white hover:text-[#ed2b17] underline cursor-pointer bg-transparent border-0 p-0 smooth-color">
+            <span id="bulk-feedback" class="text-xs text-[#a1a1aa]">Pega desde Excel o importa un archivo .csv (SKU, Talla, Pares).</span>
+            <button id="parse-bulk-btn" type="button" class="text-sm font-semibold text-white hover:text-[#ed2b17] underline cursor-pointer bg-transparent border-0 p-0 shrink-0 smooth-color">
               Sumar al pedido
             </button>
           </div>
@@ -571,51 +671,106 @@
       </div>
 
       <form id="quote-form" class="lg:col-span-7 bg-[#121215] border border-white/10 rounded-lg p-5 sm:p-8 space-y-5">
-        <div class="flex items-center gap-6 border-b border-white/10 text-sm" role="tablist" aria-label="Tipo de solicitud">
+        <div class="flex items-center gap-5 overflow-x-auto whitespace-nowrap border-b border-white/10 text-sm" role="tablist" aria-label="Tipo de solicitud">
           <button type="button" data-channel="planta" class="channel-tab tab-active pb-2.5 text-[#a1a1aa] hover:text-white smooth-color cursor-pointer bg-transparent border-x-0 border-t-0">
-            Soy planta o empresa
+            Planta o empresa (RFQ)
           </button>
           <button type="button" data-channel="distribuidor" class="channel-tab pb-2.5 text-[#a1a1aa] hover:text-white smooth-color cursor-pointer bg-transparent border-x-0 border-t-0 border-b-2 border-transparent">
-            Quiero ser distribuidor
+            Distribuidor autorizado
+          </button>
+          <button type="button" data-channel="administrativa" class="channel-tab pb-2.5 text-[#a1a1aa] hover:text-white smooth-color cursor-pointer bg-transparent border-x-0 border-t-0 border-b-2 border-transparent">
+            Dotación administrativa
+          </button>
+        </div>
+
+        <!-- Attached BOM / Order Summary Banner -->
+        <div id="rfq-cart-banner" class="hidden items-center justify-between gap-3 px-4 py-3 rounded bg-[#09090b] border border-white/15 text-xs">
+          <div>
+            <span class="font-semibold text-white">Partidas adjuntas a este RFQ:</span>
+            <span id="rfq-cart-summary" class="text-[#d4d4d8] ml-1"></span>
+          </div>
+          <button id="rfq-edit-cart-btn" type="button" class="text-[#ed2b17] font-semibold hover:underline cursor-pointer bg-transparent border-0 p-0 shrink-0">
+            Editar partidas
           </button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label for="q-name" class="block text-xs font-medium text-[#a1a1aa] mb-1.5">Nombre y puesto</label>
+            <label for="q-name" class="block text-xs font-medium text-[#a1a1aa] mb-1.5">Nombre y puesto *</label>
             <input id="q-name" required type="text" placeholder="Ej. Ing. Carlos Garza, Seguridad e Higiene" class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed2b17] smooth-color" />
           </div>
           <div>
-            <label for="q-company" class="block text-xs font-medium text-[#a1a1aa] mb-1.5">Empresa y estado</label>
-            <input id="q-company" required type="text" placeholder="Ej. Planta Monterrey, N.L." class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed2b17] smooth-color" />
+            <label for="q-company" class="block text-xs font-medium text-[#a1a1aa] mb-1.5">Razón social / Planta y estado *</label>
+            <input id="q-company" required type="text" placeholder="Ej. Manufactura del Norte S.A. · Monterrey, N.L." class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed2b17] smooth-color" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label for="q-contact" class="block text-xs font-medium text-[#a1a1aa] mb-1.5">Correo corporativo o WhatsApp</label>
-            <input id="q-contact" required type="text" placeholder="compras@empresa.com / 477..." class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed2b17] smooth-color" />
+            <label for="q-email" class="block text-xs font-medium text-[#a1a1aa] mb-1.5">Correo corporativo *</label>
+            <input id="q-email" required type="email" placeholder="compras@empresa.com" class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed2b17] smooth-color" />
           </div>
+          <div>
+            <label for="q-rfc" class="block text-xs font-medium text-[#a1a1aa] mb-1.5">RFC (opcional para alta fiscal)</label>
+            <input id="q-rfc" type="text" maxlength="13" placeholder="Ej. MNO980101ABC" class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white text-sm uppercase focus:outline-none focus:border-[#ed2b17] smooth-color" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label for="q-volume" class="block text-xs font-medium text-[#a1a1aa] mb-1.5">Volumen estimado</label>
             <select id="q-volume" class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed2b17] smooth-color">
-              <option value="25-100">25 a 100 pares</option>
-              <option value="100-500">100 a 500 pares</option>
-              <option value="500+">Más de 500 pares anuales</option>
+              <option value="25 a 100 pares">25 a 100 pares</option>
+              <option value="100 a 500 pares">100 a 500 pares</option>
+              <option value="Más de 500 pares anuales">Más de 500 pares anuales</option>
+            </select>
+          </div>
+          <div>
+            <label for="q-terms" class="block text-xs font-medium text-[#a1a1aa] mb-1.5">Condición comercial requerida</label>
+            <select id="q-terms" class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed2b17] smooth-color">
+              <option value="Contado / transferencia">Contado / transferencia</option>
+              <option value="Solicitud de crédito 30 días">Solicitud de crédito 30 días (previa alta fiscal)</option>
+              <option value="Solicitud de crédito 60 días">Solicitud de crédito 60 días (previa alta fiscal)</option>
+              <option value="Por definir en cotización">Por definir en cotización</option>
             </select>
           </div>
         </div>
 
         <div>
-          <label for="q-notes" id="q-notes-label" class="block text-xs font-medium text-[#a1a1aa] mb-1.5">Requerimiento técnico o prueba en planta</label>
-          <textarea id="q-notes" rows="3" placeholder="Indica áreas de riesgo, normativa requerida o si necesitas prueba en planta..." class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed2b17] smooth-color"></textarea>
+          <label for="q-notes" id="q-notes-label" class="block text-xs font-medium text-[#a1a1aa] mb-1.5">Requerimiento técnico, informes de laboratorio o prueba en planta</label>
+          <textarea id="q-notes" rows="3" placeholder="Indica áreas de riesgo, normativa NOM-113-STPS requerida, si necesitas informes de laboratorio EMA o prueba en planta..." class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed2b17] smooth-color"></textarea>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <span id="quote-status" class="text-sm text-[#a1a1aa]">Envío directo a WhatsApp de fábrica (+52 477 216 9531).</span>
+          <span id="quote-status" class="text-xs text-[#a1a1aa]">Genera folio único y acuse descargable en PDF para expediente de compras.</span>
           <button id="quote-submit-btn" type="submit" class="btn-supra px-6 py-3 rounded text-sm font-semibold cursor-pointer border-0">
-            Enviar por WhatsApp
+            Generar Solicitud Formal (RFQ)
           </button>
+        </div>
+
+        <!-- Formal RFQ Confirmation Panel (revealed after submit) -->
+        <div id="rfq-result-panel" class="hidden rounded-lg border border-emerald-500/30 bg-[#09090b] p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">Solicitud RFQ generada</p>
+              <p id="rfq-folio-display" class="text-sm font-bold text-white mt-0.5"></p>
+            </div>
+            <span id="rfq-date-display" class="text-xs text-[#a1a1aa]"></span>
+          </div>
+          <p class="text-xs text-[#d4d4d8]">
+            Descarga el acuse formal en PDF para tu expediente interno o compártelo con el equipo comercial de SUPRA para recibir cotización formal con desglose de IVA y vigencia.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button id="rfq-download-pdf-btn" type="button" class="btn-supra px-4 py-2 rounded text-xs font-semibold cursor-pointer border-0">
+              Descargar Acuse RFQ (PDF)
+            </button>
+            <button id="rfq-copy-summary-btn" type="button" class="px-4 py-2 rounded border border-white/20 bg-transparent text-xs font-semibold text-white hover:border-white cursor-pointer smooth-color">
+              Copiar resumen para correo
+            </button>
+            <button id="rfq-whatsapp-btn" type="button" class="text-xs font-medium text-[#a1a1aa] hover:text-white underline cursor-pointer bg-transparent border-0 p-0 smooth-color">
+              Enviar folio por WhatsApp (opcional)
+            </button>
+          </div>
         </div>
       </form>
     </div>
@@ -635,7 +790,7 @@
       <div class="flex flex-wrap items-center gap-4">
         <span>Confort · Protección · Resistencia</span>
         <a href="https://wa.me/524772169531" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#ed2b17] smooth-color no-underline">
-          WhatsApp +52 477 216 9531
+          Asistencia WhatsApp +52 477 216 9531
         </a>
         <a href="https://www.instagram.com/suprasafety.mx/" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#ed2b17] smooth-color no-underline">
           @suprasafety.mx
@@ -667,7 +822,7 @@
       <div id="tds-body" class="text-sm"></div>
       <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
         <button id="download-tds-btn" type="button" class="text-sm font-medium text-[#d4d4d8] hover:text-white underline cursor-pointer bg-transparent border-0 p-0">
-          Descargar ficha técnica (.txt)
+          Descargar ficha técnica (PDF)
         </button>
         <button id="modal-add-btn" type="button" class="btn-supra px-5 py-2.5 rounded text-sm font-semibold cursor-pointer border-0">
           Agregar a pedido
@@ -680,7 +835,10 @@
   <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/75" role="dialog" aria-modal="true" aria-label="Lista de pedido corporativo">
     <div class="bg-[#121215] border-l border-white/15 w-full max-w-md h-full flex flex-col">
       <div class="p-5 border-b border-white/10 flex items-center justify-between">
-        <h3 class="text-base font-bold text-white">Lista de pedido corporativo</h3>
+        <div>
+          <h3 class="text-base font-bold text-white">Lista de pedido corporativo</h3>
+          <p class="text-xs text-[#a1a1aa]">Ajusta tallas y cantidades antes de generar tu RFQ</p>
+        </div>
         <button id="close-cart-btn" type="button" class="text-sm text-[#a1a1aa] hover:text-white cursor-pointer bg-transparent border-0 p-1">
           Cerrar
         </button>
@@ -691,8 +849,11 @@
           <span class="text-[#a1a1aa]">Total acumulado</span>
           <span id="cart-pairs" class="font-semibold text-white">0 pares</span>
         </div>
-        <button id="export-order-btn" type="button" class="btn-supra w-full py-3 rounded text-sm font-semibold cursor-pointer border-0">
-          Enviar pedido por WhatsApp (+52 477 216 9531)
+        <button id="proceed-rfq-btn" type="button" class="btn-supra w-full py-3 rounded text-sm font-semibold cursor-pointer border-0">
+          Continuar a Cotización Formal (RFQ)
+        </button>
+        <button id="export-order-btn" type="button" class="w-full py-2 rounded border border-white/15 bg-transparent text-xs font-medium text-[#d4d4d8] hover:text-white hover:border-white/30 cursor-pointer smooth-color">
+          Asistencia rápida por WhatsApp (+52 477 216 9531)
         </button>
         <p id="cart-feedback" class="text-xs text-center text-[#a1a1aa] min-h-[16px]"></p>
       </div>
@@ -700,13 +861,25 @@
   </div>
 
   <script>
+    const SUPRA_CONFIG = {
+      company: "SUPRA SEGURIDAD INDUSTRIAL S.A. DE C.V.",
+      address: "Vicente Suárez 105, Col. Héroes de Chapultepec, C.P. 37190, León, Gto., México",
+      isoCert: "A501QA25-SGC-0805",
+      isoBody: "QAlliance (acreditado EMA)",
+      isoValidity: "02 oct 2025 al 01 oct 2028",
+      whatsapp: "524772169531",
+      whatsappDisplay: "+52 477 216 9531",
+      rfqEmail: "", // Pendiente de confirmar correo corporativo oficial con SUPRA
+      siteUrl: "https://leonvelazquez.github.io/supra-seguridad-industrial/"
+    };
+
     const PRODUCTS = [
       {
         sku: "SUP-PANTHER",
         name: "Modelo Panther",
         line: "Línea Work Master",
         risk: "dielectrico",
-        protection: "Dieléctrico 14,000 V (60 Hz), impacto 200 J, casco de policarbonato no conductor",
+        protection: "Dieléctrico 14,000 V (60 Hz), impacto 200 J, compresión 15 kN, casco de policarbonato no conductor",
         materials: "Micropiel hidrofugada, agujetas de poliéster, suela doble densidad PU/TPU",
         norms: ["NOM-113-STPS", "ASTM F2413"],
         normDisplay: "NOM-113-STPS-2009 Tipo II + III · ASTM F2413",
@@ -719,7 +892,7 @@
         name: "Modelo DOVEL-PUTPU 100% Dieléctrico",
         line: "Línea Work Master",
         risk: "dielectrico",
-        protection: "100% Dieléctrico (14,000 V), compresión 15 kN, casco de policarbonato",
+        protection: "100% Dieléctrico (14,000 V a 60 Hz), impacto 200 J, compresión 15 kN, casco de policarbonato",
         materials: "Micropiel Nubuck Hidrofugada, plantilla de poliuretano confort antifatiga, suela doble densidad PU/TPU",
         norms: ["NOM-113-STPS", "ASTM F2413"],
         normDisplay: "NOM-113-STPS-2009 Tipo II + III · ASTM F2413",
@@ -732,7 +905,7 @@
         name: "Work Master Nitrilo Rojo",
         line: "Línea Work Master",
         risk: "hidrocarburos",
-        protection: "Resistencia a lubricantes, ácidos, hidrocarburos y alta abrasión",
+        protection: "Resistencia a lubricantes, ácidos, hidrocarburos y alta abrasión · Impacto 200 J / Compresión 15 kN",
         materials: "Piel vacuna flor entera, suela vulcanizada de caucho/nitrilo rojo",
         norms: ["NOM-113-STPS", "ISO 20345"],
         normDisplay: "NOM-113-STPS-2009 Tipo II · ISO 20345",
@@ -745,7 +918,7 @@
         name: "Calzado Industrial Deportivo Ligero",
         line: "Línea Confort",
         risk: "ligero",
-        protection: "Casco de policarbonato ultra ligero, no activa detectores, antifatiga",
+        protection: "Casco de policarbonato ultra ligero (200 J / 15 kN), no activa detectores, antifatiga",
         materials: "Corte técnico ligero, plantilla con memoria elástica, suela antideslizante",
         norms: ["NOM-113-STPS"],
         normDisplay: "NOM-113-STPS-2009 Tipo II",
@@ -768,11 +941,351 @@
       }
     ];
 
+    const SIZE_OPTIONS = ["Corrida", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31"];
+
     let activeRisk = "all";
     let activeNorm = "all";
     let searchQuery = "";
     let currentModalProduct = null;
+    let lastRfqRecord = null;
     const cart = [];
+    let cachedLogoDataUrl = null;
+
+    // Preload official HD logo as optimized dataURL (~230 DPI at 52mm) for lightweight branded PDFs
+    function preloadLogoForPdf() {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        try {
+          const targetW = Math.min(480, img.naturalWidth);
+          const targetH = Math.round((img.naturalHeight / img.naturalWidth) * targetW);
+          const c = document.createElement("canvas");
+          c.width = targetW;
+          c.height = targetH;
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+          cachedLogoDataUrl = c.toDataURL("image/png");
+        } catch (err) {
+          cachedLogoDataUrl = null;
+        }
+      };
+      img.src = "supra_logo_oficial_hd.png";
+    }
+    preloadLogoForPdf();
+
+    function formatDateMx(dateObj) {
+      return dateObj.toLocaleDateString("es-MX", {
+        year: "numeric",
+        month: "short",
+        day: "2-digit"
+      });
+    }
+
+    function generateQrDataUrl(text) {
+      if (typeof window.QRious === "undefined") return null;
+      try {
+        const qr = new window.QRious({
+          value: text,
+          size: 160,
+          background: "#ffffff",
+          foreground: "#09090b"
+        });
+        return qr.toDataURL("image/png");
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function createBrandedPdfShell(docTitle, docCode, qrValue) {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast("Cargando motor PDF, intenta de nuevo en un segundo.");
+        return null;
+      }
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: "mm", format: "letter" });
+      const pageW = doc.internal.pageSize.getWidth();
+      const pageH = doc.internal.pageSize.getHeight();
+      const emitDate = formatDateMx(new Date());
+
+      // Executive dark header banner
+      doc.setFillColor(9, 9, 11);
+      doc.rect(0, 0, pageW, 30, "F");
+      doc.setFillColor(237, 43, 23);
+      doc.rect(0, 30, pageW, 1.5, "F");
+
+      if (cachedLogoDataUrl) {
+        doc.addImage(cachedLogoDataUrl, "PNG", 14, 7, 52, 13);
+      } else {
+        doc.setTextColor(237, 43, 23);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(20);
+        doc.text("SUPRA", 14, 16);
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(7.5);
+        doc.text("SEGURIDAD INDUSTRIAL S.A. DE C.V.", 14, 22);
+      }
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(11);
+      doc.text(docTitle, pageW - 14, 13, { align: "right" });
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      doc.setTextColor(200, 200, 205);
+      doc.text(`Código: ${docCode}  |  Emisión: ${emitDate}`, pageW - 14, 20, { align: "right" });
+
+      // Corporate & ISO 9001 metadata strip + QR
+      doc.setFillColor(246, 246, 248);
+      doc.rect(14, 36, pageW - 28, 24, "F");
+      doc.setDrawColor(220, 220, 225);
+      doc.rect(14, 36, pageW - 28, 24, "S");
+
+      doc.setTextColor(20, 20, 24);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8.5);
+      doc.text(SUPRA_CONFIG.company, 18, 42);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.8);
+      doc.setTextColor(80, 80, 90);
+      doc.text(`Planta León: ${SUPRA_CONFIG.address}`, 18, 47.5);
+      doc.text(
+        `ISO 9001:2015 Certificado ${SUPRA_CONFIG.isoCert} · ${SUPRA_CONFIG.isoBody} · Vigencia: ${SUPRA_CONFIG.isoValidity}`,
+        18,
+        53
+      );
+      doc.text(`Asistencia fábrica: ${SUPRA_CONFIG.whatsappDisplay}  ·  ${SUPRA_CONFIG.siteUrl}`, 18, 57.5);
+
+      const qrData = generateQrDataUrl(qrValue || SUPRA_CONFIG.siteUrl);
+      if (qrData) {
+        doc.addImage(qrData, "PNG", pageW - 36, 38, 20, 20);
+      }
+
+      // Footer helper attached to doc
+      doc._addSupraFooter = () => {
+        doc.setDrawColor(220, 220, 225);
+        doc.line(14, pageH - 16, pageW - 14, pageH - 16);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7.5);
+        doc.setTextColor(110, 110, 120);
+        doc.text(
+          `${SUPRA_CONFIG.company} · Documento técnico/comercial de referencia · ISO 9001:2015 (${SUPRA_CONFIG.isoCert})`,
+          14,
+          pageH - 11
+        );
+        doc.text("León, Guanajuato, México", pageW - 14, pageH - 11, { align: "right" });
+      };
+
+      return { doc, y: 68, pageW };
+    }
+
+    function drawPdfKeyValueTable(doc, rows, startY, pageW) {
+      let y = startY;
+      const leftX = 14;
+      const labelW = 48;
+      const valW = pageW - 28 - labelW;
+
+      rows.forEach(([label, value], idx) => {
+        const lines = doc.splitTextToSize(String(value || "—"), valW - 6);
+        const rowH = Math.max(9, lines.length * 4.6 + 4);
+
+        if (idx % 2 === 0) {
+          doc.setFillColor(250, 250, 252);
+          doc.rect(leftX, y, pageW - 28, rowH, "F");
+        }
+        doc.setDrawColor(230, 230, 235);
+        doc.rect(leftX, y, pageW - 28, rowH, "S");
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(8.5);
+        doc.setTextColor(40, 40, 48);
+        doc.text(label, leftX + 3, y + 5.8);
+
+        doc.setFont("helvetica", "normal");
+        doc.setTextColor(20, 20, 24);
+        doc.text(lines, leftX + labelW + 3, y + 5.8);
+
+        y += rowH;
+      });
+      return y;
+    }
+
+    function generateTdsPdf(p) {
+      const shell = createBrandedPdfShell(
+        "FICHA TÉCNICA DE PRODUCTO (TDS)",
+        p.sku,
+        `${SUPRA_CONFIG.siteUrl}#catalogo`
+      );
+      if (!shell) return;
+      const { doc, pageW } = shell;
+      let y = shell.y;
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(13);
+      doc.setTextColor(9, 9, 11);
+      doc.text(p.name, 14, y);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      doc.setTextColor(100, 100, 110);
+      doc.text(`${p.sku} · ${p.line}`, 14, y + 5.5);
+      y += 12;
+
+      y = drawPdfKeyValueTable(
+        doc,
+        [
+          ["Clave / SKU", p.sku],
+          ["Línea de producto", p.line],
+          ["Protección verificada", p.protection],
+          ["Materiales y suela", p.materials],
+          ["Normativa de referencia", p.normDisplay],
+          ["Corrida de tallas", p.sizes],
+          ["Sectores recomendados", p.useCases],
+          ["Modalidad de surtido", p.leadTime],
+          ["Sistema de calidad", `ISO 9001:2015 (${SUPRA_CONFIG.isoCert} · ${SUPRA_CONFIG.isoBody})`]
+        ],
+        y,
+        pageW
+      );
+
+      y += 8;
+      doc.setFillColor(254, 242, 242);
+      doc.setDrawColor(237, 43, 23);
+      doc.rect(14, y, pageW - 28, 22, "FD");
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8.5);
+      doc.setTextColor(180, 25, 18);
+      doc.text("Nota metrológica y trazabilidad para comités de EH&S / Licitaciones", 18, y + 6);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8);
+      doc.setTextColor(50, 50, 58);
+      const noteLines = doc.splitTextToSize(
+        "Los valores NOM-113-STPS-2009 (impacto 200 J, compresión 15 kN y rigidez dieléctrica 14,000 V a 60 Hz en modelos Tipo III) se respaldan mediante informe de ensayo de laboratorio acreditado ante la EMA por lote, disponible al solicitar cotización formal (RFQ).",
+        pageW - 36
+      );
+      doc.text(noteLines, 18, y + 11.5);
+
+      doc._addSupraFooter();
+      doc.save(`SUPRA-TDS-${p.sku}.pdf`);
+      showToast(`Ficha técnica PDF (${p.sku}) descargada.`);
+    }
+
+    function generateConfigPdf() {
+      const modelCode = cfgModel.value.toUpperCase();
+      const shell = createBrandedPdfShell(
+        "ESPECIFICACIÓN DE CONFIGURACIÓN A LA MEDIDA",
+        `CFG-${modelCode}`,
+        `${SUPRA_CONFIG.siteUrl}#configurador`
+      );
+      if (!shell) return;
+      const { doc, pageW } = shell;
+      let y = shell.y;
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12);
+      doc.setTextColor(9, 9, 11);
+      doc.text("Resumen técnico de configuración corporativa", 14, y);
+      y += 7;
+
+      y = drawPdfKeyValueTable(
+        doc,
+        [
+          ["Modelo base", cfgModel.options[cfgModel.selectedIndex].text],
+          ["Casco de protección", cfgToe.options[cfgToe.selectedIndex].text],
+          ["Suela industrial", cfgSole.options[cfgSole.selectedIndex].text],
+          ["Plantilla y confort", cfgInsole.options[cfgInsole.selectedIndex].text],
+          ["Personalización", cfgCustom.options[cfgCustom.selectedIndex].text],
+          ["Volumen estimado", `${cfgQty.value} pares`],
+          ["Respaldo normativo", document.getElementById("cfg-norm").textContent],
+          ["Modalidad y MOQ", document.getElementById("cfg-lead").textContent]
+        ],
+        y,
+        pageW
+      );
+
+      y += 8;
+      doc.setFillColor(246, 246, 248);
+      doc.setDrawColor(210, 210, 218);
+      doc.rect(14, y, pageW - 28, 18, "FD");
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8);
+      doc.setTextColor(60, 60, 68);
+      const disclaimer = doc.splitTextToSize(
+        "Esta especificación sirve como base para emitir cotización formal (RFQ). Los mínimos de corrida (MOQ), tiempos de fabricación desde León, Gto. y extractos de laboratorio NOM-113-STPS se confirman en la propuesta comercial formal.",
+        pageW - 36
+      );
+      doc.text(disclaimer, 18, y + 6.5);
+
+      doc._addSupraFooter();
+      doc.save(`SUPRA-Configuracion-${modelCode}.pdf`);
+      showToast("Especificación técnica en PDF descargada.");
+    }
+
+    function generateRfqPdf(record) {
+      const shell = createBrandedPdfShell(
+        "ACUSE DE SOLICITUD DE COTIZACIÓN (RFQ)",
+        record.folio,
+        `${SUPRA_CONFIG.siteUrl}#cotizar`
+      );
+      if (!shell) return;
+      const { doc, pageW } = shell;
+      let y = shell.y;
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12);
+      doc.setTextColor(9, 9, 11);
+      doc.text(`Folio: ${record.folio}  ·  ${record.channelLabel}`, 14, y);
+      y += 7;
+
+      y = drawPdfKeyValueTable(
+        doc,
+        [
+          ["Contacto y puesto", record.name],
+          ["Razón social / Planta", record.company],
+          ["Correo corporativo", record.email],
+          ["RFC", record.rfc || "Por proporcionar en alta fiscal"],
+          ["Volumen estimado", record.volume],
+          ["Condición comercial", record.terms],
+          ["Notas / Requerimiento", record.notes || "Sin notas adicionales"]
+        ],
+        y,
+        pageW
+      );
+
+      y += 8;
+      if (record.items && record.items.length > 0) {
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(10);
+        doc.setTextColor(9, 9, 11);
+        doc.text(`Partidas adjuntas (${record.totalPairs} pares totales)`, 14, y);
+        y += 5;
+
+        const itemRows = record.items.map((item) => [
+          `${item.sku} · Talla ${item.size}`,
+          `${item.name} — ${item.qty} pares`
+        ]);
+        y = drawPdfKeyValueTable(doc, itemRows, y, pageW);
+        y += 6;
+      }
+
+      doc.setFillColor(240, 253, 244);
+      doc.setDrawColor(16, 185, 129);
+      doc.rect(14, y, pageW - 28, 20, "FD");
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8.5);
+      doc.setTextColor(6, 95, 70);
+      doc.text("Siguiente paso para formalización comercial", 18, y + 6);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8);
+      doc.setTextColor(40, 60, 55);
+      const nextStep = doc.splitTextToSize(
+        `Conserve este acuse con folio ${record.folio} para su expediente interno. Compártalo con el equipo comercial de SUPRA (${SUPRA_CONFIG.whatsappDisplay}) para recibir cotización formal con desglose de IVA, vigencia y expediente NOM-113-STPS.`,
+        pageW - 36
+      );
+      doc.text(nextStep, 18, y + 11);
+
+      doc._addSupraFooter();
+      doc.save(`${record.folio}.pdf`);
+      showToast(`Acuse ${record.folio}.pdf descargado.`);
+    }
 
     const headerEl = document.getElementById("site-header");
     window.addEventListener("scroll", () => {
@@ -826,40 +1339,24 @@
           ? "NOM-113-STPS-2009 (14,000 V a 60 Hz · 200 J · 15 kN)"
           : "NOM-113-STPS-2009 Tipo II (Impacto 200 J · Compresión 15 kN)";
 
+      const leadText =
+        cfgCustom.value === "std"
+          ? "Surtido estándar de fábrica · Entrega nacional desde León"
+          : "Corrida a la medida · MOQ y tiempo de entrega confirmados en RFQ";
+
       document.getElementById("preview-model-name").textContent = m;
       document.getElementById("preview-norm-tag").textContent =
         cfgToe.value === "poly" ? "NOM-113-STPS Tipo II + III" : "NOM-113-STPS Tipo II";
       document.getElementById("cfg-summary").textContent = `${m.split(" · ")[0]} · ${toeText} · ${soleText}`;
       document.getElementById("cfg-norm").textContent = normText;
+      document.getElementById("cfg-lead").textContent = leadText;
     }
 
     [cfgModel, cfgToe, cfgSole, cfgInsole, cfgQty, cfgCustom].forEach((el) => {
       el.addEventListener("change", updateConfigurator);
     });
 
-    document.getElementById("cfg-download-btn").addEventListener("click", () => {
-      const text = [
-        "SUPRA SEGURIDAD INDUSTRIAL S.A. DE C.V.",
-        "Certificado ISO 9001:2015 No. A501QA25-SGC-0805 (QAlliance)",
-        "CONFIGURACION DE CALZADO A LA MEDIDA",
-        "----------------------------------------------------------",
-        `Modelo base: ${cfgModel.options[cfgModel.selectedIndex].text}`,
-        `Casco: ${cfgToe.options[cfgToe.selectedIndex].text}`,
-        `Suela: ${cfgSole.options[cfgSole.selectedIndex].text}`,
-        `Plantilla: ${cfgInsole.options[cfgInsole.selectedIndex].text}`,
-        `Personalizacion: ${cfgCustom.options[cfgCustom.selectedIndex].text}`,
-        `Volumen estimado: ${cfgQty.value} pares`,
-        `Normativa: ${document.getElementById("cfg-norm").textContent}`,
-        "Contacto oficial: Instagram @suprasafety.mx"
-      ].join("\n");
-      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `SUPRA-Configuracion-${cfgModel.value.toUpperCase()}.txt`;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
+    document.getElementById("cfg-download-btn").addEventListener("click", generateConfigPdf);
 
     document.getElementById("cfg-add-btn").addEventListener("click", () => {
       const label = document.getElementById("cfg-summary").textContent;
@@ -889,7 +1386,7 @@
       toastTimer = setTimeout(() => {
         toastEl.classList.add("hidden");
         toastEl.classList.remove("flex");
-      }, 3200);
+      }, 3400);
     }
 
     document.getElementById("toast-open-cart").addEventListener("click", () => {
@@ -951,7 +1448,7 @@
             <td class="py-4 px-6 align-top text-right whitespace-nowrap">
               <div class="inline-flex items-center gap-4">
                 <button type="button" onclick="openTds('${p.sku}')" class="text-xs font-medium text-[#d4d4d8] hover:text-white underline cursor-pointer bg-transparent border-0 p-0">
-                  Ficha TDS
+                  Ficha TDS (PDF)
                 </button>
                 <button type="button" onclick="addProduct('${p.sku}', '27', 10, this)" class="text-xs font-semibold text-[#ed2b17] hover:underline cursor-pointer bg-transparent border-0 p-0 smooth-color">
                   + Agregar
@@ -977,7 +1474,7 @@
             <div class="text-xs text-[#a1a1aa]">${p.normDisplay}</div>
             <div class="pt-1 flex items-center justify-between gap-4">
               <button type="button" onclick="openTds('${p.sku}')" class="text-xs font-medium text-[#d4d4d8] hover:text-white underline cursor-pointer bg-transparent border-0 p-0">
-                Ver ficha TDS
+                Ver ficha TDS (PDF)
               </button>
               <button type="button" onclick="addProduct('${p.sku}', '27', 10, this)" class="text-xs font-semibold text-[#ed2b17] hover:underline cursor-pointer bg-transparent border-0 p-0 smooth-color">
                 + Agregar a pedido
@@ -1033,12 +1530,16 @@
             <dd class="col-span-2 text-[#d4d4d8]">${p.normDisplay}</dd>
           </div>
           <div class="py-2.5 grid grid-cols-3 gap-2">
+            <dt class="text-[#a1a1aa]">Tallas</dt>
+            <dd class="col-span-2 text-[#d4d4d8]">${p.sizes}</dd>
+          </div>
+          <div class="py-2.5 grid grid-cols-3 gap-2">
             <dt class="text-[#a1a1aa]">Industrias</dt>
             <dd class="col-span-2 text-[#d4d4d8]">${p.useCases}</dd>
           </div>
           <div class="py-2.5 grid grid-cols-3 gap-2">
             <dt class="text-[#a1a1aa]">Calidad</dt>
-            <dd class="col-span-2 text-[#d4d4d8]">ISO 9001:2015 (A501QA25-SGC-0805)</dd>
+            <dd class="col-span-2 text-[#d4d4d8]">ISO 9001:2015 (${SUPRA_CONFIG.isoCert} · ${SUPRA_CONFIG.isoBody})</dd>
           </div>
         </dl>`;
       tdsModal.classList.remove("hidden");
@@ -1057,28 +1558,7 @@
 
     document.getElementById("download-tds-btn").addEventListener("click", () => {
       if (!currentModalProduct) return;
-      const p = currentModalProduct;
-      const content = [
-        "SUPRA SEGURIDAD INDUSTRIAL S.A. DE C.V.",
-        "ISO 9001:2015 No. A501QA25-SGC-0805 (QAlliance)",
-        "FICHA TECNICA (TDS)",
-        "---------------------------------------",
-        `Modelo: ${p.name} (${p.sku})`,
-        `Linea: ${p.line}`,
-        `Proteccion: ${p.protection}`,
-        `Materiales: ${p.materials}`,
-        `Normativa: ${p.normDisplay}`,
-        `Industrias: ${p.useCases}`,
-        `Tallas: ${p.sizes}`,
-        "Contacto oficial: Instagram @suprasafety.mx"
-      ].join("\n");
-      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `TDS-${p.sku}.txt`;
-      a.click();
-      URL.revokeObjectURL(url);
+      generateTdsPdf(currentModalProduct);
     });
 
     document.getElementById("modal-add-btn").addEventListener("click", () => {
@@ -1093,6 +1573,8 @@
     const cartItemsEl = document.getElementById("cart-items");
     const cartPairsEl = document.getElementById("cart-pairs");
     const cartFeedbackEl = document.getElementById("cart-feedback");
+    const rfqCartBannerEl = document.getElementById("rfq-cart-banner");
+    const rfqCartSummaryEl = document.getElementById("rfq-cart-summary");
 
     window.addProduct = function (sku, size, qty, triggerBtn) {
       const p = PRODUCTS.find((item) => item.sku === sku);
@@ -1105,13 +1587,11 @@
       }
       renderCart();
 
-      // Pulse header badge
       cartCountEl.style.transform = "scale(1.3)";
       setTimeout(() => {
         cartCountEl.style.transform = "scale(1)";
       }, 220);
 
-      // Inline button confirmation + toast
       if (triggerBtn) {
         const originalText = triggerBtn.textContent;
         triggerBtn.textContent = `✓ Agregado (+${qty})`;
@@ -1126,15 +1606,43 @@
       }
     };
 
+    window.updateCartItemSize = function (idx, newSize) {
+      if (!cart[idx]) return;
+      cart[idx].size = newSize;
+      renderCart();
+    };
+
+    window.updateCartItemQty = function (idx, newQty) {
+      if (!cart[idx]) return;
+      const parsed = parseInt(newQty, 10);
+      if (isNaN(parsed) || parsed < 1) return;
+      cart[idx].qty = parsed;
+      renderCart();
+    };
+
     window.removeCartItem = function (idx) {
       cart.splice(idx, 1);
       renderCart();
     };
 
+    function syncRfqCartBanner() {
+      const total = cart.reduce((sum, item) => sum + item.qty, 0);
+      if (cart.length === 0) {
+        rfqCartBannerEl.classList.add("hidden");
+        rfqCartBannerEl.classList.remove("flex");
+        return;
+      }
+      rfqCartSummaryEl.textContent = `${cart.length} ${cart.length === 1 ? "partida" : "partidas"} · ${total} pares`;
+      rfqCartBannerEl.classList.remove("hidden");
+      rfqCartBannerEl.classList.add("flex");
+    }
+
     function renderCart() {
       const total = cart.reduce((sum, item) => sum + item.qty, 0);
       cartCountEl.textContent = String(total);
       cartPairsEl.textContent = `${total} pares`;
+      syncRfqCartBanner();
+
       if (cart.length === 0) {
         cartItemsEl.innerHTML = `<p class="text-[#a1a1aa] py-8 text-center">Aún no hay modelos en tu pedido.</p>`;
         return;
@@ -1142,14 +1650,30 @@
       cartItemsEl.innerHTML = cart
         .map(
           (item, i) => `
-          <div class="py-3.5 flex items-start justify-between gap-3">
-            <div>
-              <div class="font-semibold text-white">${item.name}</div>
-              <div class="text-xs text-[#a1a1aa] mt-0.5">${item.sku} · Talla ${item.size} · ${item.qty} pares</div>
+          <div class="py-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="font-semibold text-white">${item.name}</div>
+                <div class="text-xs text-[#a1a1aa] mt-0.5">${item.sku}</div>
+              </div>
+              <button type="button" onclick="removeCartItem(${i})" class="text-xs text-[#a1a1aa] hover:text-white underline cursor-pointer bg-transparent border-0 p-0 shrink-0">
+                Quitar
+              </button>
             </div>
-            <button type="button" onclick="removeCartItem(${i})" class="text-xs text-[#a1a1aa] hover:text-white underline cursor-pointer bg-transparent border-0 p-0">
-              Quitar
-            </button>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-[#a1a1aa] mb-1">Talla MX</label>
+                <select onchange="updateCartItemSize(${i}, this.value)" class="w-full px-2.5 py-1.5 rounded border border-white/15 bg-[#09090b] text-white text-xs focus:outline-none focus:border-[#ed2b17]">
+                  ${SIZE_OPTIONS.map(
+                    (s) => `<option value="${s}" ${item.size === s ? "selected" : ""}>${s === "Corrida" ? "Corrida completa" : `Talla ${s}`}</option>`
+                  ).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] text-[#a1a1aa] mb-1">Pares</label>
+                <input type="number" min="1" value="${item.qty}" onchange="updateCartItemQty(${i}, this.value)" class="w-full px-2.5 py-1.5 rounded border border-white/15 bg-[#09090b] text-white text-xs focus:outline-none focus:border-[#ed2b17]" />
+              </div>
+            </div>
           </div>`
         )
         .join("");
@@ -1168,8 +1692,20 @@
 
     document.getElementById("open-cart-btn").addEventListener("click", openCart);
     document.getElementById("close-cart-btn").addEventListener("click", closeCart);
+    document.getElementById("rfq-edit-cart-btn").addEventListener("click", openCart);
     cartDrawer.addEventListener("click", (e) => {
       if (e.target === cartDrawer) closeCart();
+    });
+
+    document.getElementById("proceed-rfq-btn").addEventListener("click", () => {
+      if (cart.length === 0) {
+        cartFeedbackEl.textContent = "Agrega al menos un modelo antes de continuar al RFQ.";
+        return;
+      }
+      closeCart();
+      document.getElementById("cotizar").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("q-name").focus(), 450);
+      showToast("Partidas adjuntas a tu solicitud formal (RFQ).");
     });
 
     document.getElementById("export-order-btn").addEventListener("click", () => {
@@ -1178,91 +1714,215 @@
         return;
       }
       const summary =
-        "Hola SUPRA, envío solicitud corporativa:\n" +
+        "Hola SUPRA, solicito asistencia rápida para este pedido:\n" +
         cart.map((c) => `${c.sku} | ${c.name} | Talla ${c.size} | ${c.qty} pares`).join("\n");
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(summary).catch(() => {});
       }
-      window.open(`https://wa.me/524772169531?text=${encodeURIComponent(summary)}`, "_blank", "noopener,noreferrer");
-      cartFeedbackEl.textContent = "Pedido copiado y abierto en WhatsApp (+52 477 216 9531).";
+      window.open(`https://wa.me/${SUPRA_CONFIG.whatsapp}?text=${encodeURIComponent(summary)}`, "_blank", "noopener,noreferrer");
+      cartFeedbackEl.textContent = `Resumen copiado y abierto en WhatsApp (${SUPRA_CONFIG.whatsappDisplay}).`;
     });
 
+    // Bulk BOM paste + CSV import
     document.getElementById("load-sample-btn").addEventListener("click", () => {
       document.getElementById("bulk-input").value =
         "SUP-PANTHER, 27, 15\nDOVEL-PUTPU, 28, 10\nSUP-WM-NIT, 26, 8";
       document.getElementById("bulk-feedback").textContent = "Ejemplo cargado. Haz clic en Sumar al pedido.";
     });
 
+    document.getElementById("bulk-csv-input").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById("bulk-input").value = String(ev.target.result || "").trim();
+        document.getElementById("bulk-feedback").textContent = `Archivo "${file.name}" cargado. Haz clic en Sumar al pedido.`;
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
     document.getElementById("parse-bulk-btn").addEventListener("click", () => {
       const raw = document.getElementById("bulk-input").value.trim();
       const fb = document.getElementById("bulk-feedback");
       if (!raw) {
-        fb.textContent = "Pega al menos una línea con formato SKU, Talla, Pares.";
+        fb.textContent = "Pega al menos una línea o importa un .csv con formato SKU, Talla, Pares.";
         return;
       }
       let added = 0;
+      let skipped = 0;
       raw.split(/\r?\n/).forEach((line) => {
-        const parts = line.split(/[,\t;]+/).map((s) => s.trim());
-        if (parts.length < 3) return;
+        const clean = line.trim();
+        if (!clean || /^sku/i.test(clean)) return;
+        const parts = clean.split(/[,\t;]+/).map((s) => s.trim());
+        if (parts.length < 3) {
+          skipped += 1;
+          return;
+        }
         const sku = parts[0].toUpperCase();
         const size = parts[1];
         const qty = parseInt(parts[2], 10);
         if (PRODUCTS.some((p) => p.sku === sku) && !isNaN(qty) && qty > 0) {
           addProduct(sku, size, qty);
           added += qty;
+        } else {
+          skipped += 1;
         }
       });
       if (added > 0) {
-        fb.textContent = `Se sumaron ${added} pares al pedido.`;
+        fb.textContent =
+          skipped > 0
+            ? `Se sumaron ${added} pares (${skipped} líneas ignoradas por SKU/formato).`
+            : `Se sumaron ${added} pares al pedido.`;
         openCart();
       } else {
-        fb.textContent = "No se reconocieron SKUs válidos. Prueba con el ejemplo.";
+        fb.textContent = "No se reconocieron SKUs válidos (ej. SUP-PANTHER, DOVEL-PUTPU, SUP-WM-NIT).";
       }
     });
 
+    // RFQ channel tabs & direct prefilled CTAs
     let activeChannel = "planta";
     const notesLabelEl = document.getElementById("q-notes-label");
     const notesInputEl = document.getElementById("q-notes");
     const submitBtnEl = document.getElementById("quote-submit-btn");
 
-    document.querySelectorAll(".channel-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".channel-tab").forEach((b) => {
-          b.classList.remove("tab-active");
-          b.classList.add("border-transparent");
-        });
-        btn.classList.add("tab-active");
-        btn.classList.remove("border-transparent");
-        activeChannel = btn.dataset.channel;
-        if (activeChannel === "distribuidor") {
-          notesLabelEl.textContent = "Zona de cobertura y líneas de interés";
-          notesInputEl.placeholder = "Indica los estados donde distribuyes EPP, volumen mensual y si manejas catálogo industrial o ejecutivo...";
-          submitBtnEl.textContent = "Solicitar alta por WhatsApp";
-        } else {
-          notesLabelEl.textContent = "Requerimiento técnico o prueba en planta";
-          notesInputEl.placeholder = "Indica áreas de riesgo, normativa requerida o si necesitas prueba en planta...";
-          submitBtnEl.textContent = "Enviar por WhatsApp";
-        }
+    const CHANNEL_META = {
+      planta: {
+        label: "COTIZACIÓN FORMAL PLANTA / EMPRESA (RFQ)",
+        notesLabel: "Requerimiento técnico, informes de laboratorio o prueba en planta",
+        placeholder: "Indica áreas de riesgo, normativa NOM-113-STPS requerida, si necesitas informes de laboratorio EMA o prueba en planta...",
+        cta: "Generar Solicitud Formal (RFQ)"
+      },
+      distribuidor: {
+        label: "ALTA DE DISTRIBUIDOR AUTORIZADO (RFQ)",
+        notesLabel: "Zona de cobertura, volumen mensual y líneas de interés",
+        placeholder: "Indica los estados donde distribuyes EPP, volumen mensual y líneas que te interesa comercializar...",
+        cta: "Generar Solicitud de Distribuidor"
+      },
+      administrativa: {
+        label: "DOTACIÓN CORPORATIVA ADMINISTRATIVA (RFQ)",
+        notesLabel: "Modelos administrativos y necesidad de supervisión en planta",
+        placeholder: "Indica modelos (Dress Shoe, Chelsea, Loafer, Sneaker), cantidad aproximada y si requieres consultar versiones con puntera...",
+        cta: "Generar Solicitud Administrativa (RFQ)"
+      }
+    };
+
+    function selectRfqChannel(channel) {
+      activeChannel = channel;
+      document.querySelectorAll(".channel-tab").forEach((b) => {
+        const isTarget = b.dataset.channel === channel;
+        b.classList.toggle("tab-active", isTarget);
+        b.classList.toggle("border-transparent", !isTarget);
       });
+      const meta = CHANNEL_META[channel] || CHANNEL_META.planta;
+      notesLabelEl.textContent = meta.notesLabel;
+      notesInputEl.placeholder = meta.placeholder;
+      submitBtnEl.textContent = meta.cta;
+    }
+
+    document.querySelectorAll(".channel-tab").forEach((btn) => {
+      btn.addEventListener("click", () => selectRfqChannel(btn.dataset.channel));
     });
+
+    document.getElementById("request-lab-btn").addEventListener("click", () => {
+      selectRfqChannel("planta");
+      notesInputEl.value =
+        "Solicito extractos de informes de laboratorio acreditado EMA (NOM-113-STPS-2009: impacto 200 J, compresión 15 kN y rigidez dieléctrica 14,000 V) junto con cotización formal.";
+      document.getElementById("cotizar").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("q-name").focus(), 450);
+    });
+
+    document.getElementById("exec-rfq-btn").addEventListener("click", () => {
+      selectRfqChannel("administrativa");
+      notesInputEl.value =
+        "Interés en dotación corporativa administrativa (Dress Shoe / Bota Chelsea / Loafer / Sneaker). Confirmar disponibilidad de opciones para supervisión.";
+      document.getElementById("cotizar").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("q-name").focus(), 450);
+    });
+
+    function buildRfqFolio() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      const rand = String(Math.floor(1000 + Math.random() * 9000));
+      return `RFQ-SUP-${y}${m}${d}-${rand}`;
+    }
+
+    function formatRfqPlainText(rec) {
+      const lines = [
+        `SOLICITUD FORMAL DE COTIZACIÓN — ${rec.folio}`,
+        `Tipo: ${rec.channelLabel}`,
+        `Fecha: ${rec.dateDisplay}`,
+        `Contacto: ${rec.name}`,
+        `Razón social / Planta: ${rec.company}`,
+        `Correo corporativo: ${rec.email}`,
+        `RFC: ${rec.rfc || "No especificado"}`,
+        `Volumen estimado: ${rec.volume}`,
+        `Condición comercial: ${rec.terms}`,
+        `Requerimiento: ${rec.notes || "Sin notas adicionales"}`
+      ];
+      if (rec.items.length > 0) {
+        lines.push("", `Partidas adjuntas (${rec.totalPairs} pares):`);
+        rec.items.forEach((it) => {
+          lines.push(`- ${it.sku} | ${it.name} | Talla ${it.size} | ${it.qty} pares`);
+        });
+      }
+      return lines.join("\n");
+    }
 
     document.getElementById("quote-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("q-name").value.trim();
-      const company = document.getElementById("q-company").value.trim();
-      const contact = document.getElementById("q-contact").value.trim();
-      const volume = document.getElementById("q-volume").value;
-      const notes = notesInputEl.value.trim();
-      const tipo = activeChannel === "distribuidor" ? "ALTA DE DISTRIBUIDOR" : "COTIZACION / PRUEBA EN PLANTA";
-      const summary = `Hola SUPRA (${tipo}):\nNombre: ${name}\nEmpresa/Estado: ${company}\nContacto: ${contact}\nVolumen: ${volume} pares\nDetalle: ${notes || "Sin notas adicionales"}`;
+      const folio = buildRfqFolio();
+      const dateDisplay = formatDateMx(new Date());
+      const itemsCopy = cart.map((c) => ({ ...c }));
+      const totalPairs = itemsCopy.reduce((s, it) => s + it.qty, 0);
+
+      lastRfqRecord = {
+        folio,
+        dateDisplay,
+        channel: activeChannel,
+        channelLabel: (CHANNEL_META[activeChannel] || CHANNEL_META.planta).label,
+        name: document.getElementById("q-name").value.trim(),
+        company: document.getElementById("q-company").value.trim(),
+        email: document.getElementById("q-email").value.trim(),
+        rfc: document.getElementById("q-rfc").value.trim().toUpperCase(),
+        volume: document.getElementById("q-volume").value,
+        terms: document.getElementById("q-terms").value,
+        notes: notesInputEl.value.trim(),
+        items: itemsCopy,
+        totalPairs
+      };
+
+      document.getElementById("rfq-folio-display").textContent = `${folio} · ${lastRfqRecord.company}`;
+      document.getElementById("rfq-date-display").textContent = dateDisplay;
+      document.getElementById("rfq-result-panel").classList.remove("hidden");
+      document.getElementById("quote-status").textContent = `Folio ${folio} generado correctamente.`;
+      showToast(`Solicitud formal ${folio} lista para descargar en PDF.`);
+    });
+
+    document.getElementById("rfq-download-pdf-btn").addEventListener("click", () => {
+      if (!lastRfqRecord) return;
+      generateRfqPdf(lastRfqRecord);
+    });
+
+    document.getElementById("rfq-copy-summary-btn").addEventListener("click", () => {
+      if (!lastRfqRecord) return;
+      const text = formatRfqPlainText(lastRfqRecord);
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(summary).catch(() => {});
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(`Resumen de ${lastRfqRecord.folio} copiado al portapapeles.`);
+        }).catch(() => {});
       }
-      window.open(`https://wa.me/524772169531?text=${encodeURIComponent(summary)}`, "_blank", "noopener,noreferrer");
-      document.getElementById("quote-status").textContent =
-        `Solicitud abierta en WhatsApp +52 477 216 9531 para ${name} (${company}).`;
-      showToast("Solicitud abierta en WhatsApp de fábrica.");
-      e.target.reset();
+      if (SUPRA_CONFIG.rfqEmail) {
+        window.location.href = `mailto:${SUPRA_CONFIG.rfqEmail}?subject=${encodeURIComponent(lastRfqRecord.folio + " - Solicitud de Cotización SUPRA")}&body=${encodeURIComponent(text)}`;
+      }
+    });
+
+    document.getElementById("rfq-whatsapp-btn").addEventListener("click", () => {
+      if (!lastRfqRecord) return;
+      const text = formatRfqPlainText(lastRfqRecord);
+      window.open(`https://wa.me/${SUPRA_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     });
 
     updateConfigurator();
