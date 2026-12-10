@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SUPRA Seguridad Industrial S.A. de C.V. | Calzado Industrial Certificado B2B</title>
-  <meta name="description" content="Portal B2B oficial de SUPRA Seguridad Industrial S.A. de C.V. en León, Guanajuato. 40 modelos de calzado industrial Workmastin y Borsoni + 3 accesorios técnicos certificados NOM-113-STPS-2009 (NYCE) e ISO 9001:2015." />
+  <meta name="description" content="SUPRA Seguridad Industrial S.A. de C.V. en León, Guanajuato. 40 modelos de calzado industrial Workmastin y Borsoni + 3 accesorios técnicos certificados NOM-113-STPS-2009 (NYCE) e ISO 9001:2015." />
   <meta name="theme-color" content="#09090b" />
   <link rel="canonical" href="https://leonvelazquez.github.io/supra-seguridad-industrial/" />
 
@@ -19,8 +19,8 @@
   <meta property="og:site_name" content="SUPRA Seguridad Industrial S.A. de C.V." />
   <meta property="og:locale" content="es_MX" />
   <meta property="og:url" content="https://leonvelazquez.github.io/supra-seguridad-industrial/" />
-  <meta property="og:title" content="SUPRA Seguridad Industrial | Portal B2B y Catálogo Oficial" />
-  <meta property="og:description" content="40 modelos de calzado industrial Workmastin y Borsoni + 3 accesorios técnicos. Cotización RFQ formal, matriz de tallas, fichas PDF y certificación NOM-113-STPS-2009 / ISO 9001:2015." />
+  <meta property="og:title" content="SUPRA Seguridad Industrial | Calzado Industrial Certificado" />
+  <meta property="og:description" content="40 modelos de calzado industrial Workmastin y Borsoni + 3 accesorios técnicos. Cotización formal (RFQ), matriz de tallas, fichas PDF y certificación NOM-113-STPS-2009 / ISO 9001:2015." />
   <meta property="og:image" content="https://leonvelazquez.github.io/supra-seguridad-industrial/og-image.jpg?v=5" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -186,7 +186,7 @@
           </h1>
 
           <p class="text-[15px] sm:text-base text-[#a1a1aa] max-w-xl leading-relaxed">
-            Portal de procura corporativa de <strong class="text-white">SUPRA Seguridad Industrial S.A. de C.V.</strong> Explora los <strong class="text-white">43 productos oficiales</strong> de nuestras líneas <strong class="text-white">Workmastin</strong> y <strong class="text-white">Borsoni</strong>, arma tu matriz de tallas o carga tu lista CSV y genera un <strong class="text-white">folio formal de cotización (RFQ) en PDF</strong> listo para Compras y EH&amp;S.
+            Fabricación directa de calzado de seguridad <strong class="text-white">Workmastin</strong> y <strong class="text-white">Borsoni</strong> en León, Guanajuato. Consulta nuestros <strong class="text-white">43 productos certificados</strong>, arma tu matriz de tallas o pega tu lista desde Excel y genera tu <strong class="text-white">solicitud formal de cotización (RFQ) en PDF</strong> para Compras y EH&amp;S.
           </p>
 
           <div class="flex flex-wrap items-center gap-3.5 pt-1">
@@ -354,9 +354,10 @@
         <thead>
           <tr class="border-b border-white/10 bg-[#17171c] text-[11px] uppercase tracking-wider text-[#a1a1aa]">
             <th class="py-3.5 px-4">Comp.</th>
-            <th class="py-3.5 px-4">Modelo / Descripción funcional</th>
+            <th class="py-3.5 px-4">Modelo / Descripción</th>
             <th class="py-3.5 px-4">Línea</th>
             <th class="py-3.5 px-4">Protección</th>
+            <th class="py-3.5 px-4">Casco</th>
             <th class="py-3.5 px-4">Suela</th>
             <th class="py-3.5 px-4">Corrida</th>
             <th class="py-3.5 px-4">Disponibilidad</th>
@@ -738,7 +739,7 @@
 
       <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#71717a]">
         <div>© <span id="year"></span> SUPRA Seguridad Industrial S.A. de C.V. · León, Guanajuato, México.</div>
-        <div>Portal B2B anclado 100% al Catálogo Oficial SUPRA (Workmastin · Borsoni).</div>
+        <div>Workmastin · Borsoni · Certificación NOM-113-STPS-2009 e ISO 9001:2015.</div>
       </div>
     </div>
   </footer>
@@ -777,8 +778,8 @@
     <div class="w-full max-w-2xl bg-[#111114] border-l border-white/15 h-full flex flex-col">
       <div class="p-5 border-b border-white/10 flex items-center justify-between gap-3">
         <div>
-          <h3 class="text-base font-bold text-white m-0">Portal de Cotización Corporativa (RFQ Formal)</h3>
-          <p class="text-xs text-[#a1a1aa] m-0 mt-0.5">Matriz de tallas 22–33, carga rápida CSV y emisión de folio oficial en PDF</p>
+          <h3 class="text-base font-bold text-white m-0">Solicitud de Cotización (RFQ)</h3>
+          <p class="text-xs text-[#a1a1aa] m-0 mt-0.5">Matriz de tallas 22–33, carga rápida CSV y emisión de folio en PDF</p>
         </div>
         <button id="close-rfq-btn" type="button" class="w-8 h-8 rounded-full border border-white/15 bg-[#09090b] text-white cursor-pointer">✕</button>
       </div>
@@ -1656,6 +1657,7 @@
                 </td>
                 <td class="py-3 px-4 text-[#d4d4d8]">${item.brand}</td>
                 <td class="py-3 px-4 text-[#d4d4d8]">${item.protectionLabel}</td>
+                <td class="py-3 px-4 text-[#a1a1aa] whitespace-nowrap">${item.category === 'accesorio' ? '—' : 'Policarbonato (101.7 J)'}</td>
                 <td class="py-3 px-4 text-[#a1a1aa] max-w-[200px] truncate">${sole}</td>
                 <td class="py-3 px-4 text-[#a1a1aa] whitespace-nowrap">${corrida}</td>
                 <td class="py-3 px-4 whitespace-nowrap">
