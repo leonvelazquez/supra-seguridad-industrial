@@ -376,23 +376,53 @@
       </div>
     </div>
 
+    <!-- Inline Always-Visible Comparison Dock (Works in both Galería & Tabla técnica) -->
+    <div id="compare-dock" class="mb-8 border-t border-b border-white/12 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="meta-sm font-semibold text-white">
+          Comparador técnico (<span id="dock-compare-count">0</span>/3)
+        </div>
+        <p id="dock-compare-hint" class="meta-sm text-[#a1a1aa] m-0">
+          Marca la casilla "Comparar" en cualquier modelo (en Galería o Tabla) para evaluarlos lado a lado.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <div id="dock-slots" class="flex flex-wrap items-center gap-2"></div>
+        <button
+          id="dock-compare-btn"
+          type="button"
+          disabled
+          class="px-5 py-2.5 rounded meta-sm font-semibold border border-white/15 bg-[#111114] text-[#71717a] cursor-not-allowed transition-colors"
+        >
+          Comparar (elige al menos 2)
+        </button>
+        <button
+          id="dock-clear-btn"
+          type="button"
+          class="hidden meta-sm text-[#a1a1aa] hover:text-white bg-transparent border-0 p-0 cursor-pointer"
+        >
+          Limpiar
+        </button>
+      </div>
+    </div>
+
     <!-- Gallery Grid -->
     <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10"></div>
 
-    <!-- High-Density Technical Table View (Sentence-case headers) -->
+    <!-- High-Density Technical Table View (Fits laptop viewport without clipping) -->
     <div id="catalog-table-wrap" class="hidden overflow-x-auto border-t border-b border-white/12">
       <table class="w-full text-left border-collapse meta-sm">
         <thead>
           <tr class="border-b border-white/15 text-[#a1a1aa]">
-            <th class="py-3.5 pr-4 font-semibold">Comparar</th>
-            <th class="py-3.5 px-4 font-semibold">Modelo y descripción</th>
-            <th class="py-3.5 px-4 font-semibold">Línea</th>
-            <th class="py-3.5 px-4 font-semibold">Protección</th>
-            <th class="py-3.5 px-4 font-semibold">Casco</th>
-            <th class="py-3.5 px-4 font-semibold">Suela</th>
-            <th class="py-3.5 px-4 font-semibold">Corrida</th>
-            <th class="py-3.5 px-4 font-semibold">Disponibilidad</th>
-            <th class="py-3.5 pl-4 font-semibold text-right">Acciones</th>
+            <th class="py-3 pr-2 font-semibold w-10">Comp.</th>
+            <th class="py-3 px-2.5 font-semibold">Modelo y línea</th>
+            <th class="py-3 px-2.5 font-semibold">Protección</th>
+            <th class="py-3 px-2.5 font-semibold">Casco</th>
+            <th class="py-3 px-2.5 font-semibold">Suela</th>
+            <th class="py-3 px-2.5 font-semibold">Corrida</th>
+            <th class="py-3 px-2.5 font-semibold">Stock</th>
+            <th class="py-3 pl-2.5 font-semibold text-right">Acciones</th>
           </tr>
         </thead>
         <tbody id="catalog-table-body" class="divide-y divide-white/10"></tbody>
@@ -1449,6 +1479,56 @@
         });
       }
 
+      function renderCompareDock() {
+        const count = state.compare.length;
+        el('compare-count').textContent = count;
+        el('dock-compare-count').textContent = count;
+        el('compare-bar').classList.toggle('hidden', count === 0);
+        el('dock-clear-btn').classList.toggle('hidden', count === 0);
+
+        const hint = el('dock-compare-hint');
+        if (count === 0) {
+          hint.textContent = 'Marca la casilla "Comparar" en cualquier modelo (en Galería o Tabla) para evaluarlos lado a lado.';
+        } else if (count === 1) {
+          hint.textContent = 'Selecciona 1 o 2 modelos más para abrir la tabla comparativa.';
+        } else {
+          hint.textContent = `${count} modelos listos para comparar especificaciones lado a lado.`;
+        }
+
+        const btn = el('dock-compare-btn');
+        if (count >= 2) {
+          btn.disabled = false;
+          btn.textContent = `Comparar ahora (${count})`;
+          btn.className = 'btn-primary px-5 py-2.5 rounded meta-sm font-semibold border-0 cursor-pointer';
+        } else {
+          btn.disabled = true;
+          btn.textContent = count === 1 ? 'Elige 1 modelo más' : 'Comparar (elige al menos 2)';
+          btn.className = 'px-5 py-2.5 rounded meta-sm font-semibold border border-white/15 bg-[#111114] text-[#71717a] cursor-not-allowed transition-colors';
+        }
+
+        const slotsHtml = [0, 1, 2].map((i) => {
+          const id = state.compare[i];
+          if (!id) {
+            return `<div class="px-3 py-1.5 rounded border border-dashed border-white/15 text-[#71717a] meta-sm">Modelo ${i + 1}</div>`;
+          }
+          const m = CATALOG.find((x) => x.id === id);
+          if (!m) return '';
+          return `
+            <div class="inline-flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded border border-white/20 bg-[#17171c] meta-sm text-white">
+              <span class="studio-mat w-6 h-6 rounded flex items-center justify-center p-0.5 shrink-0">
+                <img src="${m.images[0]}" alt="${m.model}" class="max-h-full max-w-full object-contain" />
+              </span>
+              <span class="font-semibold">${m.model}</span>
+              <button type="button" data-dock-remove="${m.id}" aria-label="Quitar ${m.model}" class="text-[#a1a1aa] hover:text-[#ed1c24] bg-transparent border-0 p-0 cursor-pointer">✕</button>
+            </div>
+          `;
+        }).join('');
+        el('dock-slots').innerHTML = slotsHtml;
+        el('dock-slots').querySelectorAll('[data-dock-remove]').forEach((b) => {
+          b.onclick = () => toggleCompare(b.dataset.dockRemove);
+        });
+      }
+
       function toggleCompare(id) {
         const idx = state.compare.indexOf(id);
         if (idx >= 0) state.compare.splice(idx, 1);
@@ -1456,8 +1536,7 @@
           if (state.compare.length >= 3) { showToast('Puedes comparar hasta 3 modelos a la vez.'); return; }
           state.compare.push(id);
         }
-        el('compare-count').textContent = state.compare.length;
-        el('compare-bar').classList.toggle('hidden', state.compare.length === 0);
+        renderCompareDock();
         renderCatalog();
       }
 
@@ -1506,10 +1585,10 @@
                   </div>
                 </div>
 
-                <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3 meta-sm">
-                  <label class="inline-flex items-center gap-2 text-[#a1a1aa] hover:text-white cursor-pointer">
-                    <input type="checkbox" ${checked ? 'checked' : ''} data-cmp-id="${item.id}" class="accent-[#ed1c24] cursor-pointer" />
-                    <span>Comparar</span>
+                <div class="pt-3 border-t ${checked ? 'border-[#ed1c24]' : 'border-white/10'} flex items-center justify-between gap-3 meta-sm">
+                  <label class="inline-flex items-center gap-2 ${checked ? 'text-white font-semibold' : 'text-[#d4d4d8] hover:text-white'} cursor-pointer">
+                    <input type="checkbox" ${checked ? 'checked' : ''} data-cmp-id="${item.id}" class="w-4 h-4 accent-[#ed1c24] cursor-pointer" />
+                    <span>${checked ? 'En comparador' : 'Comparar'}</span>
                   </label>
                   <button type="button" data-add-model="${item.id}" class="font-semibold text-white hover:text-[#ed1c24] bg-transparent border-0 p-0 cursor-pointer transition-colors">
                     + Cotizar
@@ -1523,23 +1602,22 @@
             const isStock = item.availability === 'stock';
             const checked = state.compare.includes(item.id);
             const sole = (item.specs && item.specs.SUELA) ? item.specs.SUELA : 'N/A';
-            const corrida = (item.specs && item.specs.CORRIDA) ? item.specs.CORRIDA : 'Única';
+            const corrida = (item.specs && item.specs.CORRIDA) ? item.specs.CORRIDA.replace(/\s*\(PUNTOS MEDIOS\)/i, '') : 'Única';
             return `
-              <tr class="hover:bg-white/[0.02] transition-colors">
-                <td class="py-3.5 pr-4"><input type="checkbox" ${checked ? 'checked' : ''} data-cmp-id="${item.id}" class="cursor-pointer accent-[#ed1c24]" aria-label="Comparar ${item.model}" /></td>
-                <td class="py-3.5 px-4">
+              <tr class="${checked ? 'bg-white/[0.04]' : 'hover:bg-white/[0.02]'} transition-colors">
+                <td class="py-3 pr-2"><input type="checkbox" ${checked ? 'checked' : ''} data-cmp-id="${item.id}" class="w-4 h-4 cursor-pointer accent-[#ed1c24]" aria-label="Comparar ${item.model}" /></td>
+                <td class="py-3 px-2.5 max-w-[230px]">
                   <button type="button" data-open-model="${item.id}" class="text-left bg-transparent border-0 p-0 cursor-pointer">
-                    <div class="font-semibold text-white hover:text-[#ed1c24]">${item.functionalTitle}</div>
-                    <div class="text-[#a1a1aa]">${item.model}</div>
+                    <div class="font-semibold text-white hover:text-[#ed1c24] leading-snug">${item.functionalTitle}</div>
+                    <div class="text-[#a1a1aa]">${item.model} · ${item.brand}</div>
                   </button>
                 </td>
-                <td class="py-3.5 px-4 text-[#d4d4d8]">${item.brand}</td>
-                <td class="py-3.5 px-4 text-[#d4d4d8] whitespace-nowrap">${item.protectionLabel}</td>
-                <td class="py-3.5 px-4 text-[#a1a1aa] whitespace-nowrap">${item.category === 'accesorio' ? 'N/A' : 'Policarbonato 101.7 J'}</td>
-                <td class="py-3.5 px-4 text-[#a1a1aa] max-w-[200px] truncate">${sole}</td>
-                <td class="py-3.5 px-4 text-[#a1a1aa] whitespace-nowrap">${corrida}</td>
-                <td class="py-3.5 px-4 whitespace-nowrap ${isStock ? 'text-emerald-400 font-medium' : 'text-[#a1a1aa]'}">${isStock ? 'Stock' : 'Pedido'}</td>
-                <td class="py-3.5 pl-4 text-right whitespace-nowrap space-x-3">
+                <td class="py-3 px-2.5 text-[#d4d4d8] whitespace-nowrap">${item.protectionLabel}</td>
+                <td class="py-3 px-2.5 text-[#a1a1aa] whitespace-nowrap">${item.category === 'accesorio' ? 'N/A' : 'Policarbonato'}</td>
+                <td class="py-3 px-2.5 text-[#a1a1aa] max-w-[175px] truncate" title="${sole}">${sole}</td>
+                <td class="py-3 px-2.5 text-[#a1a1aa] whitespace-nowrap">${corrida}</td>
+                <td class="py-3 px-2.5 whitespace-nowrap ${isStock ? 'text-emerald-400 font-medium' : 'text-[#a1a1aa]'}">${isStock ? 'Stock' : 'Pedido'}</td>
+                <td class="py-3 pl-2.5 text-right whitespace-nowrap space-x-2.5">
                   <button type="button" data-open-model="${item.id}" class="text-[#d4d4d8] hover:text-white underline underline-offset-4 bg-transparent border-0 cursor-pointer">Ficha</button>
                   <button type="button" data-add-model="${item.id}" class="font-semibold text-[#ed1c24] hover:underline bg-transparent border-0 cursor-pointer">+ Cotizar</button>
                 </td>
@@ -1574,8 +1652,11 @@
         renderCatalog();
       });
 
-      el('clear-compare-btn').addEventListener('click', () => { state.compare = []; el('compare-bar').classList.add('hidden'); renderCatalog(); });
-      el('open-compare-btn').addEventListener('click', () => {
+      function openCompareModal() {
+        if (state.compare.length < 2) {
+          showToast('Selecciona al menos 2 modelos para comparar.');
+          return;
+        }
         const models = state.compare.map((id) => CATALOG.find((x) => x.id === id)).filter(Boolean);
         const rows = [
           ['Línea', (m) => m.brand],
@@ -1615,7 +1696,16 @@
           </table>
         `;
         el('compare-modal').classList.remove('hidden');
-      });
+      }
+      function clearCompare() {
+        state.compare = [];
+        renderCompareDock();
+        renderCatalog();
+      }
+      el('clear-compare-btn').addEventListener('click', clearCompare);
+      el('dock-clear-btn').addEventListener('click', clearCompare);
+      el('open-compare-btn').addEventListener('click', openCompareModal);
+      el('dock-compare-btn').addEventListener('click', openCompareModal);
       el('close-compare-modal').addEventListener('click', () => el('compare-modal').classList.add('hidden'));
       el('compare-modal').addEventListener('click', (e) => { if (e.target === el('compare-modal')) el('compare-modal').classList.add('hidden'); });
 
@@ -1807,6 +1897,7 @@
         if (e.key === 'Escape') { closeProductModal(); closeRfqDrawer(); closeCmdK(); el('compare-modal').classList.add('hidden'); }
       });
 
+      renderCompareDock();
       renderCatalog();
       renderRfqMatrix();
       if (location.hash.startsWith('#modelo=')) openProductModal(decodeURIComponent(location.hash.replace('#modelo=', '')));
