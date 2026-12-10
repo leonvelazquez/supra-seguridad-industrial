@@ -3,33 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SUPRA Seguridad Industrial S.A. de C.V. | Catálogo Oficial de Calzado Industrial</title>
-  <meta name="description" content="Catálogo oficial B2B de SUPRA Seguridad Industrial S.A. de C.V. en León, Guanajuato. 40 modelos de calzado industrial certificado NOM-113-STPS-2009 (NYCE) y 3 accesorios técnicos. Sistema de Gestión de Calidad ISO 9001:2015." />
+  <title>SUPRA Seguridad Industrial S.A. de C.V. | Calzado Industrial Certificado B2B</title>
+  <meta name="description" content="Portal B2B oficial de SUPRA Seguridad Industrial S.A. de C.V. en León, Guanajuato. 40 modelos de calzado industrial Workmastin y Borsoni + 3 accesorios técnicos certificados NOM-113-STPS-2009 (NYCE) e ISO 9001:2015." />
   <meta name="theme-color" content="#09090b" />
   <link rel="canonical" href="https://leonvelazquez.github.io/supra-seguridad-industrial/" />
 
-  <!-- Official Favicons (Generated from supralogo/logo.jpg) -->
-  <link rel="shortcut icon" href="favicon.ico?v=4" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=4" />
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=4" />
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4" />
+  <!-- Official Favicons (supralogo/logo.jpg) -->
+  <link rel="shortcut icon" href="favicon.ico?v=5" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=5" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=5" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=5" />
 
-  <!-- Open Graph / WhatsApp Preview -->
+  <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SUPRA Seguridad Industrial S.A. de C.V." />
   <meta property="og:locale" content="es_MX" />
   <meta property="og:url" content="https://leonvelazquez.github.io/supra-seguridad-industrial/" />
-  <meta property="og:title" content="SUPRA Seguridad Industrial | Catálogo Oficial B2B" />
-  <meta property="og:description" content="40 modelos de calzado industrial certificado NOM-113-STPS-2009 (NYCE) y 3 accesorios técnicos. Stock en planta y desarrollos sobre pedido desde León, Gto." />
-  <meta property="og:image" content="https://leonvelazquez.github.io/supra-seguridad-industrial/og-image.jpg?v=4" />
+  <meta property="og:title" content="SUPRA Seguridad Industrial | Portal B2B y Catálogo Oficial" />
+  <meta property="og:description" content="40 modelos de calzado industrial Workmastin y Borsoni + 3 accesorios técnicos. Cotización RFQ formal, matriz de tallas, fichas PDF y certificación NOM-113-STPS-2009 / ISO 9001:2015." />
+  <meta property="og:image" content="https://leonvelazquez.github.io/supra-seguridad-industrial/og-image.jpg?v=5" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-
-  <!-- Twitter / X Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="SUPRA Seguridad Industrial | Catálogo Oficial B2B" />
-  <meta name="twitter:description" content="Catálogo oficial de calzado de seguridad NOM-113-STPS-2009 e ISO 9001:2015. Workmastin New Generation y Borsoni." />
-  <meta name="twitter:image" content="https://leonvelazquez.github.io/supra-seguridad-industrial/og-image.jpg?v=4" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
@@ -38,9 +32,10 @@
   <style>
     :root {
       --supra-bg: #09090b;
-      --supra-surface: #121216;
-      --supra-surface-2: #18181d;
-      --supra-border: rgba(255, 255, 255, 0.11);
+      --supra-surface: #111114;
+      --supra-surface-2: #17171c;
+      --supra-border: rgba(255, 255, 255, 0.10);
+      --supra-border-strong: rgba(255, 255, 255, 0.18);
       --supra-ink: #fafafa;
       --supra-muted: #a1a1aa;
       --supra-red: #ed1c24;
@@ -60,31 +55,36 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-variant-numeric: tabular-nums;
       font-size: 15px;
-      line-height: 1.55;
+      line-height: 1.6;
       overflow-x: hidden;
     }
 
     .hero-title {
-      font-size: clamp(2.15rem, 4.4vw, 3.65rem);
-      line-height: 1.04;
-      letter-spacing: -0.03em;
+      font-size: clamp(2.45rem, 5.1vw, 4.35rem);
+      line-height: 1.01;
+      letter-spacing: -0.035em;
       font-weight: 800;
     }
 
     .section-title {
-      font-size: clamp(1.55rem, 2.8vw, 2.25rem);
-      line-height: 1.12;
-      letter-spacing: -0.025em;
+      font-size: clamp(1.65rem, 3vw, 2.4rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
       font-weight: 700;
     }
 
     .btn-supra {
       background-color: var(--supra-red);
       color: #ffffff;
-      transition: background-color 180ms ease, transform 180ms ease;
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms ease;
     }
     .btn-supra:hover {
       background-color: var(--supra-red-hover);
+    }
+
+    /* Refined gallery mat for unmodified studio product photography */
+    .gallery-mat {
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f3f3f1 68%, #e9e9e6 100%);
     }
 
     .tab-active {
@@ -93,24 +93,18 @@
       font-weight: 600;
     }
 
-    .header-scrolled {
-      background-color: rgba(9, 9, 11, 0.94);
-      border-bottom-color: var(--supra-border);
-      backdrop-filter: blur(12px);
-    }
-
-    .studio-frame {
-      background: linear-gradient(180deg, #f8f8f9 0%, #ededf0 100%);
+    .rfq-tab-active {
+      background-color: #1c1c22;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.2);
     }
 
     @keyframes pop {
       0% { transform: scale(1); }
-      50% { transform: scale(1.25); }
+      50% { transform: scale(1.22); }
       100% { transform: scale(1); }
     }
-    .cart-pop {
-      animation: pop 280ms ease;
-    }
+    .cart-pop { animation: pop 280ms ease; }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto !important; }
@@ -118,51 +112,47 @@
     }
   </style>
 </head>
-<body class="antialiased">
+<body class="antialiased selection:bg-[#ed1c24]/30 selection:text-white">
 
-  <!-- Sticky Header -->
-  <header id="site-header" class="fixed top-0 inset-x-0 z-40 border-b border-white/10 bg-[#09090b]/90 backdrop-blur-md transition-colors">
+  <!-- Refined Single-Line Sticky Header -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-40 border-b border-white/10 bg-[#09090b]/90 backdrop-blur-xl">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="#inicio" class="flex items-center shrink-0 no-underline" aria-label="SUPRA Seguridad Industrial S.A. de C.V.">
-        <img
-          src="supra_logo_oficial_hd.png"
-          alt="SUPRA Seguridad Industrial SA de CV"
-          class="h-8 sm:h-9 w-auto object-contain"
-        />
+        <img src="supra_logo_oficial_hd.png" alt="SUPRA Seguridad Industrial SA de CV" class="h-8 sm:h-9 w-auto object-contain" />
       </a>
 
-      <nav class="hidden lg:flex items-center gap-6 text-sm text-[#d4d4d8]">
-        <a href="#catalogo" class="hover:text-white transition-colors no-underline">Catálogo (43)</a>
-        <a href="#desarrollos" class="hover:text-white transition-colors no-underline">Desarrollos a la medida</a>
-        <a href="#calidad" class="hover:text-white transition-colors no-underline">Normativa y pruebas</a>
-        <a href="#distribuidores" class="hover:text-white transition-colors no-underline">Distribuidores y RFQ</a>
-        <a href="#contacto" class="hover:text-white transition-colors no-underline">Contacto</a>
+      <nav class="hidden lg:flex items-center gap-7 text-[13px] tracking-wide text-[#a1a1aa]">
+        <a href="#catalogo" class="hover:text-white transition-colors no-underline">Catálogo</a>
+        <a href="#desarrollos" class="hover:text-white transition-colors no-underline">A la medida</a>
+        <a href="#sectores" class="hover:text-white transition-colors no-underline">Sectores</a>
+        <a href="#calidad" class="hover:text-white transition-colors no-underline">Normativa EH&amp;S</a>
+        <a href="#contacto" class="hover:text-white transition-colors no-underline">Planta y Directorio</a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <a
-          href="https://wa.me/524772169531?text=Hola%20Ing.%20Jorge%2C%20me%20interesa%20cotizar%20calzado%20de%20seguridad%20SUPRA."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 text-xs font-semibold no-underline transition-colors"
+      <div class="flex items-center gap-2.5">
+        <button
+          id="open-cmdk-btn"
+          type="button"
+          class="hidden md:inline-flex items-center gap-2.5 px-3 py-1.5 rounded border border-white/12 bg-[#111114] hover:border-white/25 text-xs text-[#a1a1aa] hover:text-white cursor-pointer transition-colors"
         >
-          WhatsApp Directo
-        </a>
+          <span>Buscar modelo o norma...</span>
+          <kbd class="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-mono text-[#d4d4d8]">⌘K</kbd>
+        </button>
 
         <button
-          id="open-cart-btn"
+          id="open-rfq-btn"
           type="button"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded border border-white/15 bg-[#121216] hover:border-[#ed1c24] text-sm font-medium text-white cursor-pointer transition-colors"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded border border-white/15 bg-[#111114] hover:border-[#ed1c24] text-xs sm:text-sm font-medium text-white cursor-pointer transition-colors"
         >
-          <span>Cotización</span>
-          <span id="cart-count" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold rounded bg-[#ed1c24] text-white">0</span>
+          <span>RFQ Corporativo</span>
+          <span id="cart-count" class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1.5 text-[11px] font-bold rounded bg-[#ed1c24] text-white">0</span>
         </button>
 
         <button
           id="mobile-menu-btn"
           type="button"
           aria-label="Abrir menú"
-          class="lg:hidden p-2 rounded border border-white/15 bg-[#121216] text-white cursor-pointer"
+          class="lg:hidden p-2 rounded border border-white/15 bg-[#111114] text-white cursor-pointer"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -171,135 +161,132 @@
       </div>
     </div>
 
-    <!-- Mobile Nav Drawer -->
     <div id="mobile-nav" class="hidden lg:hidden border-t border-white/10 bg-[#09090b] px-4 py-4 space-y-2 text-sm">
-      <a href="#catalogo" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Catálogo Oficial (43 productos)</a>
-      <a href="#desarrollos" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Desarrollos a la medida</a>
-      <a href="#calidad" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Normativa ISO 9001 &amp; NOM-113</a>
-      <a href="#distribuidores" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Distribuidores y Cotización (RFQ)</a>
-      <a href="#contacto" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Directorio y Planta León</a>
+      <a href="#catalogo" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Catálogo Oficial (43)</a>
+      <a href="#desarrollos" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Desarrollos a la Medida</a>
+      <a href="#sectores" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Sectores, Garantía y Wear Trials</a>
+      <a href="#calidad" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Normativa NOM-113 &amp; ISO 9001</a>
+      <a href="#contacto" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Directorio Oficial</a>
     </div>
   </header>
 
-  <!-- Hero Section (100% Official Catalog Photos — Zero AI Placeholders) -->
-  <section id="inicio" class="pt-24 pb-16 sm:pt-28 sm:pb-20 border-b border-white/10 bg-[radial-gradient(ellipse_at_top_right,rgba(237,28,36,0.12),transparent_55%)]">
+  <!-- Editorial Dark-Industrial Flagship Hero -->
+  <section id="inicio" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 border-b border-white/10 bg-[radial-gradient(ellipse_at_top,rgba(237,28,36,0.09),transparent_58%)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <!-- Left Copy -->
-        <div class="lg:col-span-6 space-y-6">
-          <div class="inline-flex items-center gap-2 text-xs px-3 py-1.5 rounded-full bg-white/5 border border-white/15 text-[#e4e4e7]">
-            <span class="w-2 h-2 rounded-full bg-[#ed1c24] shrink-0"></span>
-            <span>Fabricantes directos en León, Gto. · ISO 9001:2015 · NOM-113-STPS-2009</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Editorial Left Column -->
+        <div class="lg:col-span-6 space-y-7">
+          <div class="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.16em] text-[#d4d4d8] border-b border-white/15 pb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#ed1c24] shrink-0"></span>
+            <span>Manufactura Directa · León, Gto. · ISO 9001:2015</span>
           </div>
 
           <h1 class="hero-title text-white">
-            Calzado industrial certificado a la medida de tu operación
+            Ingeniería en calzado industrial a la medida de tu planta
           </h1>
 
-          <p class="text-[15px] sm:text-base text-[#a1a1aa] max-w-xl">
-            Desarrollamos calzado de seguridad <strong class="text-white">Workmastin New Generation</strong> y <strong class="text-white">Borsoni</strong> adecuándonos a las necesidades técnicas y presupuesto de cada planta y distribuidor. Consulta los <strong class="text-white">40 modelos de calzado y 3 accesorios oficiales</strong> con ficha técnica inmediata y cotización directa.
+          <p class="text-[15px] sm:text-base text-[#a1a1aa] max-w-xl leading-relaxed">
+            Portal de procura corporativa de <strong class="text-white">SUPRA Seguridad Industrial S.A. de C.V.</strong> Explora los <strong class="text-white">43 productos oficiales</strong> de nuestras líneas <strong class="text-white">Workmastin</strong> y <strong class="text-white">Borsoni</strong>, arma tu matriz de tallas o carga tu lista CSV y genera un <strong class="text-white">folio formal de cotización (RFQ) en PDF</strong> listo para Compras y EH&amp;S.
           </p>
 
-          <div class="flex flex-wrap items-center gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
             <a href="#catalogo" class="btn-supra inline-flex items-center justify-center px-6 py-3.5 rounded text-sm font-semibold no-underline">
               Explorar catálogo oficial (43)
             </a>
-            <a href="#desarrollos" class="inline-flex items-center justify-center px-5 py-3.5 rounded border border-white/20 bg-[#121216] hover:border-white/40 text-sm font-semibold text-white no-underline transition-colors">
-              Configurar desarrollo a la medida
-            </a>
+            <button id="hero-open-rfq" type="button" class="inline-flex items-center justify-center px-5 py-3.5 rounded border border-white/20 bg-transparent hover:bg-white/5 text-sm font-semibold text-white cursor-pointer transition-colors">
+              Cargar lista CSV / Emitir RFQ
+            </button>
           </div>
 
-          <!-- Official Stats Strip -->
-          <div class="grid grid-cols-3 gap-4 pt-5 border-t border-white/10">
+          <!-- Editorial Architectural Metrics -->
+          <div class="grid grid-cols-3 gap-6 pt-7 border-t border-white/10">
             <div>
-              <div class="text-xl sm:text-2xl font-extrabold text-white">14 + 3</div>
-              <div class="text-xs text-[#a1a1aa]">Modelos y accesorios en stock en planta</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">43</div>
+              <div class="text-xs text-[#a1a1aa] mt-1">Productos oficiales<br/>(40 calzado + 3 accesorios)</div>
             </div>
             <div>
-              <div class="text-xl sm:text-2xl font-extrabold text-white">26</div>
-              <div class="text-xs text-[#a1a1aa]">Modelos especializados sobre pedido</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">17 / 26</div>
+              <div class="text-xs text-[#a1a1aa] mt-1">Stock en planta vs.<br/>Sobre pedido</div>
             </div>
             <div>
-              <div class="text-xl sm:text-2xl font-extrabold text-white">18,000 V</div>
-              <div class="text-xs text-[#a1a1aa]">Protección dieléctrica y líneas ESD</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">18 kV</div>
+              <div class="text-xs text-[#a1a1aa] mt-1">Dieléctrico Tipo III<br/>y líneas ESD certificadas</div>
             </div>
           </div>
         </div>
 
-        <!-- Right Visual Showcase: 3 Real Unmodified Catalog Models -->
-        <div class="lg:col-span-6 space-y-4">
-          <div class="grid grid-cols-2 gap-4">
-            <button type="button" data-open-model="dovel-putpu" class="group text-left rounded-xl overflow-hidden border border-white/15 bg-[#121216] hover:border-[#ed1c24] transition-colors cursor-pointer p-0">
-              <div class="studio-frame aspect-[4/3] flex items-center justify-center p-3">
-                <img src="catalogo/s04_dovel-putpu_1.jpg" alt="Modelo oficial DOVEL-PUtPU — Workmastin New Generation" class="max-h-full max-w-full object-contain group-hover:scale-[1.03] transition-transform duration-300" />
-              </div>
-              <div class="p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                <div class="min-w-0">
-                  <div class="text-xs font-bold text-white truncate">DOVEL-PUtPU</div>
-                  <div class="text-[11px] text-[#a1a1aa]">PU/TPU · 18,000 V · Stock</div>
-                </div>
-                <span class="text-[11px] font-semibold text-[#ed1c24] shrink-0 whitespace-nowrap">Ver ficha →</span>
-              </div>
-            </button>
-
-            <button type="button" data-open-model="panther-pupu" class="group text-left rounded-xl overflow-hidden border border-white/15 bg-[#121216] hover:border-[#ed1c24] transition-colors cursor-pointer p-0">
-              <div class="studio-frame aspect-[4/3] flex items-center justify-center p-3">
-                <img src="catalogo/s05_panther-pupu_1.jpg" alt="Modelo oficial PANTHER-PUPU — Workmastin New Generation" class="max-h-full max-w-full object-contain group-hover:scale-[1.03] transition-transform duration-300" />
-              </div>
-              <div class="p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                <div class="min-w-0">
-                  <div class="text-xs font-bold text-white truncate">PANTHER-PUPU</div>
-                  <div class="text-[11px] text-[#a1a1aa]">PU/PU · 18,000 V · Stock</div>
-                </div>
-                <span class="text-[11px] font-semibold text-[#ed1c24] shrink-0 whitespace-nowrap">Ver ficha →</span>
-              </div>
-            </button>
-
-            <button type="button" data-open-model="war-h" class="col-span-2 group text-left rounded-xl overflow-hidden border border-white/15 bg-[#121216] hover:border-[#ed1c24] transition-colors cursor-pointer p-0">
-              <div class="grid grid-cols-1 sm:grid-cols-12 items-center">
-                <div class="sm:col-span-7 studio-frame h-44 sm:h-48 flex items-center justify-center p-3">
-                  <img src="catalogo/s12_war-h_1.jpg" alt="Modelo oficial wAR-h — Borsoni" class="max-h-full max-w-full object-contain group-hover:scale-[1.03] transition-transform duration-300" />
-                </div>
-                <div class="sm:col-span-5 p-4 space-y-2">
-                  <span class="inline-block text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Stock en planta</span>
-                  <div class="text-sm font-bold text-white">wAR-h · Línea Borsoni</div>
-                  <p class="text-xs text-[#a1a1aa] m-0">Piel oscaria ganado vacuno, suela hule, dieléctrico hasta 11,000 V. Corrida 22–33.</p>
-                  <div class="text-xs font-semibold text-[#ed1c24] pt-1">Ver ficha técnica oficial →</div>
-                </div>
-              </div>
-            </button>
-          </div>
-
-          <!-- Official Certification & Brand Strip -->
-          <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-lg bg-[#121216] border border-white/10">
-            <div class="flex items-center gap-3">
-              <img src="assets/badge_nom113.jpg" alt="Certificación NOM-STPS-NYCE 113-2009" class="h-8 w-auto rounded-sm bg-white p-0.5 object-contain" />
-              <img src="assets/badge_qalliance_iso9001.png" alt="Certificación ISO 9001 Q-Alliance" class="h-9 w-auto rounded-sm bg-white p-0.5 object-contain" />
-              <img src="assets/brand_wm_ng.jpg" alt="Workmastin New Generation" class="h-8 w-auto rounded-sm bg-white p-0.5 object-contain" />
-              <img src="assets/brand_borsoni.jpg" alt="Borsoni" class="h-7 w-auto rounded-sm object-contain" />
+        <!-- Editorial Flagship Product Showcase (Unmodified Real Studio Photos) -->
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl border border-white/15 bg-[#111114] overflow-hidden shadow-2xl">
+            <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between gap-3 text-xs">
+              <span id="hero-stage-brand" class="uppercase tracking-[0.14em] text-[#a1a1aa] font-semibold">Workmastin · Stock en planta</span>
+              <span id="hero-stage-norm" class="text-[#d4d4d8]">NOM-113-STPS-2009 (NYCE)</span>
             </div>
-            <span class="text-[11px] text-[#a1a1aa]">Fotografías reales del Catálogo Oficial SUPRA</span>
+
+            <div class="gallery-mat relative aspect-[4/3] flex items-center justify-center p-6 sm:p-10">
+              <img
+                id="hero-stage-img"
+                src="catalogo/s04_dovel-putpu_1.jpg"
+                alt="Modelo oficial DOVEL-PUtPU — Workmastin"
+                class="max-h-full max-w-full object-contain transition-opacity duration-300"
+              />
+            </div>
+
+            <div class="p-5 sm:p-6 border-t border-white/10 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                  <div id="hero-stage-title" class="text-lg font-bold text-white">Borceguí industrial · Suela PU/TPU</div>
+                  <div id="hero-stage-sub" class="text-xs text-[#a1a1aa] mt-0.5">Código oficial: <span class="text-white font-mono">DOVEL-PUtPU</span> · Dieléctrico hasta 18,000 V · Corrida 23–31</div>
+                </div>
+                <button id="hero-stage-open" type="button" class="shrink-0 px-4 py-2 rounded border border-white/20 bg-[#09090b] hover:border-[#ed1c24] text-xs font-semibold text-white cursor-pointer transition-colors">
+                  Ver ficha y PDF →
+                </button>
+              </div>
+
+              <!-- Flagship Switcher -->
+              <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10">
+                <button type="button" data-hero-id="dovel-putpu" class="hero-pick p-2 rounded-lg border border-[#ed1c24] bg-[#17171c] text-left cursor-pointer transition-colors">
+                  <div class="text-[11px] font-bold text-white truncate">DOVEL-PUtPU</div>
+                  <div class="text-[10px] text-[#a1a1aa] truncate">Workmastin · 18 kV</div>
+                </button>
+                <button type="button" data-hero-id="panther-pupu" class="hero-pick p-2 rounded-lg border border-white/10 bg-[#09090b] hover:border-white/25 text-left cursor-pointer transition-colors">
+                  <div class="text-[11px] font-bold text-white truncate">PANTHER-PUPU</div>
+                  <div class="text-[10px] text-[#a1a1aa] truncate">Workmastin · 18 kV</div>
+                </button>
+                <button type="button" data-hero-id="war-h" class="hero-pick p-2 rounded-lg border border-white/10 bg-[#09090b] hover:border-white/25 text-left cursor-pointer transition-colors">
+                  <div class="text-[11px] font-bold text-white truncate">wAR-h</div>
+                  <div class="text-[10px] text-[#a1a1aa] truncate">Borsoni · Oscaria</div>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Full Parametric Official Catalog (All 43 Items) -->
-  <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-      <div class="max-w-2xl">
-        <p class="text-xs uppercase tracking-wider text-[#ed1c24] font-semibold mb-1">Catálogo Técnico Paramétrico · Fuente Oficial</p>
-        <h2 class="section-title text-white">40 modelos de calzado y 3 accesorios certificados</h2>
-        <p class="mt-2 text-sm text-[#a1a1aa]">
-          Filtra por disponibilidad en planta, nivel de protección dieléctrica o antiestática (ESD), línea y tipo de calzado. Cada ficha técnica se puede compartir por enlace o descargar en PDF.
+  <!-- Full Parametric B2B Catalog (43 Official Products + Grid/Table + Compare) -->
+  <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-24">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div class="max-w-2xl space-y-2">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-[#ed1c24] font-semibold">Catálogo Técnico Paramétrico · 100% Oficial</p>
+        <h2 class="section-title text-white">40 modelos de calzado y 3 accesorios técnicos</h2>
+        <p class="text-sm text-[#a1a1aa]">
+          Cada código de planta se acompaña de su descripción funcional, disponibilidad real y ficha técnica descargable en PDF. Selecciona hasta 3 modelos para compararlos lado a lado.
         </p>
       </div>
-      <div class="text-sm font-medium text-[#d4d4d8]" id="results-counter">Mostrando 43 productos oficiales</div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <span id="results-counter" class="text-xs font-medium text-[#a1a1aa]">Mostrando 43 de 43 productos oficiales</span>
+        <div class="inline-flex rounded-lg border border-white/15 bg-[#111114] p-0.5 text-xs">
+          <button id="view-grid-btn" type="button" class="px-3 py-1.5 rounded-md bg-white/10 text-white font-semibold cursor-pointer border-0">Tarjetas</button>
+          <button id="view-table-btn" type="button" class="px-3 py-1.5 rounded-md bg-transparent text-[#a1a1aa] hover:text-white font-medium cursor-pointer border-0">Tabla técnica</button>
+        </div>
+      </div>
     </div>
 
     <!-- Availability Tabs -->
-    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-white/10 text-sm mb-5" role="tablist" aria-label="Filtrar por disponibilidad">
+    <div class="flex flex-wrap items-center gap-x-7 gap-y-2 border-b border-white/10 text-sm mb-6" role="tablist" aria-label="Filtrar por disponibilidad">
       <button type="button" data-avail="all" class="avail-tab tab-active pb-3 text-[#a1a1aa] hover:text-white cursor-pointer bg-transparent border-x-0 border-t-0">
         Todos (43)
       </button>
@@ -314,20 +301,20 @@
       </button>
     </div>
 
-    <!-- Search & Parametric Select Filters -->
+    <!-- Parametric Filters -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 mb-8">
       <div class="lg:col-span-5">
         <label for="catalog-search" class="sr-only">Buscar modelo, suela o material</label>
         <input
           id="catalog-search"
           type="search"
-          placeholder="Buscar modelo (DOVEL, PANTHER, wAR-h, MEGAOHM, ROPTEX), suela o corte..."
-          class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#121216] text-white placeholder:text-[#71717a] text-sm focus:outline-none focus:border-[#ed1c24]"
+          placeholder="Buscar por código (DOVEL, PANTHER, wAR-h, MEGAOHM), suela, corte o corrida..."
+          class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#111114] text-white placeholder:text-[#71717a] text-sm focus:outline-none focus:border-[#ed1c24]"
         />
       </div>
       <div class="lg:col-span-3">
-        <label for="protection-filter" class="sr-only">Filtrar por protección</label>
-        <select id="protection-filter" class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#121216] text-white text-sm focus:outline-none focus:border-[#ed1c24]">
+        <label for="protection-filter" class="sr-only">Protección eléctrica</label>
+        <select id="protection-filter" class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#111114] text-white text-sm focus:outline-none focus:border-[#ed1c24]">
           <option value="all">Protección: Todas</option>
           <option value="18000">Dieléctrico 18,000 V</option>
           <option value="14000">Dieléctrico 14,000 V</option>
@@ -338,7 +325,7 @@
       </div>
       <div class="lg:col-span-2">
         <label for="style-filter" class="sr-only">Tipo de calzado</label>
-        <select id="style-filter" class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#121216] text-white text-sm focus:outline-none focus:border-[#ed1c24]">
+        <select id="style-filter" class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#111114] text-white text-sm focus:outline-none focus:border-[#ed1c24]">
           <option value="all">Tipo: Todos</option>
           <option value="borcegui">Borceguí</option>
           <option value="choclo">Choclo</option>
@@ -348,9 +335,9 @@
       </div>
       <div class="lg:col-span-2">
         <label for="brand-filter" class="sr-only">Línea o marca</label>
-        <select id="brand-filter" class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#121216] text-white text-sm focus:outline-none focus:border-[#ed1c24]">
-          <option value="all">Marca: Todas</option>
-          <option value="Workmastin New Generation">Workmastin NG</option>
+        <select id="brand-filter" class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#111114] text-white text-sm focus:outline-none focus:border-[#ed1c24]">
+          <option value="all">Línea: Todas</option>
+          <option value="Workmastin">Workmastin</option>
           <option value="Borsoni">Borsoni</option>
           <option value="SUPRA Industrial">SUPRA Industrial</option>
           <option value="Accesorios SUPRA">Accesorios</option>
@@ -358,109 +345,117 @@
       </div>
     </div>
 
-    <!-- Product Grid -->
+    <!-- Grid View -->
     <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
 
-    <div id="empty-state" class="hidden text-center py-14 border border-white/10 rounded-xl bg-[#121216]">
-      <p class="text-white font-semibold">No se encontraron modelos con esos filtros.</p>
+    <!-- High-Density Table View -->
+    <div id="catalog-table-wrap" class="hidden overflow-x-auto rounded-xl border border-white/12 bg-[#111114]">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead>
+          <tr class="border-b border-white/10 bg-[#17171c] text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+            <th class="py-3.5 px-4">Comp.</th>
+            <th class="py-3.5 px-4">Modelo / Descripción funcional</th>
+            <th class="py-3.5 px-4">Línea</th>
+            <th class="py-3.5 px-4">Protección</th>
+            <th class="py-3.5 px-4">Suela</th>
+            <th class="py-3.5 px-4">Corrida</th>
+            <th class="py-3.5 px-4">Disponibilidad</th>
+            <th class="py-3.5 px-4 text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="catalog-table-body" class="divide-y divide-white/10"></tbody>
+      </table>
+    </div>
+
+    <div id="empty-state" class="hidden text-center py-16 border border-white/10 rounded-xl bg-[#111114]">
+      <p class="text-white font-semibold">No se encontraron productos con esos filtros.</p>
       <button id="reset-filters-btn" type="button" class="mt-3 text-sm text-[#ed1c24] hover:underline bg-transparent border-0 cursor-pointer font-semibold">
-        Limpiar filtros y ver los 43 productos
+        Restablecer filtros y mostrar los 43 productos oficiales
       </button>
     </div>
   </section>
 
-  <!-- Custom Developments Configurator (Anchored to Slide 48 & Real Catalog Options) -->
-  <section id="desarrollos" class="border-t border-white/10 bg-[#121216]/60 py-16 sm:py-20">
+  <!-- Engineering-Guarded "Desarrollos a la Medida" Configurator -->
+  <section id="desarrollos" class="border-t border-white/10 bg-[#111114]/70 py-20 sm:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <div class="lg:col-span-5 space-y-5">
-          <p class="text-xs uppercase tracking-wider text-[#ed1c24] font-semibold">Desarrollos Especiales · Mejora Continua</p>
-          <h2 class="section-title text-white">Adecuamos el calzado a tu planta y presupuesto</h2>
-          <p class="text-sm text-[#a1a1aa]">
-            En SUPRA Seguridad Industrial nos especializamos en desarrollar soluciones específicas de calzado industrial priorizando la seguridad del operador, combinando nuestras plataformas probadas con la suela, protección y accesorios exactos que exige tu proceso.
-          </p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 space-y-6">
+          <div class="space-y-2.5">
+            <p class="text-[11px] uppercase tracking-[0.16em] text-[#ed1c24] font-semibold">Ingeniería de Producto · Candados Técnicos</p>
+            <h2 class="section-title text-white">Desarrollos a la medida sin combinaciones inválidas</h2>
+            <p class="text-sm text-[#a1a1aa] leading-relaxed">
+              Cada plataforma base restringe automáticamente las suelas, niveles de protección eléctrica y mínimos compatibles según su construcción real de planta, evitando rechazos posteriores en ingeniería.
+            </p>
+          </div>
 
-          <figure class="rounded-xl overflow-hidden border border-white/15 bg-[#121216]">
-            <div class="studio-frame aspect-[4/3] flex items-center justify-center p-4">
-              <img id="cfg-preview-img" src="catalogo/s04_dovel-putpu_1.jpg" alt="Modelo base seleccionado del catálogo oficial" class="max-h-full max-w-full object-contain" />
+          <figure class="rounded-xl overflow-hidden border border-white/15 bg-[#111114]">
+            <div class="gallery-mat aspect-[4/3] flex items-center justify-center p-6">
+              <img id="cfg-preview-img" src="catalogo/s04_dovel-putpu_1.jpg" alt="Plataforma base seleccionada" class="max-h-full max-w-full object-contain" />
             </div>
-            <figcaption class="px-4 py-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span id="cfg-preview-title" class="font-bold text-white">Base: DOVEL-PUtPU · Workmastin NG</span>
-              <span id="cfg-preview-badge" class="text-[#d4d4d8]">NOM-113-STPS-2009 (NYCE)</span>
+            <figcaption class="px-5 py-3.5 border-t border-white/10 space-y-1">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span id="cfg-preview-title" class="font-bold text-white">DOVEL-PUtPU · Workmastin</span>
+                <span id="cfg-preview-avail" class="text-emerald-300 font-semibold">Stock en planta</span>
+              </div>
+              <p id="cfg-guardrail-note" class="text-[11px] text-[#a1a1aa] m-0">Plataforma 100% dieléctrica compatible con suelas PU/TPU o PU/PU de doble densidad.</p>
             </figcaption>
           </figure>
         </div>
 
-        <div class="lg:col-span-7 rounded-xl border border-white/15 bg-[#121216] p-5 sm:p-8 space-y-6">
+        <div class="lg:col-span-7 rounded-2xl border border-white/15 bg-[#09090b] p-6 sm:p-8 space-y-6">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label for="cfg-model" class="block text-xs font-medium text-[#a1a1aa] mb-2">Plataforma / modelo base oficial</label>
-              <select id="cfg-model" class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed1c24]">
-                <option value="dovel-putpu">DOVEL-PUtPU (Borceguí Nubuck · Stock)</option>
-                <option value="panther-pupu">PANTHER-PUPU (Borceguí Micropiel · Stock)</option>
-                <option value="war-h">wAR-h (Borsoni Piel Oscaria · Stock)</option>
-                <option value="megaohm">MEGAOHM (Antiestático ESD · Stock)</option>
-                <option value="roptex-pw">ROPTEX-PW (Bota Roper 18 kV · Pedido)</option>
-                <option value="p401vudg">P401VUDG (Botín Fundidor · Pedido)</option>
-                <option value="fp-gm-pu">Fp-GM-PU (Con Metatarsal Integral · Pedido)</option>
+              <label for="cfg-model" class="block text-xs font-medium text-[#a1a1aa] mb-2">1. Plataforma base oficial</label>
+              <select id="cfg-model" class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#111114] text-white text-sm focus:outline-none focus:border-[#ed1c24]">
+                <option value="dovel-putpu">DOVEL-PUtPU — Borceguí Nubuck (Stock)</option>
+                <option value="panther-pupu">PANTHER-PUPU — Borceguí Micropiel (Stock)</option>
+                <option value="war-h">wAR-h — Borsoni Piel Oscaria (Stock)</option>
+                <option value="megaohm">MEGAOHM — Borceguí ESD Antiestático (Stock)</option>
+                <option value="roptex-pw">ROPTEX-PW — Bota Roper 18 kV (Pedido)</option>
+                <option value="p401vudg">P401VUDG — Botín Fundidor (Pedido)</option>
+                <option value="fp-gm-pu">Fp-GM-PU — Metatarsal Integral (Pedido)</option>
               </select>
             </div>
 
             <div>
-              <label for="cfg-protection" class="block text-xs font-medium text-[#a1a1aa] mb-2">Protección eléctrica requerida</label>
-              <select id="cfg-protection" class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed1c24]">
-                <option value="Dieléctrico hasta 18,000 V">Dieléctrico hasta 18,000 V (Tipo III)</option>
-                <option value="Dieléctrico hasta 14,000 V">Dieléctrico hasta 14,000 V (Tipo III)</option>
-                <option value="Dieléctrico hasta 11,000 V">Dieléctrico hasta 11,000 V (Tipo III)</option>
-                <option value="Antiestático ESD (100 kΩ – 1,000,000 kΩ)">Antiestático ESD (100 kΩ – 1,000,000 kΩ)</option>
-              </select>
+              <label for="cfg-protection" class="block text-xs font-medium text-[#a1a1aa] mb-2">2. Protección eléctrica compatible</label>
+              <select id="cfg-protection" class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#111114] text-white text-sm focus:outline-none focus:border-[#ed1c24]"></select>
             </div>
 
             <div>
-              <label for="cfg-sole" class="block text-xs font-medium text-[#a1a1aa] mb-2">Tecnología de suela</label>
-              <select id="cfg-sole" class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed1c24]">
-                <option value="Doble densidad PU/TPU antiderrapante (ácidos y aceites)">Doble densidad PU/TPU (ácidos y aceites)</option>
-                <option value="Doble densidad PU/PU alta densidad">Doble densidad PU/PU alta densidad</option>
-                <option value="Doble densidad PU/Hule Acrilonitrilo">Doble densidad PU/Hule Acrilonitrilo</option>
-                <option value="Hule / Hule Acrilonitrilo">Hule / Hule Acrilonitrilo</option>
-                <option value="EVA con injertos de hule (ultraligero)">EVA con injertos de hule (ultraligero)</option>
-                <option value="Elastómero antiderrapante">Elastómero antiderrapante</option>
-              </select>
+              <label for="cfg-sole" class="block text-xs font-medium text-[#a1a1aa] mb-2">3. Suela técnicamente válida</label>
+              <select id="cfg-sole" class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#111114] text-white text-sm focus:outline-none focus:border-[#ed1c24]"></select>
             </div>
 
             <div>
-              <label for="cfg-accessory" class="block text-xs font-medium text-[#a1a1aa] mb-2">Accesorio técnico oficial opcional</label>
-              <select id="cfg-accessory" class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed1c24]">
-                <option value="Sin accesorio adicional (Plantilla estándar)">Sin accesorio adicional</option>
-                <option value="Planta Anticlavo (anti-penetración)">+ Planta Anticlavo (anti-penetración)</option>
-                <option value="Protector Metatarsal ARTI (articulado 2 piezas)">+ Protector Metatarsal ARTI (articulado)</option>
+              <label for="cfg-accessory" class="block text-xs font-medium text-[#a1a1aa] mb-2">4. Accesorio oficial opcional</label>
+              <select id="cfg-accessory" class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#111114] text-white text-sm focus:outline-none focus:border-[#ed1c24]">
+                <option value="Estándar de catálogo">Estándar de catálogo</option>
+                <option value="+ Planta Anticlavo (anti-penetración)">+ Planta Anticlavo (anti-penetración)</option>
+                <option value="+ Protector Metatarsal ARTI (articulado)">+ Protector Metatarsal ARTI (articulado)</option>
                 <option value="Plantilla Confort de Poliuretano">Plantilla Confort de Poliuretano</option>
               </select>
             </div>
 
             <div class="sm:col-span-2">
-              <label for="cfg-qty" class="block text-xs font-medium text-[#a1a1aa] mb-2">Volumen estimado para cotización</label>
-              <select id="cfg-qty" class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed1c24]">
-                <option value="30">30 pares (Evaluación / prueba piloto)</option>
-                <option value="100" selected>100 pares (Dotación de área / distribuidor)</option>
-                <option value="300">300 pares (Dotación de planta / contrato)</option>
-                <option value="500">500+ pares (Desarrollo especial / licitación)</option>
-              </select>
+              <label for="cfg-qty" class="block text-xs font-medium text-[#a1a1aa] mb-2">5. Volumen objetivo</label>
+              <select id="cfg-qty" class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#111114] text-white text-sm focus:outline-none focus:border-[#ed1c24]"></select>
             </div>
           </div>
 
-          <div class="border-t border-white/10 pt-5 space-y-2.5 text-sm">
+          <!-- Transparent Technical & Lead-Time Summary -->
+          <div class="border-t border-white/10 pt-5 space-y-3 text-xs sm:text-sm">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-              <span class="text-[#a1a1aa]">Especificación configurada</span>
-              <span id="cfg-summary" class="font-semibold text-white sm:text-right">DOVEL-PUtPU · Dieléctrico hasta 18,000 V</span>
+              <span class="text-[#a1a1aa]">Especificación validada</span>
+              <span id="cfg-summary" class="font-semibold text-white sm:text-right"></span>
             </div>
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-              <span class="text-[#a1a1aa]">Casco oficial de catálogo</span>
-              <span class="text-[#d4d4d8] sm:text-right">Policarbonato · Impacto 101.7 J · Compresión 1,135 Kg</span>
+              <span class="text-[#a1a1aa]">Estatus de producción y entrega</span>
+              <span id="cfg-leadtime" class="text-[#d4d4d8] sm:text-right"></span>
             </div>
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-              <span class="text-[#a1a1aa]">Certificación aplicable</span>
-              <span class="text-[#d4d4d8] sm:text-right">NOM-113-STPS-2009 (NYCE) · ISO 9001:2015</span>
+              <span class="text-[#a1a1aa]">Casco y normativa aplicable</span>
+              <span class="text-[#d4d4d8] sm:text-right">Policarbonato (101.7 J · 1,135 Kg) · NOM-113-STPS-2009</span>
             </div>
           </div>
 
@@ -469,7 +464,7 @@
               Descargar especificación en PDF
             </button>
             <button id="cfg-add-btn" type="button" class="btn-supra px-6 py-3 rounded-lg text-sm font-semibold border-0 cursor-pointer">
-              + Agregar configuración a cotización
+              + Agregar al pedido RFQ
             </button>
           </div>
         </div>
@@ -477,201 +472,220 @@
     </div>
   </section>
 
-  <!-- Quality, Certifications, Quality Policy & Real Field Videos -->
-  <section id="calidad" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-t border-white/10">
-    <div class="max-w-3xl mb-10">
-      <p class="text-xs uppercase tracking-wider text-[#ed1c24] font-semibold mb-1">Respaldo Normativo y Sistema de Gestión</p>
-      <h2 class="section-title text-white">Certificaciones oficiales, política de calidad y pruebas reales</h2>
-      <p class="mt-2 text-sm text-[#a1a1aa]">
-        Información verificable para comités de Seguridad e Higiene (EH&amp;S), auditorías de proveedores y procesos de licitación industrial en México.
+  <!-- Sectors, Factory Warranty & On-Site Wear Trials (Gap 5) -->
+  <section id="sectores" class="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-24 border-t border-white/10">
+    <div class="max-w-3xl mb-12 space-y-2">
+      <p class="text-[11px] uppercase tracking-[0.16em] text-[#ed1c24] font-semibold">Aplicaciones Industriales, Garantía y Pruebas en Planta</p>
+      <h2 class="section-title text-white">Acompañamiento consultivo de planta a planta</h2>
+      <p class="text-sm text-[#a1a1aa]">
+        Combinamos autoservicio digital con soporte directo de ingeniería desde León, Guanajuato para garantizar la selección correcta antes de cada dotación anual.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
-      <!-- NOM-113 Card -->
-      <div class="lg:col-span-7 rounded-xl border border-white/15 bg-[#121216] p-6 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
-          <div>
-            <p class="text-xs uppercase tracking-wider text-[#ed1c24] font-semibold">Parámetros oficiales del catálogo</p>
-            <h3 class="text-base font-bold text-white mt-0.5">NOM-113-STPS-2009 (NYCE)</h3>
-          </div>
-          <img src="assets/badge_nom113.jpg" alt="Sello oficial NOM-STPS-NYCE 113-2009" class="h-10 w-auto rounded bg-white p-1 object-contain" />
-        </div>
+    <!-- Industrial Sectors Mapped to Real Catalog Filters -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+      <button type="button" data-sector-filter="18000" class="text-left p-6 rounded-xl border border-white/10 bg-[#111114] hover:border-[#ed1c24] transition-colors cursor-pointer space-y-2.5">
+        <div class="text-xs font-mono text-[#ed1c24]">01 / ALTA TENSIÓN</div>
+        <h3 class="text-base font-bold text-white m-0">Sector Eléctrico y Energía</h3>
+        <p class="text-xs text-[#a1a1aa] m-0">Modelos 100% dieléctricos hasta 18,000 V con casco de policarbonato libre de metal (`DOVEL-PUtPU`, `PANTHER-PUPU`, `ROPTEX-PW`).</p>
+        <div class="text-xs font-semibold text-white pt-1">Filtrar modelos 18 kV →</div>
+      </button>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="p-4 rounded-lg bg-[#09090b] border border-white/10">
-            <div class="text-xs text-[#a1a1aa]">Impacto en puntera</div>
-            <div class="text-xl font-extrabold text-white mt-1">101.7 J</div>
-            <div class="text-xs text-[#a1a1aa] mt-1">Casco de policarbonato (Tipo II)</div>
-          </div>
-          <div class="p-4 rounded-lg bg-[#09090b] border border-white/10">
-            <div class="text-xs text-[#a1a1aa]">Compresión estática</div>
-            <div class="text-xl font-extrabold text-white mt-1">1,135 Kg</div>
-            <div class="text-xs text-[#a1a1aa] mt-1">Resistencia estructural certificada</div>
-          </div>
-          <div class="p-4 rounded-lg bg-[#09090b] border border-white/10">
-            <div class="text-xs text-[#a1a1aa]">Dieléctrico / ESD</div>
-            <div class="text-xl font-extrabold text-white mt-1">Hasta 18 kV</div>
-            <div class="text-xs text-[#a1a1aa] mt-1">11–18 kV (Tipo III) · ESD 100k–1M kΩ</div>
-          </div>
-        </div>
+      <button type="button" data-sector-filter="esd" class="text-left p-6 rounded-xl border border-white/10 bg-[#111114] hover:border-[#ed1c24] transition-colors cursor-pointer space-y-2.5">
+        <div class="text-xs font-mono text-[#ed1c24]">02 / DISIPATIVO ESD</div>
+        <h3 class="text-base font-bold text-white m-0">Electrónica y Automotriz</h3>
+        <p class="text-xs text-[#a1a1aa] m-0">Línea antiestática ESD (100 kΩ–1,000,000 kΩ) con plantilla de costuras conductivas (`MEGAOHM`, `Tich-esd`, `P-101-PU-ESD`).</p>
+        <div class="text-xs font-semibold text-white pt-1">Filtrar línea ESD →</div>
+      </button>
 
-        <div class="rounded-lg bg-[#09090b] border border-white/10 p-4 space-y-2">
-          <div class="text-xs font-semibold text-white uppercase tracking-wider">Política de Calidad Oficial — SUPRA</div>
-          <p class="text-xs text-[#d4d4d8] leading-relaxed m-0">
-            "En SUPRA, nos comprometemos a ofrecer calzado de seguridad que cumpla con los más altos estándares de calidad, satisfaciendo las necesidades y expectativas de nuestros clientes. Garantizamos productos que destacan por su seguridad, comodidad y durabilidad. Asumimos un firme compromiso con la mejora continua y la eficiencia en el desempeño de los procesos de nuestro sistema de gestión, cumpliendo con los requisitos legales y normativos aplicables."
-          </p>
-        </div>
-      </div>
+      <button type="button" data-sector-search="acrilonitrilo" class="text-left p-6 rounded-xl border border-white/10 bg-[#111114] hover:border-[#ed1c24] transition-colors cursor-pointer space-y-2.5">
+        <div class="text-xs font-mono text-[#ed1c24]">03 / QUÍMICO Y FUNDICIÓN</div>
+        <h3 class="text-base font-bold text-white m-0">Metalmecánica e Hidrocarburos</h3>
+        <p class="text-xs text-[#a1a1aa] m-0">Suelas de hule acrilonitrilo y botines fundidores sin agujetas resistentes a aceites y calor (`P401VUDG`, `TOUGH-PUAN`, `BOTIN1-AN`).</p>
+        <div class="text-xs font-semibold text-white pt-1">Ver suelas Acrilonitrilo →</div>
+      </button>
 
-      <!-- ISO 9001 Card -->
-      <div class="lg:col-span-5 rounded-xl border border-white/15 bg-[#121216] p-6 flex flex-col justify-between space-y-5">
-        <div class="space-y-4">
-          <div class="flex items-center justify-between gap-3">
-            <div>
-              <p class="text-xs uppercase tracking-wider text-[#ed1c24] font-semibold">Trazabilidad de manufactura</p>
-              <h3 class="text-base font-bold text-white">ISO 9001:2015 vigente</h3>
-            </div>
-            <div class="flex items-center gap-2">
-              <img src="assets/badge_qalliance_iso9001.png" alt="Q-Alliance ISO 9001" class="h-12 w-auto rounded bg-white p-1 object-contain" />
-              <img src="assets/badge_qalliance_qr.png" alt="QR de verificación Q-Alliance" class="h-12 w-12 rounded bg-white p-1 object-contain" />
-            </div>
-          </div>
-
-          <dl class="divide-y divide-white/10 text-xs">
-            <div class="py-2.5 flex justify-between gap-3">
-              <dt class="text-[#a1a1aa]">Certificado</dt>
-              <dd class="font-semibold text-white text-right">A501QA25-SGC-0805</dd>
-            </div>
-            <div class="py-2.5 flex justify-between gap-3">
-              <dt class="text-[#a1a1aa]">Organismo emisor</dt>
-              <dd class="font-semibold text-white text-right">The Quality Alliance (EMA)</dd>
-            </div>
-            <div class="py-2.5 flex justify-between gap-3">
-              <dt class="text-[#a1a1aa]">Vigencia</dt>
-              <dd class="font-semibold text-white text-right">02 oct 2025 – 01 oct 2028</dd>
-            </div>
-            <div class="py-2.5 flex justify-between gap-3">
-              <dt class="text-[#a1a1aa]">Planta auditada</dt>
-              <dd class="font-semibold text-white text-right">Vicente Suárez #105, León, Gto.</dd>
-            </div>
-          </dl>
-        </div>
-
-        <a
-          href="certificado_iso_9001.jpg"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center justify-center w-full px-4 py-3 rounded-lg border border-white/20 bg-[#09090b] text-xs font-semibold text-white hover:border-[#ed1c24] transition-colors no-underline"
-        >
-          Ver certificado ISO 9001:2015 en alta resolución →
-        </a>
-      </div>
+      <button type="button" data-sector-search="eva" class="text-left p-6 rounded-xl border border-white/10 bg-[#111114] hover:border-[#ed1c24] transition-colors cursor-pointer space-y-2.5">
+        <div class="text-xs font-mono text-[#ed1c24]">04 / CONFORT PROLONGADO</div>
+        <h3 class="text-base font-bold text-white m-0">Logística y Manufactura</h3>
+        <p class="text-xs text-[#a1a1aa] m-0">Choclos y borceguíes ligeros con suela EVA/Hule y plantilla antifatiga de poliuretano (`CLOUD`, `Low CLOUD`, `P-305-VUL`).</p>
+        <div class="text-xs font-semibold text-white pt-1">Ver línea ligera →</div>
+      </button>
     </div>
 
-    <!-- Real Field Demonstrations (Original Client Videos with Safari Posters) -->
-    <div class="border-t border-white/10 pt-10">
-      <div class="mb-6">
-        <h3 class="text-base font-bold text-white">Pruebas visuales de campo (material oficial SUPRA)</h3>
-        <p class="text-xs text-[#a1a1aa] mt-1 max-w-2xl">
-          Demostraciones reales con casco de policarbonato. Material ilustrativo complementario a los informes calibrados de laboratorio NOM-113-STPS-2009.
+    <!-- Warranty + On-Site Wear Trials Strip -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="rounded-xl border border-white/12 bg-[#111114] p-6 sm:p-7 flex flex-col justify-between gap-4">
+        <div class="space-y-2">
+          <div class="text-[11px] uppercase tracking-[0.14em] text-[#ed1c24] font-semibold">Respaldo Directo de Fábrica</div>
+          <h3 class="text-lg font-bold text-white m-0">Garantía de Manufactura bajo ISO 9001:2015</h3>
+          <p class="text-sm text-[#a1a1aa] m-0">
+            Respaldamos cada lote directamente desde nuestra planta en León, Guanajuato contra defectos de fabricación en corte, adhesión de suela y componentes normativos. Los términos formales de garantía y reposición se entregan por escrito en cada cotización corporativa (RFQ).
+          </p>
+        </div>
+        <div class="text-xs text-[#d4d4d8] pt-3 border-t border-white/10">
+          Atención directa de planta sin intermediarios · Trazabilidad por lote certificado.
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-white/12 bg-[#111114] p-6 sm:p-7 flex flex-col justify-between gap-4">
+        <div class="space-y-2">
+          <div class="text-[11px] uppercase tracking-[0.14em] text-[#ed1c24] font-semibold">Programa para Comités de EH&amp;S</div>
+          <h3 class="text-lg font-bold text-white m-0">Pruebas de Desgaste en Planta (Wear Trials)</h3>
+          <p class="text-sm text-[#a1a1aa] m-0">
+            ¿Evaluando un cambio de proveedor para tu planta? Solicita muestras de evaluación en piso operativo para validar ergonomía, tracción y desempeño real con tus supervisores de Seguridad e Higiene antes de emitir tu orden de compra.
+          </p>
+        </div>
+        <div class="pt-2">
+          <button id="request-weartrial-btn" type="button" class="px-5 py-2.5 rounded-lg border border-white/20 bg-[#09090b] hover:border-[#ed1c24] text-xs font-semibold text-white cursor-pointer transition-colors">
+            Solicitar evaluación / Wear Trial en RFQ →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EH&S Normative Documentation, ISO 9001 & Real Field Videos -->
+  <section id="calidad" class="border-t border-white/10 bg-[#111114]/60 py-20 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl mb-12 space-y-2">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-[#ed1c24] font-semibold">Expediente Documental para Comités de EH&amp;S</p>
+        <h2 class="section-title text-white">Certificaciones oficiales, política de calidad y pruebas</h2>
+        <p class="text-sm text-[#a1a1aa]">
+          Evidencia normativa estructurada para auditorías de proveedores y licitaciones industriales en México.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <figure class="rounded-xl border border-white/10 bg-[#121216] overflow-hidden flex flex-col">
-          <video src="test_auto.mp4" poster="poster_auto.jpg" controls muted playsinline preload="metadata" class="w-full aspect-[4/5] object-cover bg-black"></video>
-          <figcaption class="p-4 border-t border-white/10">
-            <div class="font-semibold text-white text-sm">Compresión vehicular</div>
-            <p class="text-xs text-[#a1a1aa] mt-1 m-0">Paso vehicular sobre puntera de policarbonato.</p>
-          </figcaption>
-        </figure>
-        <figure class="rounded-xl border border-white/10 bg-[#121216] overflow-hidden flex flex-col">
-          <video src="test_tabique.mp4" poster="poster_tabique.jpg" controls muted playsinline preload="metadata" class="w-full aspect-[4/5] object-cover bg-black"></video>
-          <figcaption class="p-4 border-t border-white/10">
-            <div class="font-semibold text-white text-sm">Impacto sobre tabique</div>
-            <p class="text-xs text-[#a1a1aa] mt-1 m-0">Integridad del casco protector frente a fractura de tabique.</p>
-          </figcaption>
-        </figure>
-        <figure class="rounded-xl border border-white/10 bg-[#121216] overflow-hidden flex flex-col">
-          <video src="test_block.mp4" poster="poster_block.jpg" controls muted playsinline preload="metadata" class="w-full aspect-[4/5] object-cover bg-black"></video>
-          <figcaption class="p-4 border-t border-white/10">
-            <div class="font-semibold text-white text-sm">Impacto sobre block sólido</div>
-            <p class="text-xs text-[#a1a1aa] mt-1 m-0">Resistencia estructural de suela y casco de policarbonato.</p>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- B2B RFQ & Distributors Section -->
-  <section id="distribuidores" class="border-t border-white/10 bg-[#121216]/60 py-16 sm:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <div class="lg:col-span-5 space-y-5">
-          <p class="text-xs uppercase tracking-wider text-[#ed1c24] font-semibold">Atención Directa a Plantas y Distribuidores</p>
-          <h2 class="section-title text-white">Cotización formal (RFQ) sin intermediarios</h2>
-          <p class="text-sm text-[#a1a1aa]">
-            Atendemos tanto a departamentos de Compras y EH&amp;S de plantas industriales como a nuestra red nacional de distribuidores autorizados. Respuesta directa desde nuestra planta en León, Guanajuato.
-          </p>
-
-          <ul class="space-y-3 text-sm text-[#d4d4d8] pl-0 list-none">
-            <li class="flex items-start gap-2.5"><span class="text-[#ed1c24] font-bold">✓</span><span>Precios preferenciales de fábrica por volumen y surtido de stock inmediato (14 modelos + 3 accesorios).</span></li>
-            <li class="flex items-start gap-2.5"><span class="text-[#ed1c24] font-bold">✓</span><span>Acompañamiento técnico para licitaciones, homologación de proveedores y expedientes NOM-113 / ISO 9001.</span></li>
-            <li class="flex items-start gap-2.5"><span class="text-[#ed1c24] font-bold">✓</span><span>Cotización inmediata vía WhatsApp o correo corporativo sin registros obligatorios.</span></li>
-          </ul>
-        </div>
-
-        <div class="lg:col-span-7 rounded-xl border border-white/15 bg-[#121216] p-6 sm:p-8">
-          <form id="rfq-form" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="rfq-name" class="block text-xs font-medium text-[#a1a1aa] mb-1.5">Nombre completo *</label>
-                <input id="rfq-name" type="text" required placeholder="Ej. Ing. Carlos Méndez" class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed1c24]" />
-              </div>
-              <div>
-                <label for="rfq-company" class="block text-xs font-medium text-[#a1a1aa] mb-1.5">Empresa / Planta / Distribuidora *</label>
-                <input id="rfq-company" type="text" required placeholder="Nombre de la empresa" class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed1c24]" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="rfq-type" class="block text-xs font-medium text-[#a1a1aa] mb-1.5">Perfil de solicitud</label>
-                <select id="rfq-type" class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed1c24]">
-                  <option value="Compra directa para planta (B2B)">Compra directa para planta (B2B)</option>
-                  <option value="Quiero ser Distribuidor Autorizado">Quiero ser Distribuidor Autorizado</option>
-                  <option value="Licitación / Homologación EH&S">Licitación / Homologación EH&amp;S</option>
-                  <option value="Desarrollo de calzado a la medida">Desarrollo de calzado a la medida</option>
-                </select>
-              </div>
-              <div>
-                <label for="rfq-phone" class="block text-xs font-medium text-[#a1a1aa] mb-1.5">Teléfono / WhatsApp *</label>
-                <input id="rfq-phone" type="tel" required placeholder="10 dígitos" class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed1c24]" />
-              </div>
-            </div>
-
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12">
+        <!-- NOM-113 & NYCE Dossier Card -->
+        <div class="lg:col-span-7 rounded-xl border border-white/15 bg-[#09090b] p-6 sm:p-7 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
             <div>
-              <label for="rfq-notes" class="block text-xs font-medium text-[#a1a1aa] mb-1.5">Modelos de interés, volumen y tallas</label>
-              <textarea id="rfq-notes" rows="4" placeholder="Indica los modelos del catálogo, cantidad estimada de pares y ciudad de entrega..." class="w-full px-3.5 py-2.5 rounded-lg border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed1c24]"></textarea>
+              <p class="text-[11px] uppercase tracking-wider text-[#ed1c24] font-semibold">Normatividad Mexicana de Calzado</p>
+              <h3 class="text-base font-bold text-white mt-0.5">NOM-113-STPS-2009 (Organismo NYCE)</h3>
+            </div>
+            <img src="assets/badge_nom113.jpg" alt="Certificación NOM-STPS-NYCE 113-2009" class="h-10 w-auto rounded bg-white p-1 object-contain" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-lg bg-[#111114] border border-white/10">
+              <div class="text-xs text-[#a1a1aa]">Impacto en puntera</div>
+              <div class="text-xl font-extrabold text-white mt-1">101.7 J</div>
+              <div class="text-[11px] text-[#a1a1aa] mt-1">Casco policarbonato (Tipo II)</div>
+            </div>
+            <div class="p-4 rounded-lg bg-[#111114] border border-white/10">
+              <div class="text-xs text-[#a1a1aa]">Compresión estática</div>
+              <div class="text-xl font-extrabold text-white mt-1">1,135 Kg</div>
+              <div class="text-[11px] text-[#a1a1aa] mt-1">Resistencia certificada</div>
+            </div>
+            <div class="p-4 rounded-lg bg-[#111114] border border-white/10">
+              <div class="text-xs text-[#a1a1aa]">Dieléctrico / ESD</div>
+              <div class="text-xl font-extrabold text-white mt-1">11–18 kV</div>
+              <div class="text-[11px] text-[#a1a1aa] mt-1">Tipo III y ESD 100k–1M kΩ</div>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-[#111114] border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="text-xs font-bold text-white">Dictámenes de laboratorio NYCE / EMA por modelo</div>
+              <p class="text-[11px] text-[#a1a1aa] m-0">Los extractos vigentes de pruebas de laboratorio acreditado se adjuntan al expediente formal de cada RFQ para validación de EH&amp;S.</p>
+            </div>
+            <button id="request-nyce-btn" type="button" class="shrink-0 px-4 py-2.5 rounded-lg border border-white/20 bg-[#09090b] hover:border-[#ed1c24] text-xs font-semibold text-white cursor-pointer transition-colors">
+              Solicitar dictámenes NYCE →
+            </button>
+          </div>
+
+          <div class="rounded-lg bg-[#111114] border border-white/10 p-4 space-y-1.5">
+            <div class="text-[11px] font-semibold text-white uppercase tracking-wider">Política de Calidad Oficial — SUPRA</div>
+            <p class="text-xs text-[#d4d4d8] leading-relaxed m-0">
+              "En SUPRA, nos comprometemos a ofrecer calzado de seguridad que cumpla con los más altos estándares de calidad, satisfaciendo las necesidades y expectativas de nuestros clientes. Garantizamos productos que destacan por su seguridad, comodidad y durabilidad. Asumimos un firme compromiso con la mejora continua y la eficiencia en el desempeño de los procesos de nuestro sistema de gestión, cumpliendo con los requisitos legales y normativos aplicables."
+            </p>
+          </div>
+        </div>
+
+        <!-- ISO 9001 Card -->
+        <div class="lg:col-span-5 rounded-xl border border-white/15 bg-[#09090b] p-6 sm:p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-[#ed1c24] font-semibold">Sistema de Gestión de Calidad</p>
+                <h3 class="text-base font-bold text-white">ISO 9001:2015 vigente</h3>
+              </div>
+              <div class="flex items-center gap-2">
+                <img src="assets/badge_qalliance_iso9001.png" alt="Q-Alliance ISO 9001" class="h-12 w-auto rounded bg-white p-1 object-contain" />
+                <img src="assets/badge_qalliance_qr.png" alt="QR de verificación Q-Alliance" class="h-12 w-12 rounded bg-white p-1 object-contain" />
+              </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <button type="submit" class="btn-supra px-6 py-3 rounded-lg text-sm font-semibold border-0 cursor-pointer">
-                Enviar cotización por WhatsApp (Ing. Jorge Velázquez)
-              </button>
-              <button id="rfq-vicente-btn" type="button" class="px-5 py-3 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-sm font-semibold cursor-pointer transition-colors">
-                Enviar a Atención a Clientes (Vicente)
-              </button>
-            </div>
-          </form>
+            <dl class="divide-y divide-white/10 text-xs">
+              <div class="py-3 flex justify-between gap-3">
+                <dt class="text-[#a1a1aa]">Número de certificado</dt>
+                <dd class="font-semibold text-white text-right font-mono">A501QA25-SGC-0805</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-3">
+                <dt class="text-[#a1a1aa]">Organismo certificador</dt>
+                <dd class="font-semibold text-white text-right">The Quality Alliance (EMA)</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-3">
+                <dt class="text-[#a1a1aa]">Vigencia acreditada</dt>
+                <dd class="font-semibold text-white text-right">02 oct 2025 – 01 oct 2028</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-3">
+                <dt class="text-[#a1a1aa]">Planta auditada</dt>
+                <dd class="font-semibold text-white text-right">Vicente Suárez #105, León, Gto.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <a
+            href="certificado_iso_9001.jpg"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center w-full px-4 py-3 rounded-lg border border-white/20 bg-[#111114] text-xs font-semibold text-white hover:border-[#ed1c24] transition-colors no-underline"
+          >
+            Descargar / Ver Certificado ISO 9001:2015 (HD) →
+          </a>
+        </div>
+      </div>
+
+      <!-- Field Demonstrations (Original Videos with Safari Posters) -->
+      <div class="border-t border-white/10 pt-10">
+        <div class="mb-6">
+          <h3 class="text-base font-bold text-white">Demostraciones visuales de campo (referencia complementaria)</h3>
+          <p class="text-xs text-[#a1a1aa] mt-1 max-w-2xl">
+            Material ilustrativo real con casco de policarbonato. Complementa —no sustituye— los reportes calibrados de laboratorio NOM-113-STPS-2009.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <figure class="rounded-xl border border-white/10 bg-[#09090b] overflow-hidden flex flex-col">
+            <video src="test_auto.mp4" poster="poster_auto.jpg" controls muted playsinline preload="metadata" class="w-full aspect-[4/5] object-cover bg-black"></video>
+            <figcaption class="p-4 border-t border-white/10">
+              <div class="font-semibold text-white text-sm">Compresión vehicular</div>
+              <p class="text-xs text-[#a1a1aa] mt-1 m-0">Paso vehicular sobre puntera de policarbonato.</p>
+            </figcaption>
+          </figure>
+          <figure class="rounded-xl border border-white/10 bg-[#09090b] overflow-hidden flex flex-col">
+            <video src="test_tabique.mp4" poster="poster_tabique.jpg" controls muted playsinline preload="metadata" class="w-full aspect-[4/5] object-cover bg-black"></video>
+            <figcaption class="p-4 border-t border-white/10">
+              <div class="font-semibold text-white text-sm">Impacto sobre tabique</div>
+              <p class="text-xs text-[#a1a1aa] mt-1 m-0">Integridad del casco frente a fractura de tabique.</p>
+            </figcaption>
+          </figure>
+          <figure class="rounded-xl border border-white/10 bg-[#09090b] overflow-hidden flex flex-col">
+            <video src="test_block.mp4" poster="poster_block.jpg" controls muted playsinline preload="metadata" class="w-full aspect-[4/5] object-cover bg-black"></video>
+            <figcaption class="p-4 border-t border-white/10">
+              <div class="font-semibold text-white text-sm">Impacto sobre block sólido</div>
+              <p class="text-xs text-[#a1a1aa] mt-1 m-0">Resistencia estructural de suela y casco protector.</p>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Official Contact Directory & Footer (Slide 49 + Official Card) -->
-  <footer id="contacto" class="border-t border-white/10 bg-[#09090b] pt-14 pb-10">
+  <!-- Official Contact Directory & Footer -->
+  <footer id="contacto" class="border-t border-white/10 bg-[#09090b] pt-16 pb-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div class="lg:col-span-4 space-y-4">
@@ -681,43 +695,39 @@
             Vicente Suárez #105, Col. Héroes de Chapultepec,<br />
             C.P. 37190, León de los Aldama, Guanajuato, México.
           </p>
-          <div class="flex flex-wrap items-center gap-3 text-xs">
+          <div class="flex flex-wrap items-center gap-4 text-xs">
             <a href="https://www.instagram.com/suprasafety.mx/" target="_blank" rel="noopener noreferrer" class="text-[#d4d4d8] hover:text-white underline">Instagram @suprasafety.mx</a>
             <a href="https://www.tiktok.com/@suprasafety.mx" target="_blank" rel="noopener noreferrer" class="text-[#d4d4d8] hover:text-white underline">TikTok @suprasafety.mx</a>
-            <a href="https://www.facebook.com/p/SUPRA-61583941082806/" target="_blank" rel="noopener noreferrer" class="text-[#d4d4d8] hover:text-white underline">Facebook Oficial</a>
+            <a href="https://www.facebook.com/p/SUPRA-61583941082806/" target="_blank" rel="noopener noreferrer" class="text-[#d4d4d8] hover:text-white underline">Facebook</a>
           </div>
         </div>
 
         <div class="lg:col-span-8">
-          <h3 class="text-xs uppercase tracking-wider text-[#ed1c24] font-semibold mb-4">Directorio Oficial de Contactos</h3>
+          <h3 class="text-[11px] uppercase tracking-[0.16em] text-[#ed1c24] font-semibold mb-4">Directorio Oficial de Planta</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-            <div class="p-4 rounded-lg bg-[#121216] border border-white/10 space-y-1">
+            <div class="p-4 rounded-xl bg-[#111114] border border-white/10 space-y-1">
               <div class="text-[#a1a1aa]">Director General</div>
               <div class="font-bold text-white">Ing. Jorge Velázquez Islas</div>
               <div><a href="mailto:jorge@supra.shoes" class="text-[#d4d4d8] hover:text-white no-underline">jorge@supra.shoes</a></div>
-              <div><a href="https://wa.me/524772169531" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline font-semibold">WhatsApp / Cel: 477 216 9531</a></div>
+              <div><a href="https://wa.me/524772169531" target="_blank" rel="noopener noreferrer" class="text-[#a1a1aa] hover:text-white">Tel / WhatsApp: 477 216 9531</a></div>
             </div>
-
-            <div class="p-4 rounded-lg bg-[#121216] border border-white/10 space-y-1">
+            <div class="p-4 rounded-xl bg-[#111114] border border-white/10 space-y-1">
               <div class="text-[#a1a1aa]">Atención a Clientes</div>
               <div class="font-bold text-white">Vicente Velázquez</div>
               <div><a href="mailto:vicente@supra.shoes" class="text-[#d4d4d8] hover:text-white no-underline">vicente@supra.shoes</a></div>
-              <div><a href="https://wa.me/524772395338" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline font-semibold">WhatsApp / Cel: 477 239 5338</a></div>
+              <div><a href="https://wa.me/524772395338" target="_blank" rel="noopener noreferrer" class="text-[#a1a1aa] hover:text-white">Tel / WhatsApp: 477 239 5338</a></div>
             </div>
-
-            <div class="p-4 rounded-lg bg-[#121216] border border-white/10 space-y-1">
+            <div class="p-4 rounded-xl bg-[#111114] border border-white/10 space-y-1">
               <div class="text-[#a1a1aa]">Presidente</div>
               <div class="font-bold text-white">Ing. Trinidad Velázquez</div>
               <div><a href="mailto:trino@supra.shoes" class="text-[#d4d4d8] hover:text-white no-underline">trino@supra.shoes</a></div>
             </div>
-
-            <div class="p-4 rounded-lg bg-[#121216] border border-white/10 space-y-1">
+            <div class="p-4 rounded-xl bg-[#111114] border border-white/10 space-y-1">
               <div class="text-[#a1a1aa]">Compras</div>
               <div class="font-bold text-white">Mariana Romo</div>
               <div><a href="mailto:facturas@supra.shoes" class="text-[#d4d4d8] hover:text-white no-underline">facturas@supra.shoes</a></div>
             </div>
-
-            <div class="p-4 rounded-lg bg-[#121216] border border-white/10 space-y-1">
+            <div class="p-4 rounded-xl bg-[#111114] border border-white/10 space-y-1">
               <div class="text-[#a1a1aa]">Cobranza</div>
               <div class="font-bold text-white">Margarita Godínez</div>
               <div><a href="mailto:mago@supra.shoes" class="text-[#d4d4d8] hover:text-white no-underline">mago@supra.shoes</a></div>
@@ -727,194 +737,804 @@
       </div>
 
       <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#71717a]">
-        <div>© <span id="year"></span> SUPRA Seguridad Industrial S.A. de C.V. · Todos los derechos reservados.</div>
-        <div>Catálogo anclado 100% a fotografías y especificaciones oficiales de planta.</div>
+        <div>© <span id="year"></span> SUPRA Seguridad Industrial S.A. de C.V. · León, Guanajuato, México.</div>
+        <div>Portal B2B anclado 100% al Catálogo Oficial SUPRA (Workmastin · Borsoni).</div>
       </div>
     </div>
   </footer>
 
-  <!-- Product Detail Modal (Shareable via #modelo=<id>) -->
+  <!-- Floating Comparison Bar -->
+  <div id="compare-bar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 rounded-full border border-white/20 bg-[#111114]/95 backdrop-blur-lg shadow-2xl px-5 py-2.5 flex items-center gap-4 text-xs">
+    <span class="text-[#d4d4d8]"><strong id="compare-count" class="text-white">0</strong>/3 modelos para comparar</span>
+    <button id="open-compare-btn" type="button" class="btn-supra px-4 py-1.5 rounded-full text-xs font-semibold border-0 cursor-pointer">Comparar tabla</button>
+    <button id="clear-compare-btn" type="button" class="text-[#a1a1aa] hover:text-white bg-transparent border-0 cursor-pointer">Limpiar</button>
+  </div>
+
+  <!-- Product Detail Modal -->
   <div id="product-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl border border-white/15 bg-[#121216] shadow-2xl">
-      <button id="close-product-modal" type="button" aria-label="Cerrar ficha técnica" class="sticky top-3 float-right mr-3 z-10 w-9 h-9 rounded-full bg-[#09090b]/90 border border-white/20 text-white hover:border-[#ed1c24] flex items-center justify-center cursor-pointer">
-        ✕
-      </button>
+    <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl border border-white/15 bg-[#111114] shadow-2xl">
+      <button id="close-product-modal" type="button" aria-label="Cerrar ficha técnica" class="sticky top-3 float-right mr-3 z-10 w-9 h-9 rounded-full bg-[#09090b]/90 border border-white/20 text-white hover:border-[#ed1c24] flex items-center justify-center cursor-pointer">✕</button>
       <div id="product-modal-body" class="p-5 sm:p-8 clear-both"></div>
     </div>
   </div>
 
-  <!-- RFQ Cart Drawer -->
-  <div id="cart-drawer" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end">
-    <div class="w-full max-w-md bg-[#121216] border-l border-white/15 h-full flex flex-col">
-      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+  <!-- Comparison Modal -->
+  <div id="compare-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-2xl border border-white/15 bg-[#111114] shadow-2xl p-6 sm:p-8">
+      <div class="flex items-center justify-between gap-4 mb-6">
         <div>
-          <h3 class="text-base font-bold text-white m-0">Lista de Cotización (RFQ)</h3>
-          <p class="text-xs text-[#a1a1aa] m-0 mt-0.5">Envía tus modelos seleccionados directo a fábrica</p>
+          <p class="text-[11px] uppercase tracking-[0.16em] text-[#ed1c24] font-semibold m-0">Evaluación Técnica EH&amp;S</p>
+          <h3 class="text-xl font-bold text-white m-0 mt-0.5">Comparativa lateral de modelos oficiales</h3>
         </div>
-        <button id="close-cart-btn" type="button" class="w-8 h-8 rounded-full border border-white/15 bg-[#09090b] text-white cursor-pointer">✕</button>
+        <button id="close-compare-modal" type="button" class="w-9 h-9 rounded-full bg-[#09090b] border border-white/20 text-white cursor-pointer">✕</button>
+      </div>
+      <div id="compare-modal-body" class="overflow-x-auto"></div>
+    </div>
+  </div>
+
+  <!-- Formal Enterprise RFQ Drawer (Size Matrix + CSV Import + Formal Folio PDF) -->
+  <div id="rfq-drawer" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-2xl bg-[#111114] border-l border-white/15 h-full flex flex-col">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base font-bold text-white m-0">Portal de Cotización Corporativa (RFQ Formal)</h3>
+          <p class="text-xs text-[#a1a1aa] m-0 mt-0.5">Matriz de tallas 22–33, carga rápida CSV y emisión de folio oficial en PDF</p>
+        </div>
+        <button id="close-rfq-btn" type="button" class="w-8 h-8 rounded-full border border-white/15 bg-[#09090b] text-white cursor-pointer">✕</button>
       </div>
 
-      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+      <!-- RFQ Workspace Tabs -->
+      <div class="px-5 pt-3 pb-2 border-b border-white/10 flex flex-wrap gap-2 text-xs">
+        <button type="button" data-rfq-tab="matrix" class="rfq-tab rfq-tab-active px-3.5 py-2 rounded-lg border border-transparent text-[#a1a1aa] cursor-pointer font-semibold">
+          1. Matriz de tallas (<span id="rfq-total-pairs">0</span> pares)
+        </button>
+        <button type="button" data-rfq-tab="csv" class="rfq-tab px-3.5 py-2 rounded-lg border border-transparent text-[#a1a1aa] hover:text-white cursor-pointer font-semibold">
+          2. Carga rápida CSV / Recompra
+        </button>
+        <button type="button" data-rfq-tab="formal" class="rfq-tab px-3.5 py-2 rounded-lg border border-transparent text-[#a1a1aa] hover:text-white cursor-pointer font-semibold">
+          3. Emitir Folio Formal (PDF / Correo)
+        </button>
+      </div>
 
-      <div class="p-5 border-t border-white/10 space-y-2.5 bg-[#09090b]">
-        <button id="cart-wa-jorge" type="button" class="btn-supra w-full py-3 rounded-lg text-sm font-semibold border-0 cursor-pointer">
-          Cotizar por WhatsApp (Ing. Jorge Velázquez)
-        </button>
-        <button id="cart-wa-vicente" type="button" class="w-full py-2.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-xs font-semibold cursor-pointer">
-          Enviar a Atención a Clientes (Vicente Velázquez)
-        </button>
-        <button id="cart-clear-btn" type="button" class="w-full py-2 text-xs text-[#a1a1aa] hover:text-white bg-transparent border-0 cursor-pointer">
-          Vaciar lista
-        </button>
+      <!-- Tab 1: Size Matrix -->
+      <div id="rfq-panel-matrix" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+      <!-- Tab 2: Quick CSV Import & Reorder JSON -->
+      <div id="rfq-panel-csv" class="hidden flex-1 overflow-y-auto p-5 space-y-5 text-xs">
+        <div class="p-4 rounded-xl bg-[#09090b] border border-white/10 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-white text-sm">Pegar lista desde Excel o CSV</div>
+            <button id="download-csv-tpl" type="button" class="text-[#ed1c24] hover:underline bg-transparent border-0 cursor-pointer font-semibold">Descargar plantilla CSV</button>
+          </div>
+          <p class="text-[#a1a1aa] m-0">Formato por línea: <code class="text-white bg-white/5 px-1.5 py-0.5 rounded">MODELO, TALLA, CANTIDAD</code> (ejemplo: <code class="text-white">DOVEL-PUtPU, 27, 40</code>).</p>
+          <textarea id="csv-input" rows="6" placeholder="DOVEL-PUtPU, 26, 20&#10;DOVEL-PUtPU, 27, 45&#10;PANTHER-PUPU, 28, 30&#10;wAR-h, 27, 25" class="w-full p-3 rounded-lg border border-white/15 bg-[#111114] text-white font-mono text-xs focus:outline-none focus:border-[#ed1c24]"></textarea>
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="parse-csv-btn" type="button" class="btn-supra px-4 py-2 rounded-lg text-xs font-semibold border-0 cursor-pointer">Importar lista a Matriz RFQ</button>
+            <span id="csv-status" class="text-[#a1a1aa]"></span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#09090b] border border-white/10 space-y-3">
+          <div class="font-bold text-white text-sm">Recompra Corporativa (Lista autorizada de planta)</div>
+          <p class="text-[#a1a1aa] m-0">Guarda tu surtido actual en un archivo <code class="text-white">.json</code> para recargar tu pedido trimestral en 1 clic sin volver a capturar tallas.</p>
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="export-plant-list" type="button" class="px-4 py-2 rounded-lg border border-white/20 bg-[#111114] hover:border-white/40 text-white font-semibold cursor-pointer">Exportar lista de planta (.json)</button>
+            <label class="px-4 py-2 rounded-lg border border-white/20 bg-[#111114] hover:border-[#ed1c24] text-white font-semibold cursor-pointer">
+              Cargar lista guardada (.json)
+              <input id="import-plant-list" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Formal RFQ Form -->
+      <div id="rfq-panel-formal" class="hidden flex-1 overflow-y-auto p-5 space-y-4">
+        <form id="formal-rfq-form" class="space-y-4 text-xs">
+          <div class="p-3.5 rounded-xl bg-[#09090b] border border-white/10 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[#a1a1aa]">Folio automático asignado</div>
+              <div id="rfq-folio-display" class="text-sm font-mono font-bold text-white">RFQ-SUPRA-2026-0000</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[#a1a1aa]">Resumen actual</div>
+              <div id="rfq-formal-summary" class="font-semibold text-white">0 modelos · 0 pares</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="rfq-razon" class="block text-[#a1a1aa] mb-1">Razón Social / Empresa *</label>
+              <input id="rfq-razon" type="text" required placeholder="Ej. Manufacturas del Bajío S.A. de C.V." class="w-full px-3 py-2.5 rounded-lg border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed1c24]" />
+            </div>
+            <div>
+              <label for="rfq-rfc" class="block text-[#a1a1aa] mb-1">RFC (para cotización formal / facturación) *</label>
+              <input id="rfq-rfc" type="text" required placeholder="Ej. MBA980101XXX" class="w-full px-3 py-2.5 rounded-lg border border-white/15 bg-[#09090b] text-white text-sm uppercase font-mono focus:outline-none focus:border-[#ed1c24]" />
+            </div>
+            <div>
+              <label for="rfq-email" class="block text-[#a1a1aa] mb-1">Correo corporativo *</label>
+              <input id="rfq-email" type="email" required placeholder="compras@tuempresa.com.mx" class="w-full px-3 py-2.5 rounded-lg border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed1c24]" />
+            </div>
+            <div>
+              <label for="rfq-contact" class="block text-[#a1a1aa] mb-1">Nombre y puesto (Compras / EH&amp;S) *</label>
+              <input id="rfq-contact" type="text" required placeholder="Ej. Ing. Laura Torres · Gerente EH&S" class="w-full px-3 py-2.5 rounded-lg border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed1c24]" />
+            </div>
+            <div>
+              <label for="rfq-terms" class="block text-[#a1a1aa] mb-1">Condición comercial / Perfil</label>
+              <select id="rfq-terms" class="w-full px-3 py-2.5 rounded-lg border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed1c24]">
+                <option value="Contado / Transferencia (Planta B2B)">Contado / Transferencia (Planta B2B)</option>
+                <option value="Solicitud de crédito corporativo (15–30 días)">Solicitud de crédito corporativo (15–30 días)</option>
+                <option value="Distribuidor Autorizado (Volumen)">Distribuidor Autorizado (Volumen)</option>
+                <option value="Licitación / Expediente EH&S + Wear Trial">Licitación / Expediente EH&amp;S + Wear Trial</option>
+              </select>
+            </div>
+            <div>
+              <label for="rfq-city" class="block text-[#a1a1aa] mb-1">Planta / Ciudad de entrega *</label>
+              <input id="rfq-city" type="text" required placeholder="Ej. Silao, Guanajuato" class="w-full px-3 py-2.5 rounded-lg border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed1c24]" />
+            </div>
+          </div>
+
+          <div>
+            <label for="rfq-comments" class="block text-[#a1a1aa] mb-1">Requerimientos adicionales (dictámenes NYCE, wear trial, fecha objetivo)</label>
+            <textarea id="rfq-comments" rows="3" placeholder="Ej. Adjuntar dictámenes NYCE vigentes de los modelos seleccionados..." class="w-full px-3 py-2.5 rounded-lg border border-white/15 bg-[#09090b] text-white text-sm focus:outline-none focus:border-[#ed1c24]"></textarea>
+          </div>
+
+          <div class="space-y-2.5 pt-2">
+            <button type="submit" class="btn-supra w-full py-3 rounded-lg text-sm font-semibold border-0 cursor-pointer">
+              Generar Expediente RFQ en PDF + Abrir Correo Corporativo
+            </button>
+            <button id="rfq-pdf-only-btn" type="button" class="w-full py-2.5 rounded-lg border border-white/20 bg-[#09090b] hover:border-white/40 text-xs font-semibold text-white cursor-pointer">
+              Solo descargar Folio RFQ en PDF (para auditoría / ERP)
+            </button>
+            <div class="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#a1a1aa]">
+              <span>¿Prefieres asistencia inmediata con un asesor?</span>
+              <div class="flex gap-3">
+                <button id="rfq-wa-jorge" type="button" class="text-emerald-400 hover:underline bg-transparent border-0 cursor-pointer font-semibold">WhatsApp Ing. Jorge</button>
+                <button id="rfq-wa-vicente" type="button" class="text-emerald-400 hover:underline bg-transparent border-0 cursor-pointer font-semibold">WhatsApp Atención a Clientes</button>
+              </div>
+            </div>
+          </div>
+        </form>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border border-white/15 bg-[#121216] shadow-2xl px-4 py-3 flex items-center gap-3 text-sm text-white">
+  <!-- Keyboard-First Command Palette (⌘K) -->
+  <div id="cmdk-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-start justify-center pt-[12vh] p-4">
+    <div class="w-full max-w-xl rounded-2xl border border-white/20 bg-[#111114] shadow-2xl overflow-hidden">
+      <div class="p-3.5 border-b border-white/10 flex items-center gap-3">
+        <input id="cmdk-input" type="text" placeholder="Escribe código (wAR-h, DOVEL, MEGAOHM), voltaje (18,000), suela o ESD..." class="w-full bg-transparent border-0 text-white text-sm focus:outline-none placeholder:text-[#71717a]" />
+        <kbd class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] text-[#a1a1aa]">ESC</kbd>
+      </div>
+      <div id="cmdk-results" class="max-h-80 overflow-y-auto divide-y divide-white/10"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border border-white/15 bg-[#111114] shadow-2xl px-4 py-3 flex items-center gap-3 text-sm text-white">
     <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-    <span id="toast-msg" class="flex-1 text-xs sm:text-sm"></span>
-    <button id="toast-open-cart" type="button" class="text-xs font-bold text-[#ed1c24] hover:underline bg-transparent border-0 cursor-pointer shrink-0">Ver lista</button>
+    <span id="toast-msg" class="flex-1 text-xs"></span>
+    <button id="toast-open-rfq" type="button" class="text-xs font-bold text-[#ed1c24] hover:underline bg-transparent border-0 cursor-pointer shrink-0">Abrir RFQ</button>
   </div>
 
   <script>
     (function () {
       const CATALOG = window.SUPRA_CATALOG || [];
+      const LOGO_B64 = window.SUPRA_LOGO_B64 || '';
+
       const state = {
         avail: 'all',
         protection: 'all',
         style: 'all',
         brand: 'all',
         search: '',
-        cart: []
+        view: 'grid',
+        compare: [],
+        cart: [],
+        folio: `RFQ-SUPRA-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`
+      };
+
+      // Strict engineering compatibility map for "Desarrollos a la Medida"
+      const COMPATIBILITY = {
+        'dovel-putpu': {
+          availText: 'Stock en planta',
+          leadTime: 'Configuración estándar en stock · Desarrollos especiales sobre pedido (MOQ y fecha confirmados en RFQ)',
+          note: 'Plataforma 100% dieléctrica compatible únicamente con suelas de doble densidad PU/TPU o PU/PU.',
+          protections: ['Dieléctrico hasta 18,000 V (Tipo III)'],
+          soles: ['Doble densidad PU/TPU antiderrapante (ácidos y aceites)', 'Doble densidad PU/PU alta densidad'],
+          qtys: ['50 pares (Dotación de área)', '100 pares (Dotación corporativa)', '300 pares (Contrato anual)', '500+ pares (Desarrollo especial / licitación)']
+        },
+        'panther-pupu': {
+          availText: 'Stock en planta',
+          leadTime: 'Configuración estándar en stock · Personalización sujeta a programa de planta en León',
+          note: 'Borceguí en micropiel hidrofugada diseñado para suelas doble densidad PU/PU o PU/TPU.',
+          protections: ['Dieléctrico hasta 18,000 V (Tipo III)'],
+          soles: ['Doble densidad PU/PU alta densidad', 'Doble densidad PU/TPU antiderrapante'],
+          qtys: ['50 pares (Dotación de área)', '100 pares (Dotación corporativa)', '300 pares (Contrato anual)', '500+ pares (Licitación)']
+        },
+        'war-h': {
+          availText: 'Stock en planta',
+          leadTime: 'Línea Borsoni estándar en stock · Cambios de suela sobre pedido',
+          note: 'Piel oscaria ganado vacuno compatible con suela de hule (11 kV) o poliuretano (18 kV).',
+          protections: ['Dieléctrico hasta 11,000 V (Suela Hule)', 'Dieléctrico hasta 18,000 V (Suela Poliuretano)'],
+          soles: ['Suela de hule (estándar wAR-h)', 'Suela de poliuretano'],
+          qtys: ['50 pares (Lote inicial)', '100 pares (Dotación corporativa)', '300 pares (Volumen distribuidor)', '500+ pares (Contrato anual)']
+        },
+        'megaohm': {
+          availText: 'Stock en planta',
+          leadTime: 'Modelo ESD en stock · Lotes especiales sobre pedido con validación de resistencia',
+          note: 'Construcción estrictamente Antiestática ESD (100 kΩ–1,000,000 kΩ) con plantilla de hilo conductivo; no combinable con especificaciones dieléctricas.',
+          protections: ['Antiestático ESD (100 kΩ – 1,000,000 kΩ)'],
+          soles: ['Doble densidad PU/PU antiestática con bumper frontal', 'Suela PU antiestática', 'Suela Hule antiestática'],
+          qtys: ['50 pares (Área ESD)', '100 pares (Línea electrónica)', '300 pares (Dotación de planta)']
+        },
+        'roptex-pw': {
+          availText: 'Sobre pedido',
+          leadTime: 'Fabricación sobre pedido · Tiempo de entrega y MOQ confirmados por escrito en folio RFQ',
+          note: 'Bota tipo Roper sin agujetas; compatible con poliuretano con bumper (18 kV) o hule pegado y cosido (11 kV).',
+          protections: ['Dieléctrico hasta 18,000 V (Poliuretano)', 'Dieléctrico hasta 11,000 V (Hule)'],
+          soles: ['Poliuretano con bumper frontal', 'Suela de hule (pegado y cosido)'],
+          qtys: ['100 pares (Mínimo sugerido sobre pedido)', '300 pares (Dotación de planta)', '500+ pares (Licitación)']
+        },
+        'p401vudg': {
+          availText: 'Sobre pedido',
+          leadTime: 'Fabricación sobre pedido · Validación de ingeniería para riesgo térmico/fundición',
+          note: 'Botín fundidor sin agujetas: restringido exclusivamente a suelas con hule acrilonitrilo (prohibido EVA ligero por seguridad térmica).',
+          protections: ['Dieléctrico hasta 18,000 V (Cuña PU / Patín Acrilonitrilo)', 'Dieléctrico hasta 11,000 V (Hule Acrilonitrilo)'],
+          soles: ['Doble densidad cuña PU + patín hule 15% acrilonitrilo', 'Suela hule 30% acrilonitrilo'],
+          qtys: ['100 pares (Mínimo sugerido fundición)', '300 pares (Dotación anual)', '500+ pares (Contrato industrial)']
+        },
+        'fp-gm-pu': {
+          availText: 'Sobre pedido',
+          leadTime: 'Fabricación sobre pedido · Incluye protección integral en puntera y metatarso',
+          note: 'Borceguí de alta protección con escudo metatarsal integrado y suela de poliuretano 18 kV.',
+          protections: ['Dieléctrico hasta 18,000 V (Tipo III)'],
+          soles: ['Poliuretano (estándar Fp-GM-PU)', 'Doble densidad PU/Hule acrilonitrilo'],
+          qtys: ['100 pares (Mínimo sugerido sobre pedido)', '300 pares (Dotación de planta)', '500+ pares (Licitación)']
+        }
       };
 
       const el = (id) => document.getElementById(id);
       el('year').textContent = new Date().getFullYear();
+      el('rfq-folio-display').textContent = state.folio;
 
       // Mobile menu
-      el('mobile-menu-btn').addEventListener('click', () => {
-        el('mobile-nav').classList.toggle('hidden');
-      });
-      document.querySelectorAll('.mobile-nav-link').forEach((a) => {
-        a.addEventListener('click', () => el('mobile-nav').classList.add('hidden'));
-      });
+      el('mobile-menu-btn').addEventListener('click', () => el('mobile-nav').classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach((a) => a.addEventListener('click', () => el('mobile-nav').classList.add('hidden')));
 
-      // Toast helper
+      // Toast
       let toastTimer = null;
       function showToast(msg) {
         el('toast-msg').textContent = msg;
         el('toast').classList.remove('hidden');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el('toast').classList.add('hidden'), 3500);
+        toastTimer = setTimeout(() => el('toast').classList.add('hidden'), 3600);
       }
-      el('toast-open-cart').addEventListener('click', () => {
-        el('toast').classList.add('hidden');
-        openCart();
-      });
+      el('toast-open-rfq').addEventListener('click', () => { el('toast').classList.add('hidden'); openRfqDrawer('matrix'); });
 
-      // Cart logic
-      function addToCart(item, qty = 50, customNote = '') {
+      // Hero Flagship Stage
+      let activeHeroId = 'dovel-putpu';
+      function setHeroStage(id) {
+        const item = CATALOG.find((x) => x.id === id) || CATALOG[0];
+        if (!item) return;
+        activeHeroId = item.id;
+        el('hero-stage-img').src = item.images[0];
+        el('hero-stage-img').alt = `${item.model} — ${item.brand}`;
+        el('hero-stage-brand').textContent = `${item.brand} · ${item.availability === 'stock' ? 'Stock en planta' : 'Sobre pedido'}`;
+        el('hero-stage-title').textContent = item.functionalTitle;
+        const corrida = (item.specs && item.specs.CORRIDA) ? ` · Corrida ${item.specs.CORRIDA}` : '';
+        el('hero-stage-sub').innerHTML = `Código oficial: <span class="text-white font-mono">${item.model}</span> · ${item.protectionLabel}${corrida}`;
+        document.querySelectorAll('.hero-pick').forEach((btn) => {
+          const on = btn.dataset.heroId === id;
+          btn.classList.toggle('border-[#ed1c24]', on);
+          btn.classList.toggle('bg-[#17171c]', on);
+          btn.classList.toggle('border-white/10', !on);
+          btn.classList.toggle('bg-[#09090b]', !on);
+        });
+      }
+      document.querySelectorAll('.hero-pick').forEach((btn) => btn.addEventListener('click', () => setHeroStage(btn.dataset.heroId)));
+      el('hero-stage-open').addEventListener('click', () => openProductModal(activeHeroId));
+      el('hero-open-rfq').addEventListener('click', () => openRfqDrawer('csv'));
+
+      // Cart & Size Matrix helpers
+      function getItemTotalPairs(c) {
+        if (c.category === 'accesorio') return c.simpleQty || 0;
+        return Object.values(c.sizes || {}).reduce((acc, n) => acc + (parseInt(n, 10) || 0), 0);
+      }
+      function getCartTotalPairs() {
+        return state.cart.reduce((acc, c) => acc + getItemTotalPairs(c), 0);
+      }
+
+      function addToCart(item, initialQty = 50, customNote = '', specificSize = null) {
         const key = item.id + (customNote ? '|' + customNote : '');
-        const existing = state.cart.find((c) => c.key === key);
-        if (existing) {
-          existing.qty += qty;
-        } else {
-          state.cart.push({
+        let existing = state.cart.find((c) => c.key === key);
+        if (!existing) {
+          const [minS, maxS] = item.corridaRange || [23, 31];
+          const sizes = {};
+          for (let s = minS; s <= maxS; s++) sizes[String(s)] = 0;
+          existing = {
             key,
             id: item.id,
             model: item.model,
+            functionalTitle: item.functionalTitle,
             brand: item.brand,
+            category: item.category,
             availability: item.availability,
             image: item.images[0],
-            qty,
+            corridaRange: [minS, maxS],
+            sizes,
+            simpleQty: item.category === 'accesorio' ? initialQty : 0,
             note: customNote
-          });
+          };
+          if (item.category !== 'accesorio') {
+            if (specificSize && sizes[String(specificSize)] !== undefined) {
+              sizes[String(specificSize)] = initialQty;
+            } else {
+              // Default balanced industrial curve around 26-28
+              const mid = Math.min(maxS, Math.max(minS, 27));
+              sizes[String(mid)] = initialQty;
+            }
+          }
+          state.cart.push(existing);
+        } else {
+          if (item.category === 'accesorio') {
+            existing.simpleQty += initialQty;
+          } else if (specificSize && existing.sizes[String(specificSize)] !== undefined) {
+            existing.sizes[String(specificSize)] += initialQty;
+          } else {
+            const mid = String(Math.min(existing.corridaRange[1], Math.max(existing.corridaRange[0], 27)));
+            existing.sizes[mid] = (existing.sizes[mid] || 0) + initialQty;
+          }
         }
-        updateCartUI();
+        updateCartBadges();
+        renderRfqMatrix();
         const badge = el('cart-count');
         badge.classList.remove('cart-pop');
         void badge.offsetWidth;
         badge.classList.add('cart-pop');
-        showToast(`✓ ${item.model} agregado a tu cotización`);
+        showToast(`✓ ${item.model} agregado al pedido RFQ`);
       }
 
-      function updateCartUI() {
+      function updateCartBadges() {
+        const totalPairs = getCartTotalPairs();
         el('cart-count').textContent = state.cart.length;
-        const container = el('cart-items');
+        el('rfq-total-pairs').textContent = totalPairs;
+        el('rfq-formal-summary').textContent = `${state.cart.length} modelos · ${totalPairs} pares`;
+      }
+
+      function renderRfqMatrix() {
+        updateCartBadges();
+        const container = el('rfq-panel-matrix');
         if (!state.cart.length) {
-          container.innerHTML = '<div class="text-center py-12 text-sm text-[#a1a1aa]">Aún no agregas modelos.<br/>Explora el catálogo y haz clic en <strong>+ Cotizar</strong>.</div>';
+          container.innerHTML = `
+            <div class="text-center py-14 border border-white/10 rounded-xl bg-[#09090b] space-y-3">
+              <p class="text-sm text-white font-semibold m-0">Tu lista de cotización RFQ está vacía.</p>
+              <p class="text-xs text-[#a1a1aa] max-w-sm mx-auto m-0">Agrega modelos desde el catálogo o importa tu lista directamente desde Excel en la pestaña <strong>Carga rápida CSV</strong>.</p>
+            </div>
+          `;
           return;
         }
-        container.innerHTML = state.cart.map((c, idx) => `
-          <div class="p-3.5 rounded-xl bg-[#09090b] border border-white/10 flex gap-3 items-start">
-            <div class="studio-frame w-16 h-16 rounded-lg flex items-center justify-center p-1.5 shrink-0">
-              <img src="${c.image}" alt="${c.model}" class="max-h-full max-w-full object-contain" />
-            </div>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-start justify-between gap-2">
-                <div class="font-bold text-white text-sm truncate">${c.model}</div>
-                <button type="button" data-remove-idx="${idx}" class="text-xs text-[#a1a1aa] hover:text-[#ed1c24] bg-transparent border-0 cursor-pointer">✕</button>
+
+        container.innerHTML = state.cart.map((c, idx) => {
+          const total = getItemTotalPairs(c);
+          let matrixHtml = '';
+          if (c.category === 'accesorio') {
+            matrixHtml = `
+              <div class="mt-3 flex items-center gap-3 text-xs">
+                <span class="text-[#a1a1aa]">Cantidad (pares / piezas):</span>
+                <input type="number" min="1" step="10" value="${c.simpleQty}" data-simple-idx="${idx}" class="w-24 px-2.5 py-1.5 rounded bg-[#111114] border border-white/15 text-white text-xs" />
               </div>
-              <div class="text-[11px] text-[#a1a1aa]">${c.brand}</div>
-              ${c.note ? `<div class="text-[11px] text-[#d4d4d8] mt-1">${c.note}</div>` : ''}
-              <div class="mt-2 flex items-center gap-2">
-                <label class="text-[11px] text-[#a1a1aa]">Pares:</label>
-                <input type="number" min="1" step="5" value="${c.qty}" data-qty-idx="${idx}" class="w-20 px-2 py-1 rounded bg-[#121216] border border-white/15 text-white text-xs" />
+            `;
+          } else {
+            const sizeKeys = Object.keys(c.sizes);
+            matrixHtml = `
+              <div class="mt-3 pt-3 border-t border-white/10 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <span class="text-[#a1a1aa]">Matriz de tallas (Corrida ${c.corridaRange[0]}–${c.corridaRange[1]}):</span>
+                  <button type="button" data-curve-idx="${idx}" class="text-[#ed1c24] hover:underline bg-transparent border-0 cursor-pointer font-semibold">Aplicar curva estándar (100 pares)</button>
+                </div>
+                <div class="grid grid-cols-4 sm:grid-cols-6 gap-1.5">
+                  ${sizeKeys.map((sz) => `
+                    <label class="flex flex-col bg-[#111114] border border-white/10 rounded p-1.5 text-center">
+                      <span class="text-[10px] text-[#a1a1aa] font-mono">T.${sz}</span>
+                      <input type="number" min="0" value="${c.sizes[sz]}" data-sz-idx="${idx}" data-sz="${sz}" class="w-full mt-0.5 bg-transparent border-0 text-center text-white text-xs font-semibold focus:outline-none" />
+                    </label>
+                  `).join('')}
+                </div>
               </div>
+            `;
+          }
+
+          return `
+            <div class="p-4 rounded-xl bg-[#09090b] border border-white/10">
+              <div class="flex gap-3 items-start">
+                <div class="gallery-mat w-16 h-16 rounded-lg flex items-center justify-center p-1.5 shrink-0">
+                  <img src="${c.image}" alt="${c.model}" class="max-h-full max-w-full object-contain" />
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="text-xs font-mono text-[#ed1c24] font-semibold">${c.model}</div>
+                      <div class="text-sm font-bold text-white">${c.functionalTitle}</div>
+                      <div class="text-[11px] text-[#a1a1aa]">${c.brand} · Subtotal: <strong class="text-white">${total} pares</strong></div>
+                    </div>
+                    <button type="button" data-remove-idx="${idx}" class="text-xs text-[#a1a1aa] hover:text-[#ed1c24] bg-transparent border-0 cursor-pointer">Quitar</button>
+                  </div>
+                  ${c.note ? `<div class="text-[11px] text-[#d4d4d8] mt-1.5 bg-white/5 px-2.5 py-1 rounded">${c.note}</div>` : ''}
+                </div>
+              </div>
+              ${matrixHtml}
             </div>
+          `;
+        }).join('') + `
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+            <button id="clear-rfq-list" type="button" class="text-xs text-[#a1a1aa] hover:text-white bg-transparent border-0 cursor-pointer">Vaciar lista</button>
+            <button id="go-to-formal-tab" type="button" class="btn-supra px-5 py-2.5 rounded-lg text-xs font-semibold border-0 cursor-pointer">Continuar a Folio Formal (PDF / Correo) →</button>
           </div>
-        `).join('');
+        `;
 
         container.querySelectorAll('[data-remove-idx]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.cart.splice(Number(btn.dataset.removeIdx), 1);
-            updateCartUI();
-          });
+          btn.onclick = () => { state.cart.splice(Number(btn.dataset.removeIdx), 1); renderRfqMatrix(); };
         });
-        container.querySelectorAll('[data-qty-idx]').forEach((inp) => {
-          inp.addEventListener('change', () => {
-            const v = Math.max(1, parseInt(inp.value, 10) || 1);
-            state.cart[Number(inp.dataset.qtyIdx)].qty = v;
-          });
+        container.querySelectorAll('[data-simple-idx]').forEach((inp) => {
+          inp.onchange = () => { state.cart[Number(inp.dataset.simpleIdx)].simpleQty = Math.max(0, parseInt(inp.value, 10) || 0); renderRfqMatrix(); };
+        });
+        container.querySelectorAll('[data-sz-idx]').forEach((inp) => {
+          inp.onchange = () => {
+            const idx = Number(inp.dataset.szIdx);
+            state.cart[idx].sizes[inp.dataset.sz] = Math.max(0, parseInt(inp.value, 10) || 0);
+            renderRfqMatrix();
+          };
+        });
+        container.querySelectorAll('[data-curve-idx]').forEach((btn) => {
+          btn.onclick = () => {
+            const c = state.cart[Number(btn.dataset.curveIdx)];
+            const weights = { '23': 4, '24': 6, '25': 10, '26': 16, '27': 22, '28': 20, '29': 12, '30': 6, '31': 4 };
+            Object.keys(c.sizes).forEach((k) => { c.sizes[k] = weights[k] || 0; });
+            renderRfqMatrix();
+          };
+        });
+        if (el('clear-rfq-list')) el('clear-rfq-list').onclick = () => { state.cart = []; renderRfqMatrix(); };
+        if (el('go-to-formal-tab')) el('go-to-formal-tab').onclick = () => switchRfqTab('formal');
+      }
+
+      // RFQ Drawer Tabs
+      function switchRfqTab(tab) {
+        document.querySelectorAll('.rfq-tab').forEach((b) => b.classList.toggle('rfq-tab-active', b.dataset.rfqTab === tab));
+        el('rfq-panel-matrix').classList.toggle('hidden', tab !== 'matrix');
+        el('rfq-panel-csv').classList.toggle('hidden', tab !== 'csv');
+        el('rfq-panel-formal').classList.toggle('hidden', tab !== 'formal');
+        updateCartBadges();
+      }
+      document.querySelectorAll('.rfq-tab').forEach((b) => b.addEventListener('click', () => switchRfqTab(b.dataset.rfqTab)));
+
+      function openRfqDrawer(tab = 'matrix') {
+        renderRfqMatrix();
+        switchRfqTab(tab);
+        el('rfq-drawer').classList.remove('hidden');
+      }
+      function closeRfqDrawer() { el('rfq-drawer').classList.add('hidden'); }
+      el('open-rfq-btn').addEventListener('click', () => openRfqDrawer('matrix'));
+      el('close-rfq-btn').addEventListener('click', closeRfqDrawer);
+      el('rfq-drawer').addEventListener('click', (e) => { if (e.target === el('rfq-drawer')) closeRfqDrawer(); });
+
+      // CSV Quick Import & Reorder JSON
+      el('download-csv-tpl').addEventListener('click', () => {
+        const csv = 'MODELO,TALLA,CANTIDAD\nDOVEL-PUtPU,26,20\nDOVEL-PUtPU,27,45\nPANTHER-PUPU,28,30\nwAR-h,27,25\n';
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'SUPRA_Plantilla_Pedido_RFQ.csv'; a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      el('parse-csv-btn').addEventListener('click', () => {
+        const raw = el('csv-input').value.trim();
+        if (!raw) { el('csv-status').textContent = 'Pega al menos una línea para importar.'; return; }
+        let added = 0; let skipped = 0;
+        raw.split(/\r?\n/).forEach((line) => {
+          const parts = line.split(/[,;\t]+/).map((s) => s.trim());
+          if (parts.length < 2 || parts[0].toUpperCase() === 'MODELO') return;
+          const code = parts[0].toLowerCase();
+          const item = CATALOG.find((x) => x.model.toLowerCase() === code || x.id === code);
+          if (!item) { skipped++; return; }
+          const size = parts.length >= 3 ? parts[1] : null;
+          const qty = parseInt(parts.length >= 3 ? parts[2] : parts[1], 10) || 10;
+          addToCart(item, qty, '', size);
+          added++;
+        });
+        el('csv-status').textContent = `Importadas ${added} líneas.${skipped ? ` (${skipped} códigos no encontrados en catálogo oficial)` : ''}`;
+        if (added > 0) switchRfqTab('matrix');
+      });
+
+      el('export-plant-list').addEventListener('click', () => {
+        if (!state.cart.length) { showToast('Agrega al menos un modelo antes de exportar.'); return; }
+        const blob = new Blob([JSON.stringify({ company: 'SUPRA', exportedAt: new Date().toISOString(), items: state.cart }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'SUPRA_Lista_Autorizada_Planta.json'; a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      el('import-plant-list').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (Array.isArray(parsed.items)) {
+              state.cart = parsed.items;
+              renderRfqMatrix();
+              switchRfqTab('matrix');
+              showToast(`✓ Lista de planta cargada (${state.cart.length} modelos)`);
+            }
+          } catch { showToast('Archivo JSON inválido.'); }
+        };
+        reader.readAsText(file);
+      });
+
+      // Helper: load image as DataURL for jsPDF embedding (exact official product photo)
+      function loadImageAsDataUrl(src) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => {
+            try {
+              const canvas = document.createElement('canvas');
+              canvas.width = img.naturalWidth;
+              canvas.height = img.naturalHeight;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0);
+              resolve({ dataUrl: canvas.toDataURL('image/jpeg', 0.9), w: img.naturalWidth, h: img.naturalHeight });
+            } catch { resolve(null); }
+          };
+          img.onerror = () => resolve(null);
+          img.src = src;
         });
       }
 
-      function buildCartWhatsAppText() {
-        if (!state.cart.length) {
-          return 'Hola, me gustaría solicitar cotización de calzado industrial SUPRA.';
+      function drawOfficialPdfHeader(doc, subtitleRight) {
+        doc.setFillColor(9, 9, 11);
+        doc.rect(0, 0, 216, 30, 'F');
+        doc.setFillColor(237, 28, 36);
+        doc.rect(0, 30, 216, 1.8, 'F');
+
+        // Embed EXACT official SUPRA logo (supralogo/logo.jpg)
+        if (LOGO_B64) {
+          doc.addImage(LOGO_B64, 'JPEG', 12, 6, 56, 17.2);
         }
-        const lines = state.cart.map((c, i) =>
-          `${i + 1}. ${c.model} (${c.brand}) — ${c.qty} pares${c.note ? ' [' + c.note + ']' : ''}`
-        );
-        return `Hola, solicito cotización formal (RFQ) para los siguientes modelos del Catálogo Oficial SUPRA:\n\n${lines.join('\n')}\n\nQuedo atento a disponibilidad, tiempos de entrega y precios por volumen.`;
+
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.5);
+        doc.text(subtitleRight, 202, 13.5, { align: 'right' });
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8);
+        doc.setTextColor(200, 200, 210);
+        doc.text('NOM-113-STPS-2009 (NYCE) · ISO 9001:2015 (A501QA25-SGC-0805)', 202, 19.5, { align: 'right' });
       }
 
-      function openCart() {
-        updateCartUI();
-        el('cart-drawer').classList.remove('hidden');
+      // Product Technical Data Sheet (TDS) PDF with EXACT Official Logo & Product Photo
+      async function generateProductPDF(item, customSpecs = null) {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('Cargando generador PDF, intenta de nuevo...');
+          return;
+        }
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: 'mm', format: 'letter' });
+        drawOfficialPdfHeader(doc, 'FICHA TÉCNICA OFICIAL (TDS)');
+
+        // Top product block with real photo on right
+        doc.setTextColor(237, 28, 36);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        doc.text(`${item.brand.toUpperCase()}  ·  ${item.availability === 'stock' ? 'STOCK EN PLANTA' : 'SOBRE PEDIDO'}`, 14, 41);
+
+        doc.setTextColor(15, 15, 20);
+        doc.setFontSize(17);
+        doc.text(item.model, 14, 49);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10.5);
+        doc.setTextColor(70, 70, 80);
+        doc.text(item.functionalTitle || '', 14, 55.5);
+
+        const descLines = doc.splitTextToSize(item.description || '', 120);
+        doc.setFontSize(9);
+        doc.setTextColor(40, 40, 48);
+        doc.text(descLines, 14, 63);
+
+        // Real product studio photo
+        const prodImg = await loadImageAsDataUrl(item.images[0]);
+        if (prodImg) {
+          doc.setDrawColor(225, 225, 230);
+          doc.setFillColor(246, 246, 248);
+          doc.roundedRect(142, 37, 60, 48, 2, 2, 'FD');
+          const ratio = Math.min(54 / prodImg.w, 42 / prodImg.h);
+          const pw = prodImg.w * ratio;
+          const ph = prodImg.h * ratio;
+          doc.addImage(prodImg.dataUrl, 'JPEG', 142 + (60 - pw) / 2, 37 + (48 - ph) / 2, pw, ph);
+        }
+
+        let y = Math.max(92, 63 + descLines.length * 4.5 + 10);
+        doc.setFillColor(18, 18, 22);
+        doc.rect(14, y, 188, 7.5, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.5);
+        doc.text('ESPECIFICACIONES TÉCNICAS OFICIALES', 18, y + 5);
+        y += 12;
+
+        const entries = customSpecs || Object.entries(item.specs || {});
+        doc.setFontSize(8.8);
+        entries.forEach(([k, v]) => {
+          doc.setFont('helvetica', 'bold');
+          doc.setTextColor(80, 80, 90);
+          doc.text(String(k), 16, y);
+          doc.setFont('helvetica', 'normal');
+          doc.setTextColor(20, 20, 24);
+          const vLines = doc.splitTextToSize(String(v), 124);
+          doc.text(vLines, 76, y);
+          y += Math.max(6.5, vLines.length * 4.4 + 2.2);
+          doc.setDrawColor(232, 232, 236);
+          doc.line(14, y - 2, 202, y - 2);
+        });
+
+        doc.setFontSize(7.8);
+        doc.setTextColor(100, 100, 110);
+        doc.text('SUPRA Seguridad Industrial S.A. de C.V. · Vicente Suárez #105, Col. Héroes de Chapultepec, C.P. 37190, León, Guanajuato.', 14, 260);
+        doc.text('Ing. Jorge Velázquez (jorge@supra.shoes · 477 216 9531)  |  Vicente Velázquez (vicente@supra.shoes · 477 239 5338)', 14, 265);
+        doc.save(`SUPRA_Ficha_${item.id}.pdf`);
       }
-      function closeCart() {
-        el('cart-drawer').classList.add('hidden');
+
+      // Formal RFQ Folio PDF Generator (Enterprise Procurement Ready)
+      function generateFormalRfqPDF() {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('Cargando generador PDF...');
+          return;
+        }
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: 'mm', format: 'letter' });
+        drawOfficialPdfHeader(doc, `SOLICITUD FORMAL DE COTIZACIÓN · ${state.folio}`);
+
+        const razon = el('rfq-razon').value.trim() || 'Por definir';
+        const rfc = (el('rfq-rfc').value.trim() || 'Por definir').toUpperCase();
+        const email = el('rfq-email').value.trim() || 'Por definir';
+        const contact = el('rfq-contact').value.trim() || 'Por definir';
+        const terms = el('rfq-terms').value;
+        const city = el('rfq-city').value.trim() || 'Por definir';
+        const comments = el('rfq-comments').value.trim();
+
+        doc.setTextColor(20, 20, 24);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(12);
+        doc.text('DATOS DEL SOLICITANTE Y CONDICIONES COMERCIALES', 14, 42);
+
+        doc.setFontSize(8.8);
+        const meta = [
+          ['Folio RFQ:', state.folio, 'Fecha:', new Date().toLocaleDateString('es-MX')],
+          ['Razón Social:', razon, 'RFC:', rfc],
+          ['Contacto:', contact, 'Correo:', email],
+          ['Condición:', terms, 'Entrega:', city]
+        ];
+        let y = 49;
+        meta.forEach(([k1, v1, k2, v2]) => {
+          doc.setFont('helvetica', 'bold'); doc.setTextColor(90, 90, 100); doc.text(k1, 14, y);
+          doc.setFont('helvetica', 'normal'); doc.setTextColor(20, 20, 24); doc.text(doc.splitTextToSize(v1, 70)[0], 38, y);
+          doc.setFont('helvetica', 'bold'); doc.setTextColor(90, 90, 100); doc.text(k2, 114, y);
+          doc.setFont('helvetica', 'normal'); doc.setTextColor(20, 20, 24); doc.text(doc.splitTextToSize(v2, 68)[0], 132, y);
+          y += 6;
+        });
+
+        y += 4;
+        doc.setFillColor(18, 18, 22);
+        doc.rect(14, y, 188, 7.5, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.2);
+        doc.text('MODELO / LÍNEA', 17, y + 5);
+        doc.text('DESGLOSE DE TALLAS / ESPECIFICACIÓN', 74, y + 5);
+        doc.text('PARES', 198, y + 5, { align: 'right' });
+        y += 12;
+
+        doc.setTextColor(20, 20, 24);
+        if (!state.cart.length) {
+          doc.setFont('helvetica', 'italic');
+          doc.text('Solicitud general de cotización / evaluación técnica (sin modelos específicos en matriz).', 16, y);
+          y += 8;
+        } else {
+          state.cart.forEach((c) => {
+            const total = getItemTotalPairs(c);
+            const szStr = c.category === 'accesorio'
+              ? 'Accesorio técnico oficial'
+              : Object.entries(c.sizes).filter(([, q]) => q > 0).map(([s, q]) => `T.${s}:${q}`).join(' · ') || 'Corrida por confirmar';
+            const detail = c.note ? `${szStr} | ${c.note}` : szStr;
+            const detailLines = doc.splitTextToSize(detail, 104);
+
+            doc.setFont('helvetica', 'bold');
+            doc.text(`${c.model} (${c.brand})`, 16, y);
+            doc.setFont('helvetica', 'normal');
+            doc.text(detailLines, 74, y);
+            doc.setFont('helvetica', 'bold');
+            doc.text(String(total), 198, y, { align: 'right' });
+
+            y += Math.max(7, detailLines.length * 4.5 + 3);
+            doc.setDrawColor(232, 232, 236);
+            doc.line(14, y - 2, 202, y - 2);
+          });
+        }
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.text(`TOTAL ESTIMADO: ${getCartTotalPairs()} PARES`, 198, y + 5, { align: 'right' });
+
+        if (comments) {
+          y += 14;
+          doc.setFontSize(8.5);
+          doc.setTextColor(80, 80, 90);
+          doc.text('NOTAS / REQUERIMIENTOS EH&S:', 14, y);
+          doc.setFont('helvetica', 'normal');
+          doc.setTextColor(20, 20, 24);
+          doc.text(doc.splitTextToSize(comments, 186), 14, y + 5);
+        }
+
+        doc.setFontSize(7.8);
+        doc.setTextColor(100, 100, 110);
+        doc.text('Documento generado en el Portal B2B de SUPRA Seguridad Industrial S.A. de C.V. · León, Guanajuato.', 14, 260);
+        doc.text('Enviar a: jorge@supra.shoes · vicente@supra.shoes | Planta: Vicente Suárez #105, Col. Héroes de Chapultepec.', 14, 265);
+        doc.save(`${state.folio}.pdf`);
       }
-      el('open-cart-btn').addEventListener('click', openCart);
-      el('close-cart-btn').addEventListener('click', closeCart);
-      el('cart-drawer').addEventListener('click', (e) => { if (e.target === el('cart-drawer')) closeCart(); });
-      el('cart-clear-btn').addEventListener('click', () => { state.cart = []; updateCartUI(); });
-      el('cart-wa-jorge').addEventListener('click', () => {
-        window.open(`https://wa.me/524772169531?text=${encodeURIComponent(buildCartWhatsAppText())}`, '_blank');
+
+      function buildFormalEmailBody() {
+        const lines = state.cart.map((c, i) => {
+          const total = getItemTotalPairs(c);
+          const szStr = c.category === 'accesorio'
+            ? ''
+            : ' [' + Object.entries(c.sizes).filter(([, q]) => q > 0).map(([s, q]) => `T.${s}:${q}`).join(', ') + ']';
+          return `${i + 1}. ${c.model} (${c.brand}) — ${total} pares${szStr}${c.note ? ' | ' + c.note : ''}`;
+        });
+        return `Folio: ${state.folio}\nRazón Social: ${el('rfq-razon').value}\nRFC: ${el('rfq-rfc').value.toUpperCase()}\nContacto: ${el('rfq-contact').value}\nCorreo: ${el('rfq-email').value}\nCondición: ${el('rfq-terms').value}\nEntrega: ${el('rfq-city').value}\n\nPartidas (${getCartTotalPairs()} pares totales):\n${lines.join('\n') || 'Solicitud general / evaluación EH&S'}\n\nComentarios:\n${el('rfq-comments').value || 'Favor de enviar cotización formal, tiempos de entrega y dictámenes NYCE aplicables.'}`;
+      }
+
+      el('formal-rfq-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        generateFormalRfqPDF();
+        const subject = encodeURIComponent(`${state.folio} — Solicitud Formal de Cotización (${el('rfq-razon').value})`);
+        const body = encodeURIComponent(buildFormalEmailBody());
+        window.location.href = `mailto:jorge@supra.shoes,vicente@supra.shoes?subject=${subject}&body=${body}`;
+        showToast(`✓ Folio ${state.folio} descargado en PDF y listo para correo`);
       });
-      el('cart-wa-vicente').addEventListener('click', () => {
-        window.open(`https://wa.me/524772395338?text=${encodeURIComponent(buildCartWhatsAppText())}`, '_blank');
+      el('rfq-pdf-only-btn').addEventListener('click', () => {
+        generateFormalRfqPDF();
+        showToast(`✓ Expediente ${state.folio}.pdf descargado`);
+      });
+      el('rfq-wa-jorge').addEventListener('click', () => {
+        window.open(`https://wa.me/524772169531?text=${encodeURIComponent(buildFormalEmailBody())}`, '_blank');
+      });
+      el('rfq-wa-vicente').addEventListener('click', () => {
+        window.open(`https://wa.me/524772395338?text=${encodeURIComponent(buildFormalEmailBody())}`, '_blank');
       });
 
-      // Render Catalog
+      // Wear trial & NYCE quick triggers -> open Formal RFQ prefilled
+      el('request-weartrial-btn').addEventListener('click', () => {
+        el('rfq-terms').value = 'Licitación / Expediente EH&S + Wear Trial';
+        el('rfq-comments').value = 'Solicito agendar prueba de desgaste en planta (Wear Trial) y muestras de evaluación para nuestro comité de EH&S.';
+        openRfqDrawer('formal');
+      });
+      el('request-nyce-btn').addEventListener('click', () => {
+        el('rfq-terms').value = 'Licitación / Expediente EH&S + Wear Trial';
+        el('rfq-comments').value = 'Solicito extractos vigentes de dictámenes de laboratorio NYCE/EMA (NOM-113-STPS-2009) para homologación de proveedor.';
+        openRfqDrawer('formal');
+      });
+
+      // Catalog Rendering (Grid & Table + Comparator)
       function getFilteredItems() {
         return CATALOG.filter((item) => {
           if (state.avail === 'stock' && item.availability !== 'stock') return false;
           if (state.avail === 'pedido' && item.availability !== 'pedido') return false;
           if (state.avail === 'accesorio' && item.category !== 'accesorio') return false;
-
           if (state.protection !== 'all') {
             if (state.protection === '18000' && !item.protectionLabel.includes('18,000')) return false;
             if (state.protection === '14000' && !item.protectionLabel.includes('14,000')) return false;
@@ -922,102 +1542,215 @@
             if (state.protection === 'esd' && item.protection !== 'esd') return false;
             if (state.protection === 'accesorio' && item.category !== 'accesorio') return false;
           }
-
           if (state.style !== 'all' && item.category !== state.style) return false;
           if (state.brand !== 'all' && item.brand !== state.brand) return false;
-
           if (state.search.trim()) {
             const q = state.search.toLowerCase();
-            const haystack = [
-              item.model,
-              item.brand,
-              item.description,
-              item.protectionLabel,
-              ...Object.values(item.specs || {})
-            ].join(' ').toLowerCase();
-            if (!haystack.includes(q)) return false;
+            const hay = [item.model, item.functionalTitle, item.brand, item.description, item.protectionLabel, ...Object.values(item.specs || {})].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
           }
           return true;
         });
+      }
+
+      function toggleCompare(id) {
+        const idx = state.compare.indexOf(id);
+        if (idx >= 0) {
+          state.compare.splice(idx, 1);
+        } else {
+          if (state.compare.length >= 3) {
+            showToast('Puedes comparar hasta 3 modelos a la vez.');
+            return;
+          }
+          state.compare.push(id);
+        }
+        el('compare-count').textContent = state.compare.length;
+        el('compare-bar').classList.toggle('hidden', state.compare.length === 0);
+        renderCatalog();
       }
 
       function renderCatalog() {
         const list = getFilteredItems();
         el('results-counter').textContent = `Mostrando ${list.length} de ${CATALOG.length} productos oficiales`;
         const grid = el('catalog-grid');
+        const tableWrap = el('catalog-table-wrap');
         const empty = el('empty-state');
 
         if (!list.length) {
-          grid.innerHTML = '';
+          grid.classList.add('hidden');
+          tableWrap.classList.add('hidden');
           empty.classList.remove('hidden');
           return;
         }
         empty.classList.add('hidden');
+        grid.classList.toggle('hidden', state.view !== 'grid');
+        tableWrap.classList.toggle('hidden', state.view !== 'table');
 
-        grid.innerHTML = list.map((item) => {
-          const isStock = item.availability === 'stock';
-          const availBadge = isStock
-            ? '<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Stock en planta</span>'
-            : '<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">Sobre pedido</span>';
-          const protBadge = item.protection === 'esd'
-            ? '<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-yellow-400/15 text-yellow-300 border border-yellow-400/30">ESD Antiestático</span>'
-            : `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-white/5 text-[#d4d4d8] border border-white/10">${item.protectionLabel}</span>`;
-          const sole = (item.specs && item.specs.SUELA) ? item.specs.SUELA : (item.category === 'accesorio' ? 'Accesorio oficial SUPRA' : '');
-          const corrida = (item.specs && item.specs.CORRIDA) ? `Corrida ${item.specs.CORRIDA}` : '';
+        if (state.view === 'grid') {
+          grid.innerHTML = list.map((item) => {
+            const isStock = item.availability === 'stock';
+            const checked = state.compare.includes(item.id);
+            const sole = (item.specs && item.specs.SUELA) ? item.specs.SUELA : 'Accesorio oficial';
+            const corrida = (item.specs && item.specs.CORRIDA) ? item.specs.CORRIDA : 'Única';
 
-          return `
-            <article class="rounded-xl overflow-hidden border border-white/10 bg-[#121216] hover:border-white/25 transition-colors flex flex-col">
-              <button type="button" data-open-model="${item.id}" class="studio-frame relative aspect-[4/3] w-full flex items-center justify-center p-3 border-0 cursor-pointer group">
-                <img src="${item.images[0]}" alt="${item.model} — ${item.brand}" loading="lazy" class="max-h-full max-w-full object-contain group-hover:scale-[1.03] transition-transform duration-300" />
-                ${item.images.length > 1 ? `<span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/70 text-[10px] text-white">${item.images.length} vistas</span>` : ''}
-              </button>
-              <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                <div class="space-y-2">
-                  <div class="flex flex-wrap items-center gap-1.5">${availBadge}${protBadge}</div>
-                  <div>
-                    <div class="text-[11px] text-[#a1a1aa]">${item.brand}</div>
-                    <h3 class="text-base font-bold text-white m-0">${item.model}</h3>
+            return `
+              <article class="rounded-xl overflow-hidden border ${checked ? 'border-[#ed1c24]' : 'border-white/10'} bg-[#111114] hover:border-white/25 transition-colors flex flex-col">
+                <div class="relative">
+                  <button type="button" data-open-model="${item.id}" class="gallery-mat aspect-[4/3] w-full flex items-center justify-center p-4 border-0 cursor-pointer group">
+                    <img src="${item.images[0]}" alt="${item.model} — ${item.functionalTitle}" loading="lazy" class="max-h-full max-w-full object-contain group-hover:scale-[1.03] transition-transform duration-300" />
+                  </button>
+                  <button type="button" data-cmp-id="${item.id}" class="absolute top-2.5 right-2.5 px-2 py-1 rounded text-[10px] font-semibold border cursor-pointer ${checked ? 'bg-[#ed1c24] text-white border-[#ed1c24]' : 'bg-black/75 text-[#d4d4d8] border-white/15 hover:text-white'}">
+                    ${checked ? '✓ En comparativa' : '+ Comparar'}
+                  </button>
+                </div>
+
+                <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                  <div class="space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 text-[10px]">
+                      <span class="px-2 py-0.5 rounded font-semibold ${isStock ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-white/5 text-[#d4d4d8] border border-white/15'}">
+                        ${isStock ? 'Stock en planta' : 'Sobre pedido'}
+                      </span>
+                      <span class="text-[#a1a1aa] font-medium">${item.brand}</span>
+                    </div>
+
+                    <div>
+                      <h3 class="text-sm font-bold text-white m-0 leading-snug">${item.functionalTitle}</h3>
+                      <div class="text-xs font-mono text-[#ed1c24] mt-0.5">${item.model}</div>
+                    </div>
+
+                    <div class="text-[11px] text-[#a1a1aa] pt-2 border-t border-white/10 space-y-0.5">
+                      <div class="truncate"><span class="text-[#71717a]">Protección:</span> <span class="text-[#e4e4e7]">${item.protectionLabel}</span></div>
+                      <div class="truncate"><span class="text-[#71717a]">Suela:</span> ${sole}</div>
+                      <div><span class="text-[#71717a]">Corrida:</span> ${corrida}</div>
+                    </div>
                   </div>
-                  <p class="text-xs text-[#a1a1aa] line-clamp-2 m-0">${item.description}</p>
-                  ${(sole || corrida) ? `<div class="text-[11px] text-[#d4d4d8] pt-1 border-t border-white/10 space-y-0.5">
-                    ${sole ? `<div class="truncate"><span class="text-[#71717a]">Suela:</span> ${sole}</div>` : ''}
-                    ${corrida ? `<div><span class="text-[#71717a]">${corrida}</span></div>` : ''}
-                  </div>` : ''}
+
+                  <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="button" data-open-model="${item.id}" class="py-2 px-3 rounded-lg border border-white/15 bg-[#09090b] hover:border-white/35 text-xs font-semibold text-white cursor-pointer">
+                      Ficha / PDF
+                    </button>
+                    <button type="button" data-add-model="${item.id}" class="btn-supra py-2 px-3 rounded-lg text-xs font-semibold border-0 cursor-pointer">
+                      + A RFQ
+                    </button>
+                  </div>
                 </div>
-
-                <div class="grid grid-cols-2 gap-2 pt-2">
-                  <button type="button" data-open-model="${item.id}" class="py-2 px-3 rounded-lg border border-white/15 bg-[#09090b] hover:border-white/35 text-xs font-semibold text-white cursor-pointer transition-colors">
-                    Ficha técnica
+              </article>
+            `;
+          }).join('');
+        } else {
+          el('catalog-table-body').innerHTML = list.map((item) => {
+            const isStock = item.availability === 'stock';
+            const checked = state.compare.includes(item.id);
+            const sole = (item.specs && item.specs.SUELA) ? item.specs.SUELA : '—';
+            const corrida = (item.specs && item.specs.CORRIDA) ? item.specs.CORRIDA : '—';
+            return `
+              <tr class="hover:bg-white/[0.03] transition-colors">
+                <td class="py-3 px-4">
+                  <input type="checkbox" ${checked ? 'checked' : ''} data-cmp-id="${item.id}" class="cursor-pointer accent-[#ed1c24]" aria-label="Comparar ${item.model}" />
+                </td>
+                <td class="py-3 px-4">
+                  <button type="button" data-open-model="${item.id}" class="text-left bg-transparent border-0 p-0 cursor-pointer">
+                    <div class="font-bold text-white hover:text-[#ed1c24]">${item.functionalTitle}</div>
+                    <div class="text-[11px] font-mono text-[#a1a1aa]">${item.model}</div>
                   </button>
-                  <button type="button" data-add-model="${item.id}" class="btn-supra py-2 px-3 rounded-lg text-xs font-semibold border-0 cursor-pointer">
-                    + Cotizar
-                  </button>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
+                </td>
+                <td class="py-3 px-4 text-[#d4d4d8]">${item.brand}</td>
+                <td class="py-3 px-4 text-[#d4d4d8]">${item.protectionLabel}</td>
+                <td class="py-3 px-4 text-[#a1a1aa] max-w-[200px] truncate">${sole}</td>
+                <td class="py-3 px-4 text-[#a1a1aa] whitespace-nowrap">${corrida}</td>
+                <td class="py-3 px-4 whitespace-nowrap">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-semibold ${isStock ? 'bg-emerald-500/15 text-emerald-300' : 'bg-white/5 text-[#d4d4d8]'}">${isStock ? 'Stock' : 'Pedido'}</span>
+                </td>
+                <td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
+                  <button type="button" data-open-model="${item.id}" class="text-xs text-[#d4d4d8] hover:text-white underline bg-transparent border-0 cursor-pointer">Ficha</button>
+                  <button type="button" data-add-model="${item.id}" class="btn-supra px-3 py-1.5 rounded text-xs font-semibold border-0 cursor-pointer">+ RFQ</button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
 
-        bindCatalogButtons();
-      }
-
-      function bindCatalogButtons() {
-        document.querySelectorAll('[data-open-model]').forEach((btn) => {
-          btn.onclick = () => openProductModal(btn.dataset.openModel);
-        });
-        document.querySelectorAll('[data-add-model]').forEach((btn) => {
-          btn.onclick = () => {
-            const item = CATALOG.find((x) => x.id === btn.dataset.addModel);
+        document.querySelectorAll('[data-open-model]').forEach((b) => { b.onclick = () => openProductModal(b.dataset.openModel); });
+        document.querySelectorAll('[data-add-model]').forEach((b) => {
+          b.onclick = () => {
+            const item = CATALOG.find((x) => x.id === b.dataset.addModel);
             if (!item) return;
             addToCart(item, 50);
-            const orig = btn.textContent;
-            btn.textContent = '✓ Agregado';
-            setTimeout(() => { btn.textContent = orig; }, 1200);
+            const t = b.textContent;
+            b.textContent = '✓ Agregado';
+            setTimeout(() => { b.textContent = t; }, 1200);
           };
+        });
+        document.querySelectorAll('[data-cmp-id]').forEach((b) => {
+          b.onclick = (e) => { e.stopPropagation(); toggleCompare(b.dataset.cmpId); };
         });
       }
 
-      // Filter listeners
+      // View switcher
+      el('view-grid-btn').addEventListener('click', () => {
+        state.view = 'grid';
+        el('view-grid-btn').className = 'px-3 py-1.5 rounded-md bg-white/10 text-white font-semibold cursor-pointer border-0';
+        el('view-table-btn').className = 'px-3 py-1.5 rounded-md bg-transparent text-[#a1a1aa] hover:text-white font-medium cursor-pointer border-0';
+        renderCatalog();
+      });
+      el('view-table-btn').addEventListener('click', () => {
+        state.view = 'table';
+        el('view-table-btn').className = 'px-3 py-1.5 rounded-md bg-white/10 text-white font-semibold cursor-pointer border-0';
+        el('view-grid-btn').className = 'px-3 py-1.5 rounded-md bg-transparent text-[#a1a1aa] hover:text-white font-medium cursor-pointer border-0';
+        renderCatalog();
+      });
+
+      // Compare modal
+      el('clear-compare-btn').addEventListener('click', () => {
+        state.compare = [];
+        el('compare-bar').classList.add('hidden');
+        renderCatalog();
+      });
+      el('open-compare-btn').addEventListener('click', () => {
+        const models = state.compare.map((id) => CATALOG.find((x) => x.id === id)).filter(Boolean);
+        const rows = [
+          ['Línea', (m) => m.brand],
+          ['Disponibilidad', (m) => m.availability === 'stock' ? 'Stock en planta' : 'Sobre pedido'],
+          ['Protección eléctrica', (m) => m.protectionLabel],
+          ['Corte', (m) => (m.specs && m.specs.CORTE) || '—'],
+          ['Suela', (m) => (m.specs && m.specs.SUELA) || '—'],
+          ['Plantilla', (m) => (m.specs && m.specs.PLANTILLA) || '—'],
+          ['Sistema de fabricación', (m) => (m.specs && m.specs['SISTEMA DE FABRICACION']) || '—'],
+          ['Casco', (m) => (m.specs && m.specs['CASCO POLICARBONATO']) || '—'],
+          ['Corrida', (m) => (m.specs && m.specs.CORRIDA) || '—']
+        ];
+        el('compare-modal-body').innerHTML = `
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-white/15">
+                <th class="py-3 px-3 text-[#a1a1aa] w-40">Especificación</th>
+                ${models.map((m) => `
+                  <th class="py-3 px-3 align-top">
+                    <div class="gallery-mat h-28 rounded-lg flex items-center justify-center p-2 mb-2">
+                      <img src="${m.images[0]}" alt="${m.model}" class="max-h-full max-w-full object-contain" />
+                    </div>
+                    <div class="font-mono text-[#ed1c24] text-[11px]">${m.model}</div>
+                    <div class="font-bold text-white text-sm">${m.functionalTitle}</div>
+                  </th>
+                `).join('')}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10">
+              ${rows.map(([label, fn]) => `
+                <tr>
+                  <td class="py-2.5 px-3 text-[#a1a1aa] font-medium">${label}</td>
+                  ${models.map((m) => `<td class="py-2.5 px-3 text-white">${fn(m)}</td>`).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+        el('compare-modal').classList.remove('hidden');
+      });
+      el('close-compare-modal').addEventListener('click', () => el('compare-modal').classList.add('hidden'));
+      el('compare-modal').addEventListener('click', (e) => { if (e.target === el('compare-modal')) el('compare-modal').classList.add('hidden'); });
+
+      // Filters
       document.querySelectorAll('.avail-tab').forEach((tab) => {
         tab.addEventListener('click', () => {
           document.querySelectorAll('.avail-tab').forEach((t) => t.classList.remove('tab-active'));
@@ -1032,61 +1765,69 @@
       el('brand-filter').addEventListener('change', (e) => { state.brand = e.target.value; renderCatalog(); });
       el('reset-filters-btn').addEventListener('click', () => {
         state.avail = 'all'; state.protection = 'all'; state.style = 'all'; state.brand = 'all'; state.search = '';
-        el('catalog-search').value = '';
-        el('protection-filter').value = 'all';
-        el('style-filter').value = 'all';
-        el('brand-filter').value = 'all';
+        el('catalog-search').value = ''; el('protection-filter').value = 'all'; el('style-filter').value = 'all'; el('brand-filter').value = 'all';
         document.querySelectorAll('.avail-tab').forEach((t, i) => t.classList.toggle('tab-active', i === 0));
         renderCatalog();
       });
 
-      // Product Modal (with multi-angle gallery + PDF TDS + Direct WhatsApp)
+      // Sector quick-filter buttons
+      document.querySelectorAll('[data-sector-filter]').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.protection = b.dataset.sectorFilter;
+          state.search = ''; el('catalog-search').value = '';
+          el('protection-filter').value = state.protection;
+          renderCatalog();
+          el('catalogo').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+      document.querySelectorAll('[data-sector-search]').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.protection = 'all'; el('protection-filter').value = 'all';
+          state.search = b.dataset.sectorSearch; el('catalog-search').value = state.search;
+          renderCatalog();
+          el('catalogo').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Product Modal
       function openProductModal(modelId) {
         const item = CATALOG.find((x) => x.id === modelId);
         if (!item) return;
-
         history.replaceState(null, '', `#modelo=${item.id}`);
         const isStock = item.availability === 'stock';
         const specEntries = Object.entries(item.specs || {});
-        const waMsg = `Hola, solicito cotización y disponibilidad del modelo ${item.model} (${item.brand}) del Catálogo Oficial SUPRA.`;
-
         const thumbsHtml = item.images.length > 1
-          ? `<div class="flex gap-2 mt-3">
-              ${item.images.map((src, i) => `
-                <button type="button" data-thumb-src="${src}" class="studio-frame w-16 h-16 rounded-lg border ${i === 0 ? 'border-[#ed1c24]' : 'border-white/15'} p-1 flex items-center justify-center cursor-pointer">
-                  <img src="${src}" alt="Vista ${i + 1}" class="max-h-full max-w-full object-contain" />
-                </button>
-              `).join('')}
-            </div>`
+          ? `<div class="flex gap-2 mt-3">${item.images.map((src, i) => `
+              <button type="button" data-thumb-src="${src}" class="gallery-mat w-16 h-16 rounded-lg border ${i === 0 ? 'border-[#ed1c24]' : 'border-white/15'} p-1 flex items-center justify-center cursor-pointer">
+                <img src="${src}" alt="Vista ${i + 1}" class="max-h-full max-w-full object-contain" />
+              </button>`).join('')}</div>`
           : '';
 
         el('product-modal-body').innerHTML = `
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-7 items-start">
             <div class="md:col-span-5">
-              <div class="studio-frame aspect-square rounded-xl flex items-center justify-center p-4">
+              <div class="gallery-mat aspect-square rounded-xl flex items-center justify-center p-5">
                 <img id="modal-main-img" src="${item.images[0]}" alt="${item.model}" class="max-h-full max-w-full object-contain" />
               </div>
               ${thumbsHtml}
               <div class="mt-4 flex flex-wrap items-center gap-2">
                 <img src="assets/badge_nom113.jpg" alt="NOM-113-STPS-2009" class="h-7 rounded bg-white p-0.5 object-contain" />
                 ${item.protection === 'esd' ? '<img src="assets/badge_esd.jpg" alt="ESD" class="h-7 rounded bg-white p-0.5 object-contain" />' : ''}
-                ${item.brand === 'Workmastin New Generation' ? '<img src="assets/brand_wm_ng.jpg" alt="WM New Generation" class="h-7 rounded bg-white p-0.5 object-contain" />' : ''}
                 ${item.brand === 'Borsoni' ? '<img src="assets/brand_borsoni.jpg" alt="Borsoni" class="h-6 rounded object-contain" />' : ''}
               </div>
             </div>
 
             <div class="md:col-span-7 space-y-4">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded text-xs font-semibold ${isStock ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'}">
-                  ${isStock ? 'Stock en planta' : 'Sobre pedido'}
-                </span>
+                <span class="px-2.5 py-0.5 rounded text-xs font-semibold ${isStock ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-white/5 text-[#d4d4d8] border border-white/15'}">${isStock ? 'Stock en planta' : 'Sobre pedido'}</span>
                 <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-white/5 text-[#d4d4d8] border border-white/10">${item.protectionLabel}</span>
                 <span class="text-xs text-[#a1a1aa]">${item.brand}</span>
               </div>
 
               <div>
-                <h3 class="text-2xl font-extrabold text-white m-0">${item.model}</h3>
-                <p class="text-sm text-[#d4d4d8] mt-1.5 m-0">${item.description}</p>
+                <div class="text-xs font-mono text-[#ed1c24] font-semibold">${item.model}</div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-white m-0 mt-0.5">${item.functionalTitle}</h3>
+                <p class="text-sm text-[#d4d4d8] mt-2 m-0">${item.description}</p>
               </div>
 
               <div class="rounded-xl border border-white/10 bg-[#09090b] divide-y divide-white/10 text-xs">
@@ -1099,181 +1840,129 @@
               </div>
 
               <div class="flex flex-wrap items-center gap-2.5 pt-2">
-                <button id="modal-add-rfq" type="button" class="btn-supra px-5 py-2.5 rounded-lg text-xs font-semibold border-0 cursor-pointer">
-                  + Agregar a cotización (RFQ)
-                </button>
-                <a href="https://wa.me/524772169531?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-xs font-semibold no-underline">
-                  Cotizar por WhatsApp
-                </a>
-                <button id="modal-download-pdf" type="button" class="px-4 py-2.5 rounded-lg border border-white/15 bg-[#09090b] hover:border-white/35 text-xs font-semibold text-white cursor-pointer">
-                  Descargar Ficha PDF
-                </button>
+                <button id="modal-add-rfq" type="button" class="btn-supra px-5 py-2.5 rounded-lg text-xs font-semibold border-0 cursor-pointer">+ Agregar a Matriz RFQ</button>
+                <button id="modal-download-pdf" type="button" class="px-4 py-2.5 rounded-lg border border-white/20 bg-[#09090b] hover:border-white/40 text-xs font-semibold text-white cursor-pointer">Descargar Ficha Técnica PDF</button>
               </div>
             </div>
           </div>
         `;
 
         el('product-modal').classList.remove('hidden');
-
-        el('product-modal-body').querySelectorAll('[data-thumb-src]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            el('modal-main-img').src = btn.dataset.thumbSrc;
-          });
+        el('product-modal-body').querySelectorAll('[data-thumb-src]').forEach((b) => {
+          b.onclick = () => { el('modal-main-img').src = b.dataset.thumbSrc; };
         });
-
-        el('modal-add-rfq').addEventListener('click', () => {
-          addToCart(item, 50);
-          el('modal-add-rfq').textContent = '✓ Agregado a cotización';
-        });
-
-        el('modal-download-pdf').addEventListener('click', () => generateProductPDF(item));
+        el('modal-add-rfq').onclick = () => { addToCart(item, 50); el('modal-add-rfq').textContent = '✓ Agregado a Matriz RFQ'; };
+        el('modal-download-pdf').onclick = () => generateProductPDF(item);
       }
 
       function closeProductModal() {
         el('product-modal').classList.add('hidden');
-        if (location.hash.startsWith('#modelo=')) {
-          history.replaceState(null, '', '#catalogo');
-        }
+        if (location.hash.startsWith('#modelo=')) history.replaceState(null, '', '#catalogo');
       }
       el('close-product-modal').addEventListener('click', closeProductModal);
       el('product-modal').addEventListener('click', (e) => { if (e.target === el('product-modal')) closeProductModal(); });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { closeProductModal(); closeCart(); }
-      });
 
-      // PDF Technical Data Sheet (TDS) Generator using official SUPRA logo
-      function generateProductPDF(item, customSpecs = null) {
-        if (!window.jspdf || !window.jspdf.jsPDF) {
-          showToast('Cargando generador PDF, intenta en un segundo...');
-          return;
-        }
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({ unit: 'mm', format: 'letter' });
-
-        // Header dark bar
-        doc.setFillColor(9, 9, 11);
-        doc.rect(0, 0, 216, 28, 'F');
-        doc.setFillColor(237, 28, 36);
-        doc.rect(0, 28, 216, 2, 'F');
-
-        doc.setTextColor(237, 28, 36);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(20);
-        doc.text('SUPRA', 14, 15);
-        doc.setTextColor(255, 255, 255);
-        doc.setFontSize(8.5);
-        doc.text('SEGURIDAD INDUSTRIAL S.A. DE C.V.', 14, 21);
-
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(9);
-        doc.text('FICHA TÉCNICA OFICIAL (TDS)', 202, 14, { align: 'right' });
-        doc.text('NOM-113-STPS-2009 (NYCE) · ISO 9001:2015', 202, 20, { align: 'right' });
-
-        // Title
-        doc.setTextColor(20, 20, 24);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(16);
-        doc.text(item.model, 14, 42);
-
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(10);
-        doc.setTextColor(90, 90, 100);
-        doc.text(`${item.brand} · ${item.availability === 'stock' ? 'Stock en planta' : 'Sobre pedido'} · ${item.protectionLabel}`, 14, 48);
-
-        const descLines = doc.splitTextToSize(item.description || '', 188);
-        doc.setTextColor(35, 35, 40);
-        doc.text(descLines, 14, 56);
-
-        let y = 56 + descLines.length * 5 + 8;
-        doc.setFillColor(244, 244, 245);
-        doc.rect(14, y, 188, 8, 'F');
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9.5);
-        doc.text('ESPECIFICACIÓN TÉCNICA', 18, y + 5.5);
-        y += 12;
-
-        const entries = customSpecs || Object.entries(item.specs || {});
-        doc.setFontSize(9);
-        entries.forEach(([k, v]) => {
-          doc.setFont('helvetica', 'bold');
-          doc.setTextColor(80, 80, 90);
-          doc.text(String(k), 16, y);
-          doc.setFont('helvetica', 'normal');
-          doc.setTextColor(20, 20, 24);
-          const vLines = doc.splitTextToSize(String(v), 125);
-          doc.text(vLines, 75, y);
-          y += Math.max(7, vLines.length * 4.8 + 2);
-          doc.setDrawColor(230, 230, 235);
-          doc.line(14, y - 2, 202, y - 2);
-        });
-
-        // Footer
-        doc.setFontSize(8);
-        doc.setTextColor(100, 100, 110);
-        doc.text('SUPRA Seguridad Industrial S.A. de C.V. · Vicente Suárez #105, Col. Héroes de Chapultepec, León, Gto.', 14, 260);
-        doc.text('Director General: Ing. Jorge Velázquez (jorge@supra.shoes · 477 216 9531) | Atención a Clientes: Vicente Velázquez (vicente@supra.shoes · 477 239 5338)', 14, 265);
-
-        doc.save(`SUPRA_Ficha_${item.id}.pdf`);
-      }
-
-      // Configurator logic (anchored to real catalog models)
-      function updateConfigurator() {
+      // Engineering-guarded Configurator
+      function syncConfiguratorOptions() {
         const modelId = el('cfg-model').value;
+        const rule = COMPATIBILITY[modelId];
         const item = CATALOG.find((x) => x.id === modelId) || CATALOG[0];
-        if (!item) return;
+        if (!rule || !item) return;
+
         el('cfg-preview-img').src = item.images[0];
-        el('cfg-preview-title').textContent = `Base: ${item.model} · ${item.brand}`;
-        el('cfg-summary').textContent = `${item.model} · ${el('cfg-protection').value} · ${el('cfg-qty').value} pares`;
+        el('cfg-preview-title').textContent = `${item.model} · ${item.brand}`;
+        el('cfg-preview-avail').textContent = rule.availText;
+        el('cfg-preview-avail').className = rule.availText.includes('Stock') ? 'text-emerald-300 font-semibold' : 'text-[#d4d4d8] font-semibold';
+        el('cfg-guardrail-note').textContent = rule.note;
+        el('cfg-leadtime').textContent = rule.leadTime;
+
+        el('cfg-protection').innerHTML = rule.protections.map((p) => `<option value="${p}">${p}</option>`).join('');
+        el('cfg-sole').innerHTML = rule.soles.map((s) => `<option value="${s}">${s}</option>`).join('');
+        el('cfg-qty').innerHTML = rule.qtys.map((q) => `<option value="${q}">${q}</option>`).join('');
+        updateConfiguratorSummary();
       }
-      ['cfg-model', 'cfg-protection', 'cfg-sole', 'cfg-accessory', 'cfg-qty'].forEach((id) => {
-        el(id).addEventListener('change', updateConfigurator);
-      });
-      updateConfigurator();
+
+      function updateConfiguratorSummary() {
+        const item = CATALOG.find((x) => x.id === el('cfg-model').value) || CATALOG[0];
+        el('cfg-summary').textContent = `${item.model} · ${el('cfg-sole').value} · ${el('cfg-qty').value.split(' ')[0]} pares`;
+      }
+
+      el('cfg-model').addEventListener('change', syncConfiguratorOptions);
+      ['cfg-protection', 'cfg-sole', 'cfg-accessory', 'cfg-qty'].forEach((id) => el(id).addEventListener('change', updateConfiguratorSummary));
+      syncConfiguratorOptions();
 
       el('cfg-add-btn').addEventListener('click', () => {
         const item = CATALOG.find((x) => x.id === el('cfg-model').value) || CATALOG[0];
         const qty = parseInt(el('cfg-qty').value, 10) || 100;
-        const note = `Desarrollo: ${el('cfg-protection').value} | Suela: ${el('cfg-sole').value} | ${el('cfg-accessory').value}`;
+        const note = `Desarrollo validado: ${el('cfg-protection').value} | ${el('cfg-sole').value} | ${el('cfg-accessory').value}`;
         addToCart(item, qty, note);
       });
 
       el('cfg-pdf-btn').addEventListener('click', () => {
         const item = CATALOG.find((x) => x.id === el('cfg-model').value) || CATALOG[0];
+        const rule = COMPATIBILITY[item.id];
         generateProductPDF(item, [
           ['MODELO BASE', `${item.model} (${item.brand})`],
           ['PROTECCIÓN ELÉCTRICA', el('cfg-protection').value],
-          ['TECNOLOGÍA DE SUELA', el('cfg-sole').value],
-          ['ACCESORIO ADICIONAL', el('cfg-accessory').value],
-          ['VOLUMEN ESTIMADO', `${el('cfg-qty').value} pares`],
-          ['CASCO DE PROTECCIÓN', 'Policarbonato · Impacto: 101.7 J · Compresión: 1,135 Kg'],
+          ['SUELA VALIDADA', el('cfg-sole').value],
+          ['ACCESORIO OFICIAL', el('cfg-accessory').value],
+          ['VOLUMEN OBJETIVO', el('cfg-qty').value],
+          ['ESTATUS DE ENTREGA', rule ? rule.leadTime : 'Confirmar en RFQ'],
+          ['CASCO DE PROTECCIÓN', 'Policarbonato · Impacto 101.7 J · Compresión 1,135 Kg'],
           ['NORMATIVA', 'NOM-113-STPS-2009 (NYCE) · ISO 9001:2015']
         ]);
       });
 
-      // RFQ Form submission
-      function submitRfqTo(phone) {
-        const name = el('rfq-name').value.trim();
-        const company = el('rfq-company').value.trim();
-        const type = el('rfq-type').value;
-        const userPhone = el('rfq-phone').value.trim();
-        const notes = el('rfq-notes').value.trim();
-        const cartSummary = state.cart.length ? `\n\nModelos en mi lista:\n${state.cart.map((c, i) => `${i + 1}. ${c.model} (${c.qty} pares)`).join('\n')}` : '';
-        const text = `Hola, solicito cotización formal (RFQ) desde supra.shoes:\n\nNombre: ${name || 'No indicado'}\nEmpresa: ${company || 'No indicada'}\nPerfil: ${type}\nTeléfono: ${userPhone || 'No indicado'}\nDetalles: ${notes || 'Solicito información y precios por volumen.'}${cartSummary}`;
-        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
+      // Command Palette (⌘K / Ctrl+K)
+      function openCmdK() {
+        el('cmdk-modal').classList.remove('hidden');
+        el('cmdk-input').value = '';
+        renderCmdK('');
+        setTimeout(() => el('cmdk-input').focus(), 40);
       }
+      function closeCmdK() { el('cmdk-modal').classList.add('hidden'); }
+      function renderCmdK(q) {
+        const low = q.trim().toLowerCase();
+        const matches = CATALOG.filter((it) => {
+          if (!low) return it.availability === 'stock';
+          return [it.model, it.functionalTitle, it.brand, it.protectionLabel, ...Object.values(it.specs || {})].join(' ').toLowerCase().includes(low);
+        }).slice(0, 10);
 
-      el('rfq-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        submitRfqTo('524772169531');
+        el('cmdk-results').innerHTML = matches.length
+          ? matches.map((m) => `
+              <button type="button" data-cmdk-id="${m.id}" class="w-full px-4 py-3 text-left hover:bg-white/5 flex items-center justify-between gap-3 bg-transparent border-0 cursor-pointer">
+                <div>
+                  <div class="text-xs font-bold text-white">${m.functionalTitle} <span class="font-mono text-[#ed1c24] ml-1">${m.model}</span></div>
+                  <div class="text-[11px] text-[#a1a1aa]">${m.brand} · ${m.protectionLabel} · ${m.availability === 'stock' ? 'Stock' : 'Sobre pedido'}</div>
+                </div>
+                <span class="text-xs text-[#a1a1aa]">Abrir →</span>
+              </button>
+            `).join('')
+          : '<div class="p-6 text-center text-xs text-[#a1a1aa]">Sin coincidencias en el catálogo oficial.</div>';
+
+        el('cmdk-results').querySelectorAll('[data-cmdk-id]').forEach((b) => {
+          b.onclick = () => { closeCmdK(); openProductModal(b.dataset.cmdkId); };
+        });
+      }
+      el('open-cmdk-btn').addEventListener('click', openCmdK);
+      el('cmdk-input').addEventListener('input', (e) => renderCmdK(e.target.value));
+      el('cmdk-modal').addEventListener('click', (e) => { if (e.target === el('cmdk-modal')) closeCmdK(); });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openCmdK();
+        }
+        if (e.key === 'Escape') {
+          closeProductModal(); closeRfqDrawer(); closeCmdK(); el('compare-modal').classList.add('hidden');
+        }
       });
-      el('rfq-vicente-btn').addEventListener('click', () => submitRfqTo('524772395338'));
 
-      // Initial render + deep link check (#modelo=...)
+      // Init
       renderCatalog();
-      updateCartUI();
+      renderRfqMatrix();
       if (location.hash.startsWith('#modelo=')) {
-        const id = decodeURIComponent(location.hash.replace('#modelo=', ''));
-        openProductModal(id);
+        openProductModal(decodeURIComponent(location.hash.replace('#modelo=', '')));
       }
     })();
   </script>
