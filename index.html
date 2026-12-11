@@ -156,11 +156,12 @@
         <img src="supra_logo_oficial_hd.png" alt="SUPRA Seguridad Industrial SA de CV" class="h-9 sm:h-10 w-auto object-contain" />
       </a>
 
-      <nav class="hidden lg:flex items-center gap-8 meta-sm text-[#d4d4d8]">
-        <a href="#catalogo" class="hover:text-white transition-colors no-underline">Catálogo</a>
-        <a href="#desarrollos" class="hover:text-white transition-colors no-underline">A la medida</a>
-        <a href="#sectores" class="hover:text-white transition-colors no-underline">Sectores</a>
-        <a href="#calidad" class="hover:text-white transition-colors no-underline">Certificaciones</a>
+      <nav class="hidden lg:flex items-center gap-7 meta-sm text-[#d4d4d8]">
+        <a href="#catalogo" data-switch-tab="industrial" class="hover:text-white transition-colors no-underline">Catálogo</a>
+        <a href="#desarrollos" data-switch-tab="industrial" class="hover:text-white transition-colors no-underline">A la medida</a>
+        <a href="#sectores" data-switch-tab="industrial" class="hover:text-white transition-colors no-underline">Sectores</a>
+        <a href="#calidad" data-switch-tab="industrial" class="hover:text-white transition-colors no-underline">Certificaciones</a>
+        <a href="#division-tabs" data-switch-tab="corporativo" class="hover:text-white transition-colors no-underline">Maquila y corporativo</a>
         <a href="#contacto" class="hover:text-white transition-colors no-underline">Contacto</a>
       </nav>
 
@@ -197,10 +198,11 @@
     </div>
 
     <div id="mobile-nav" class="hidden lg:hidden border-t border-white/10 bg-[#09090b] px-5 py-4 space-y-2 meta-sm">
-      <a href="#catalogo" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Catálogo oficial (43)</a>
-      <a href="#desarrollos" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Desarrollos a la medida</a>
-      <a href="#sectores" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Sectores y pruebas en planta</a>
-      <a href="#calidad" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Certificaciones NOM-113 e ISO 9001</a>
+      <a href="#catalogo" data-switch-tab="industrial" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Catálogo oficial (43)</a>
+      <a href="#desarrollos" data-switch-tab="industrial" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Desarrollos a la medida</a>
+      <a href="#sectores" data-switch-tab="industrial" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Sectores y pruebas en planta</a>
+      <a href="#calidad" data-switch-tab="industrial" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Certificaciones NOM-113 e ISO 9001</a>
+      <a href="#division-tabs" data-switch-tab="corporativo" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Manufactura especial y línea corporativa</a>
       <a href="#contacto" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Contacto y planta León</a>
     </div>
   </header>
@@ -242,6 +244,37 @@
     </div>
   </section>
 
+  <!-- Primary Division Switcher: Industrial Specialization vs. Manufacturing Versatility -->
+  <section id="division-tabs" class="border-t border-b border-white/12 bg-[#111114]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <span class="meta-sm uppercase tracking-wider text-[#a1a1aa] font-semibold">División de manufactura</span>
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="División de catálogo SUPRA">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-industrial"
+          data-division-tab="industrial"
+          class="division-tab px-4 py-2.5 rounded border border-white/20 border-b-2 border-b-[#ed1c24] bg-[#09090b] text-white meta-sm font-semibold cursor-pointer transition-colors"
+        >
+          Calzado Industrial (NOM-113)
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-corporativo"
+          data-division-tab="corporativo"
+          class="division-tab px-4 py-2.5 rounded border border-white/12 bg-transparent text-[#a1a1aa] hover:text-white meta-sm font-medium cursor-pointer transition-colors"
+        >
+          Manufactura Especial y Línea Corporativa
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 1: Industrial Specialization (NOM-113-STPS) -->
+  <div id="panel-industrial" role="tabpanel">
   <!-- Wide Interactive Flagship Product Stage (Unmodified Real Studio Photos) -->
   <section class="border-t border-b border-white/12 bg-[#09090b] py-14 sm:py-16">
     <div class="max-w-7xl mx-auto px-5 sm:px-8">
@@ -714,6 +747,98 @@
       </div>
     </div>
   </section>
+  </div>
+
+  <!-- TAB 2: Manufacturing Versatility, OEM & Corporate Executive Line -->
+  <div id="panel-corporativo" role="tabpanel" class="hidden">
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-24 space-y-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="inline-block meta-sm uppercase tracking-wider font-semibold text-[#ed1c24]">
+            Capacidad instalada en León, Guanajuato
+          </span>
+          <h2 class="section-heading text-white m-0">
+            Versatilidad de planta: fabricamos cualquier tipo de calzado bajo especificación
+          </h2>
+          <p class="body-copy m-0">
+            Nuestra especialidad principal es el calzado de seguridad industrial certificado NOM-113-STPS-2009 e ISO 9001:2015. Adicionalmente, nuestra planta en León cuenta con hormas, suelas, corte en piel y líneas de montado para fabricar calzado corporativo, ejecutivo, casual o de uniforme bajo pedido.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-[#111114] border border-white/12 rounded-lg p-5 space-y-2">
+            <h3 class="text-base font-bold text-white m-0">Maquila y OEM</h3>
+            <p class="meta-sm text-[#a1a1aa] m-0">Fabricación con tu marca o diseño para distribuidores mayoristas y cadenas.</p>
+          </div>
+          <div class="bg-[#111114] border border-white/12 rounded-lg p-5 space-y-2">
+            <h3 class="text-base font-bold text-white m-0">Dotación de oficina</h3>
+            <p class="meta-sm text-[#a1a1aa] m-0">Calzado formal y casual para personal administrativo, ventas y dirección.</p>
+          </div>
+          <div class="bg-[#111114] border border-white/12 rounded-lg p-5 space-y-2">
+            <h3 class="text-base font-bold text-white m-0">Desarrollo a medida</h3>
+            <p class="meta-sm text-[#a1a1aa] m-0">Selección de pieles, forros, suelas y acabados corporativos por volumen.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#111114] border border-white/12 rounded-lg p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-white/12 pb-5">
+          <div>
+            <h3 class="text-xl font-bold text-white m-0">Línea Ejecutiva y Uniforme Corporativo</h3>
+            <p class="meta-sm text-[#a1a1aa] m-0 mt-1">
+              Un solo proveedor para plantas que dotan tanto a piso operativo como a oficinas, recepción y choferes.
+            </p>
+          </div>
+          <span class="inline-flex items-center px-3.5 py-2 rounded bg-amber-500/10 border border-amber-500/30 text-amber-200 meta-sm font-semibold shrink-0">
+            Uso administrativo / oficina — Sin certificación NOM-113-STPS
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-5 rounded border border-white/10 bg-[#09090b] space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="font-bold text-white">Dress Shoe cuero elegante</span>
+              <span class="text-xs px-2.5 py-0.5 rounded bg-white/5 text-[#a1a1aa]">Sin puntera</span>
+            </div>
+            <p class="meta-sm text-[#a1a1aa] m-0">Vestir corporativo en piel para dirección, gerencia y administración.</p>
+          </div>
+
+          <div class="p-5 rounded border border-white/10 bg-[#09090b] space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="font-bold text-white">Chelsea bota ejecutiva</span>
+              <span class="text-xs px-2.5 py-0.5 rounded bg-white/5 text-[#a1a1aa]">Sin puntera</span>
+            </div>
+            <p class="meta-sm text-[#a1a1aa] m-0">Piel de alta durabilidad para supervisión externa y personal administrativo.</p>
+          </div>
+
+          <div class="p-5 rounded border border-white/10 bg-[#09090b] space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="font-bold text-white">Loafer urbano confort</span>
+              <span class="text-xs px-2.5 py-0.5 rounded bg-white/5 text-[#a1a1aa]">Sin puntera</span>
+            </div>
+            <p class="meta-sm text-[#a1a1aa] m-0">Diseño sobrio y ligero para jornadas largas en oficina o recepción.</p>
+          </div>
+
+          <div class="p-5 rounded border border-white/10 bg-[#09090b] space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="font-bold text-white">Sneaker casual urbano</span>
+              <span class="text-xs px-2.5 py-0.5 rounded bg-white/5 text-[#a1a1aa]">Sin puntera</span>
+            </div>
+            <p class="meta-sm text-[#a1a1aa] m-0">Comodidad ligera para equipos comerciales, promotores y choferes.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-3 border-t border-white/12">
+          <p class="meta-sm text-[#a1a1aa] m-0 max-w-2xl">
+            Producción bajo pedido mínimo corporativo (MOQ). Si requieres calzado ejecutivo que sí ingrese a piso de planta, solicita modelos con puntera dieléctrica no metálica en la pestaña Industrial.
+          </p>
+          <a href="#contacto" class="btn-primary inline-flex items-center justify-center px-6 py-3 rounded meta-sm font-semibold no-underline shrink-0">
+            Solicitar cotización corporativa / maquila
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <!-- Official Contact Directory & Footer -->
   <footer id="contacto" class="border-t border-white/10 bg-[#09090b] pt-20 pb-12">
@@ -1895,6 +2020,38 @@
       document.addEventListener('keydown', (e) => {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdK(); }
         if (e.key === 'Escape') { closeProductModal(); closeRfqDrawer(); closeCmdK(); el('compare-modal').classList.add('hidden'); }
+      });
+
+      // Top-level Division Tabs (Industrial NOM-113 vs. Manufactura Especial & Corporativa)
+      const divisionPanels = {
+        industrial: el('panel-industrial'),
+        corporativo: el('panel-corporativo')
+      };
+      function setDivisionTab(tabKey) {
+        if (!divisionPanels[tabKey]) return;
+        Object.entries(divisionPanels).forEach(([key, panel]) => {
+          panel.classList.toggle('hidden', key !== tabKey);
+        });
+        document.querySelectorAll('.division-tab').forEach((btn) => {
+          const isActive = btn.dataset.divisionTab === tabKey;
+          btn.setAttribute('aria-selected', String(isActive));
+          btn.classList.toggle('bg-[#09090b]', isActive);
+          btn.classList.toggle('bg-transparent', !isActive);
+          btn.classList.toggle('text-white', isActive);
+          btn.classList.toggle('text-[#a1a1aa]', !isActive);
+          btn.classList.toggle('font-semibold', isActive);
+          btn.classList.toggle('font-medium', !isActive);
+          btn.classList.toggle('border-white/20', isActive);
+          btn.classList.toggle('border-white/12', !isActive);
+          btn.classList.toggle('border-b-2', isActive);
+          btn.classList.toggle('border-b-[#ed1c24]', isActive);
+        });
+      }
+      document.querySelectorAll('.division-tab').forEach((btn) => {
+        btn.addEventListener('click', () => setDivisionTab(btn.dataset.divisionTab));
+      });
+      document.querySelectorAll('[data-switch-tab]').forEach((link) => {
+        link.addEventListener('click', () => setDivisionTab(link.dataset.switchTab));
       });
 
       renderCompareDock();
