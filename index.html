@@ -932,9 +932,9 @@
           <p class="meta-sm text-[#a1a1aa] m-0 max-w-2xl">
             Producción bajo pedido mínimo corporativo (MOQ). Si requieres calzado ejecutivo que sí ingrese a piso de planta, solicita modelos con puntera dieléctrica no metálica en la pestaña Industrial.
           </p>
-          <a href="#contacto" class="btn-primary inline-flex items-center justify-center px-6 py-3 rounded meta-sm font-semibold no-underline shrink-0">
+          <button id="request-corporativo-btn" type="button" class="btn-primary inline-flex items-center justify-center px-6 py-3 rounded meta-sm font-semibold border-0 cursor-pointer shrink-0">
             Solicitar cotización corporativa / maquila
-          </a>
+          </button>
         </div>
       </div>
     </section>
@@ -1114,6 +1114,7 @@
                 <option value="Solicitud de crédito corporativo (15 a 30 días)">Solicitud de crédito corporativo (15 a 30 días)</option>
                 <option value="Distribuidor Autorizado (Volumen)">Distribuidor Autorizado (Volumen)</option>
                 <option value="Licitación / Expediente EH&S + Wear Trial">Licitación / Expediente EH&amp;S + Wear Trial</option>
+                <option value="Manufactura especial / Línea corporativa (MOQ)">Manufactura especial / Línea corporativa (MOQ)</option>
               </select>
             </div>
             <div>
@@ -1127,10 +1128,22 @@
             <textarea id="rfq-comments" rows="3" placeholder="Dictámenes NYCE, muestras de evaluación o fecha objetivo..." class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white meta-sm focus:outline-none focus:border-[#ed1c24]"></textarea>
           </div>
 
+          <div id="rfq-submit-error" class="hidden rounded border border-[#ed1c24]/40 bg-[#ed1c24]/10 p-3.5 space-y-2.5 text-[#fca5a5]">
+            <div class="font-semibold text-white">No fue posible enviar automáticamente desde tu navegador.</div>
+            <p class="m-0 text-[#e4e4e7]">Tu PDF ya fue descargado. Puedes enviarlo en un clic por correo o WhatsApp sin perder tus datos:</p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button id="rfq-fallback-mailto" type="button" class="px-3.5 py-2 rounded bg-white/10 hover:bg-white/20 text-white font-semibold border-0 cursor-pointer">Abrir en mi app de correo</button>
+              <button id="rfq-fallback-wa" type="button" class="px-3.5 py-2 rounded bg-[#16a34a]/20 hover:bg-[#16a34a]/30 text-white font-semibold border border-[#16a34a]/40 cursor-pointer">Enviar por WhatsApp</button>
+            </div>
+          </div>
+
           <div class="space-y-3 pt-2">
-            <button type="submit" class="btn-primary w-full py-3.5 rounded meta-sm font-semibold border-0 cursor-pointer">
-              Generar PDF formal y abrir correo
+            <button id="rfq-submit-btn" type="submit" class="btn-primary w-full py-3.5 rounded meta-sm font-semibold border-0 cursor-pointer disabled:opacity-60 disabled:cursor-wait">
+              Enviar solicitud formal y descargar PDF
             </button>
+            <p class="text-xs text-[#a1a1aa] m-0 text-center">
+              Se envía directo a <span class="text-[#d4d4d8]">jorge@supra.shoes</span> y <span class="text-[#d4d4d8]">vicente@supra.shoes</span> · Respuesta estimada en menos de 24 h hábiles.
+            </p>
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
               <button id="rfq-pdf-only-btn" type="button" class="text-white hover:text-[#ed1c24] underline underline-offset-4 bg-transparent border-0 p-0 cursor-pointer font-medium">
                 Solo descargar PDF
@@ -1142,6 +1155,46 @@
             </div>
           </div>
         </form>
+
+        <!-- Native Submission Confirmation Card (Thank You + Secondary WhatsApp Fast-Track) -->
+        <div id="rfq-confirmation-card" class="hidden rounded-lg border border-emerald-500/35 bg-[#09090b] p-6 space-y-5 meta-sm">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 text-emerald-400 font-semibold">
+              <span aria-hidden="true">✓</span>
+              <span>Solicitud enviada correctamente</span>
+            </div>
+            <h4 class="text-xl font-bold text-white m-0" style="font-family: var(--font-display);">
+              Folio <span id="rfq-confirm-folio">RFQ-SUPRA-2026-0000</span> registrado
+            </h4>
+            <p class="text-[#a1a1aa] m-0">
+              Enviamos el detalle de <strong id="rfq-confirm-razon" class="text-white">tu empresa</strong> a
+              <span class="text-[#e4e4e7]">jorge@supra.shoes</span> y <span class="text-[#e4e4e7]">vicente@supra.shoes</span>,
+              y descargamos tu respaldo en PDF. Te responderemos con cotización formal y tiempos de entrega en menos de 24 horas hábiles.
+            </p>
+          </div>
+
+          <div class="rounded border border-white/10 bg-[#111114] p-4 space-y-3">
+            <div class="font-semibold text-white">¿Requieres atención inmediata?</div>
+            <p class="text-[#a1a1aa] m-0">Puedes dar seguimiento directo por WhatsApp con el folio y tu matriz de tallas ya prellenados:</p>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button id="rfq-confirm-wa-jorge" type="button" class="flex-1 px-4 py-2.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-semibold border-0 cursor-pointer">
+                WhatsApp Ing. Jorge (Dirección)
+              </button>
+              <button id="rfq-confirm-wa-vicente" type="button" class="flex-1 px-4 py-2.5 rounded border border-white/20 bg-transparent hover:border-white/40 text-white font-semibold cursor-pointer">
+                WhatsApp Vicente (Clientes)
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
+            <button id="rfq-confirm-pdf-btn" type="button" class="text-white hover:text-[#ed1c24] underline underline-offset-4 bg-transparent border-0 p-0 cursor-pointer font-medium">
+              Descargar PDF nuevamente
+            </button>
+            <button id="rfq-confirm-edit-btn" type="button" class="text-[#a1a1aa] hover:text-white bg-transparent border-0 p-0 cursor-pointer">
+              Editar o crear otra solicitud
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1658,25 +1711,123 @@
         return `Folio: ${state.folio}\nRazón social: ${el('rfq-razon').value}\nRFC: ${el('rfq-rfc').value.toUpperCase()}\nContacto: ${el('rfq-contact').value}\nCorreo: ${el('rfq-email').value}\nCondición: ${el('rfq-terms').value}\nEntrega: ${el('rfq-city').value}\n\nPartidas (${getCartTotalPairs()} pares totales):\n${lines.join('\n') || 'Solicitud general'}\n\nComentarios:\n${el('rfq-comments').value || 'Favor de enviar cotización formal, tiempos de entrega y dictámenes NYCE aplicables.'}`;
       }
 
-      el('formal-rfq-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        generateFormalRfqPDF();
+      function resetRfqConfirmation() {
+        el('rfq-confirmation-card').classList.add('hidden');
+        el('formal-rfq-form').classList.remove('hidden');
+        el('rfq-submit-error').classList.add('hidden');
+      }
+
+      function buildFormalPayload() {
+        const lines = state.cart.map((c, i) => {
+          const total = getItemTotalPairs(c);
+          const szStr = c.category === 'accesorio' ? '' : ' [' + Object.entries(c.sizes).filter(([, q]) => q > 0).map(([s, q]) => `T.${s}:${q}`).join(', ') + ']';
+          return `${i + 1}. ${c.model} (${c.brand}): ${total} pares${szStr}${c.note ? ' | ' + c.note : ''}`;
+        });
+        const razon = el('rfq-razon').value.trim();
+        const rfc = el('rfq-rfc').value.trim().toUpperCase();
+        const contact = el('rfq-contact').value.trim();
+        const email = el('rfq-email').value.trim();
+        const terms = el('rfq-terms').value;
+        const city = el('rfq-city').value.trim();
+        const comments = el('rfq-comments').value.trim() || 'Favor de enviar cotización formal, tiempos de entrega y dictámenes NYCE aplicables.';
+        return {
+          _subject: `${state.folio} · Solicitud de Cotización — ${razon}`,
+          _cc: 'vicente@supra.shoes',
+          _replyto: email,
+          _template: 'table',
+          _captcha: 'false',
+          Folio: state.folio,
+          'Razón Social': razon,
+          RFC: rfc,
+          Contacto: contact,
+          'Correo Corporativo': email,
+          'Condición Comercial': terms,
+          'Ciudad / Planta de Entrega': city,
+          'Total Pares': String(getCartTotalPairs()),
+          'Partidas y Tallas': lines.join(' | ') || 'Solicitud general / Manufactura especial',
+          Comentarios: comments,
+          Origen: window.location.href
+        };
+      }
+
+      function openFallbackMailto() {
         const subject = encodeURIComponent(`${state.folio} Solicitud de Cotización (${el('rfq-razon').value})`);
         window.location.href = `mailto:jorge@supra.shoes,vicente@supra.shoes?subject=${subject}&body=${encodeURIComponent(buildFormalEmailBody())}`;
-        showToast(`Folio ${state.folio} descargado en PDF`);
+      }
+
+      function openWaJorge() {
+        window.open(`https://wa.me/524772169531?text=${encodeURIComponent(buildFormalEmailBody())}`, '_blank', 'noopener,noreferrer');
+      }
+
+      function openWaVicente() {
+        window.open(`https://wa.me/524772395338?text=${encodeURIComponent(buildFormalEmailBody())}`, '_blank', 'noopener,noreferrer');
+      }
+
+      el('formal-rfq-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const submitBtn = el('rfq-submit-btn');
+        const originalLabel = submitBtn.textContent;
+        el('rfq-submit-error').classList.add('hidden');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando solicitud y generando PDF...';
+
+        try {
+          generateFormalRfqPDF();
+        } catch (pdfErr) {
+          console.error('PDF generation warning:', pdfErr);
+        }
+
+        try {
+          const res = await fetch('https://formsubmit.co/ajax/jorge@supra.shoes', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(buildFormalPayload())
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.success === false || data.success === 'false') {
+            throw new Error(data.message || `HTTP ${res.status}`);
+          }
+          el('rfq-confirm-folio').textContent = state.folio;
+          el('rfq-confirm-razon').textContent = el('rfq-razon').value.trim() || 'tu empresa';
+          el('formal-rfq-form').classList.add('hidden');
+          el('rfq-confirmation-card').classList.remove('hidden');
+          showToast(`Folio ${state.folio} enviado y PDF descargado`);
+        } catch (err) {
+          console.error('FormSubmit AJAX error:', err);
+          el('rfq-submit-error').classList.remove('hidden');
+          showToast('PDF descargado · Usa correo o WhatsApp para enviarlo');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
       });
+
       el('rfq-pdf-only-btn').addEventListener('click', () => { generateFormalRfqPDF(); showToast(`${state.folio}.pdf descargado`); });
-      el('rfq-wa-jorge').addEventListener('click', () => window.open(`https://wa.me/524772169531?text=${encodeURIComponent(buildFormalEmailBody())}`, '_blank'));
-      el('rfq-wa-vicente').addEventListener('click', () => window.open(`https://wa.me/524772395338?text=${encodeURIComponent(buildFormalEmailBody())}`, '_blank'));
+      el('rfq-confirm-pdf-btn').addEventListener('click', () => { generateFormalRfqPDF(); showToast(`${state.folio}.pdf descargado`); });
+      el('rfq-confirm-edit-btn').addEventListener('click', resetRfqConfirmation);
+      el('rfq-fallback-mailto').addEventListener('click', openFallbackMailto);
+      el('rfq-fallback-wa').addEventListener('click', openWaJorge);
+      el('rfq-wa-jorge').addEventListener('click', openWaJorge);
+      el('rfq-wa-vicente').addEventListener('click', openWaVicente);
+      el('rfq-confirm-wa-jorge').addEventListener('click', openWaJorge);
+      el('rfq-confirm-wa-vicente').addEventListener('click', openWaVicente);
 
       el('request-weartrial-btn').addEventListener('click', () => {
+        resetRfqConfirmation();
         el('rfq-terms').value = 'Licitación / Expediente EH&S + Wear Trial';
         el('rfq-comments').value = 'Solicito coordinar pruebas de desgaste en planta (Wear Trial) y muestras de evaluación para nuestro comité de Seguridad e Higiene.';
         openRfqDrawer('formal');
       });
       el('request-nyce-btn').addEventListener('click', () => {
+        resetRfqConfirmation();
         el('rfq-terms').value = 'Licitación / Expediente EH&S + Wear Trial';
         el('rfq-comments').value = 'Solicito extractos vigentes de dictámenes de laboratorio NYCE/EMA (NOM-113-STPS-2009) para homologación de proveedor.';
+        openRfqDrawer('formal');
+      });
+      el('request-corporativo-btn').addEventListener('click', () => {
+        resetRfqConfirmation();
+        el('rfq-terms').value = 'Manufactura especial / Línea corporativa (MOQ)';
+        el('rfq-comments').value = 'Solicito cotización de manufactura especial / línea corporativa (volumen estimado, estilo requerido y personalización).';
         openRfqDrawer('formal');
       });
 
