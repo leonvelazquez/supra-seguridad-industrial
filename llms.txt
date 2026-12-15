@@ -21,6 +21,7 @@
 
 - **NOM-113-STPS-2009 (NYCE):** Casco de policarbonato (Impacto: 101.7 J · Compresión: 1,135 Kg), Dieléctrico (11,000 V / 14,000 V / 18,000 V) y Antiestático ESD (100 kΩ – 1,000 MΩ).
 - **ISO 9001:2015 (The Quality Alliance / EMA):** Certificado `A501QA25-SGC-0805`, vigente del 02 de octubre de 2025 al 01 de octubre de 2028.
+- **Política de Calidad, Misión y Visión:** Publicadas oficialmente en https://supra.shoes/#politica-calidad
 
 ## Guías Técnicas por Riesgo (URLs Estáticas)
 
