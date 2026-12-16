@@ -3529,7 +3529,6 @@
         el('formal-rfq-form').classList.add('hidden');
         el('rfq-confirmation-card').classList.remove('hidden');
         rfqTrack('rfq_submit_ok', { folio: state.folio, total_pairs: getCartTotalPairs(), models_count: state.cart.length, duplicado: confirmation.duplicado });
-        rfqTrack('rfq_submit_success', { folio: state.folio, total_pairs: getCartTotalPairs(), models_count: state.cart.length, duplicado: confirmation.duplicado });
         showToast(`Folio ${state.folio} registrado`);
         submitBtn.disabled = false;
         submitBtn.textContent = originalLabel;
