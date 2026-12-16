@@ -164,6 +164,7 @@
 
   <link rel="stylesheet" href="assets/tailwind.min.css?v=20261215" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="catalog-data.js?v=20261215b" defer></script>
   <!-- Google Analytics 4 (SUPRA Seguridad Industrial) -->
   <script>
     window.SUPRA_GA4_ID = 'G-JRKW3SLQF7';
@@ -2377,7 +2378,7 @@
       </div>
 
       <div id="rfq-panel-formal" class="hidden flex-1 overflow-y-auto p-6 space-y-5">
-        <form id="formal-rfq-form" class="space-y-4 meta-sm">
+        <form id="formal-rfq-form" class="space-y-4 meta-sm" novalidate>
           <input id="rfq-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
           <div class="pb-4 border-b border-white/12 flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -2390,30 +2391,29 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-4">
             <div>
               <label for="rfq-razon" class="block text-[#d4d4d8] mb-1.5">Razón social o empresa *</label>
-              <input id="rfq-razon" type="text" required autocomplete="organization" placeholder="Ej. Manufacturas del Bajío S.A. de C.V." class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white meta-sm focus:outline-none focus:border-[#ed1c24]" />
-            </div>
-            <div>
-              <label for="rfq-rfc" class="block text-[#d4d4d8] mb-1.5">RFC (opcional)</label>
-              <input id="rfq-rfc" type="text" placeholder="Ej. MBA980101XXX" class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white meta-sm uppercase focus:outline-none focus:border-[#ed1c24]" />
+              <input id="rfq-razon" name="razon_social" type="text" required autocomplete="organization" aria-describedby="rfq-razon-error" placeholder="Ej. Manufacturas del Bajío S.A. de C.V." class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white meta-sm focus:outline-none focus:border-[#ed1c24]" />
+              <p id="rfq-razon-error" class="hidden mt-1 text-xs text-[#fca5a5]" role="alert" aria-live="polite"></p>
             </div>
             <div>
               <label for="rfq-email" class="block text-[#d4d4d8] mb-1.5">Correo corporativo *</label>
-              <input id="rfq-email" type="email" required inputmode="email" autocomplete="email" placeholder="compras@tuempresa.com.mx" class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white meta-sm focus:outline-none focus:border-[#ed1c24]" />
+              <input id="rfq-email" name="correo" type="email" required inputmode="email" autocomplete="email" aria-describedby="rfq-email-error" placeholder="compras@tuempresa.com.mx" class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white meta-sm focus:outline-none focus:border-[#ed1c24]" />
+              <p id="rfq-email-error" class="hidden mt-1 text-xs text-[#fca5a5]" role="alert" aria-live="polite"></p>
             </div>
-            <div class="sm:col-span-2 rounded border border-[#ed1c24]/40 bg-[#ed1c24]/5 p-3">
+            <div class="rounded border border-[#ed1c24]/40 bg-[#ed1c24]/5 p-3">
               <label for="rfq-phone" class="block text-white font-semibold mb-1.5">Teléfono / WhatsApp (opcional) <span class="font-normal text-[#d4d4d8]">· para responderte más rápido</span></label>
-              <input id="rfq-phone" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 477 123 4567" class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white meta-sm focus:outline-none focus:border-[#ed1c24]" />
+              <input id="rfq-phone" name="telefono" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="rfq-phone-error" placeholder="Ej. 477 123 4567" class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white meta-sm focus:outline-none focus:border-[#ed1c24]" />
+              <p id="rfq-phone-error" class="hidden mt-1 text-xs text-[#fca5a5]" role="alert" aria-live="polite"></p>
             </div>
             <div>
               <label for="rfq-contact" class="block text-[#d4d4d8] mb-1.5">Nombre y puesto (opcional)</label>
-              <input id="rfq-contact" type="text" autocomplete="name" placeholder="Ej. Ing. Laura Torres, Gerente EH&S" class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white meta-sm focus:outline-none focus:border-[#ed1c24]" />
+              <input id="rfq-contact" name="contacto" type="text" autocomplete="name" placeholder="Ej. Ing. Laura Torres, Gerente EH&S" class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white meta-sm focus:outline-none focus:border-[#ed1c24]" />
             </div>
             <div>
               <label for="rfq-terms" class="block text-[#d4d4d8] mb-1.5">Condición comercial</label>
-              <select id="rfq-terms" class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white meta-sm focus:outline-none focus:border-[#ed1c24]">
+              <select id="rfq-terms" name="condicion_comercial" class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white meta-sm focus:outline-none focus:border-[#ed1c24]">
                 <option value="Contado / Transferencia (Planta B2B)">Contado / Transferencia (Planta B2B)</option>
                 <option value="Solicitud de crédito corporativo (15 a 30 días)">Solicitud de crédito corporativo (15 a 30 días)</option>
                 <option value="Distribuidor Autorizado (Volumen)">Distribuidor Autorizado (Volumen)</option>
@@ -2423,7 +2423,12 @@
             </div>
             <div>
               <label for="rfq-city" class="block text-[#d4d4d8] mb-1.5">Ciudad o planta de entrega (opcional)</label>
-              <input id="rfq-city" type="text" autocomplete="address-level2" placeholder="Ej. Silao, Guanajuato" class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white meta-sm focus:outline-none focus:border-[#ed1c24]" />
+              <input id="rfq-city" name="ciudad" type="text" autocomplete="address-level2" placeholder="Ej. Silao, Guanajuato" class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white meta-sm focus:outline-none focus:border-[#ed1c24]" />
+            </div>
+            <div>
+              <label for="rfq-rfc" class="block text-[#d4d4d8] mb-1.5">RFC (opcional)</label>
+              <input id="rfq-rfc" name="rfc" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="13" aria-describedby="rfq-rfc-error" placeholder="Ej. MBA980101XXX" class="w-full px-3.5 py-2.5 rounded border border-white/15 bg-[#09090b] text-white meta-sm uppercase focus:outline-none focus:border-[#ed1c24]" />
+              <p id="rfq-rfc-error" class="hidden mt-1 text-xs text-[#fca5a5]" role="alert" aria-live="polite"></p>
             </div>
           </div>
 
@@ -2540,11 +2545,11 @@
     <button id="toast-open-rfq" type="button" class="font-semibold text-[#ed1c24] hover:underline bg-transparent border-0 cursor-pointer shrink-0">Ver lista</button>
   </div>
 
-  <script src="catalog-data.js?v=20261215b"></script>
   <script>
     (function () {
+      function initApp() {
       const CATALOG = window.SUPRA_CATALOG || [];
-      const LOGO_B64 = window.SUPRA_LOGO_B64 || '';
+      let cachedPdfLogo = null;
 
       const state = {
         avail: 'all',
@@ -2957,10 +2962,32 @@
         });
       }
 
-      function drawOfficialPdfHeader(doc, subtitleRight) {
+      async function getPdfLogoDataUrl() {
+        if (cachedPdfLogo !== null) return cachedPdfLogo;
+        const loaded = await new Promise((resolve) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => {
+            try {
+              const canvas = document.createElement('canvas');
+              canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#09090b'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0);
+              resolve(canvas.toDataURL('image/jpeg', 0.92));
+            } catch { resolve(''); }
+          };
+          img.onerror = () => resolve('');
+          img.src = 'supra_logo_oficial_480.webp';
+        });
+        cachedPdfLogo = loaded || '';
+        return cachedPdfLogo;
+      }
+
+      function drawOfficialPdfHeader(doc, subtitleRight, logoDataUrl) {
         doc.setFillColor(9, 9, 11); doc.rect(0, 0, 216, 30, 'F');
         doc.setFillColor(237, 28, 36); doc.rect(0, 30, 216, 1.8, 'F');
-        if (LOGO_B64) doc.addImage(LOGO_B64, 'JPEG', 12, 6, 56, 17.2);
+        if (logoDataUrl) doc.addImage(logoDataUrl, 'JPEG', 12, 6, 56, 17.2);
         doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
         doc.text(subtitleRight, 202, 13.5, { align: 'right' });
         doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(200, 200, 210);
@@ -2972,7 +2999,8 @@
         if (!window.jspdf || !window.jspdf.jsPDF) { showToast('Cargando generador PDF...'); return; }
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF({ unit: 'mm', format: 'letter' });
-        drawOfficialPdfHeader(doc, 'FICHA TÉCNICA OFICIAL');
+        const logoDataUrl = await getPdfLogoDataUrl();
+        drawOfficialPdfHeader(doc, 'FICHA TÉCNICA OFICIAL', logoDataUrl);
 
         doc.setTextColor(237, 28, 36); doc.setFont('helvetica', 'bold'); doc.setFontSize(9);
         doc.text(`${item.brand.toUpperCase()}  ·  ${item.availability === 'stock' ? 'STOCK EN PLANTA' : 'SOBRE PEDIDO'}`, 14, 41);
@@ -3015,11 +3043,12 @@
         doc.save(`SUPRA_Ficha_${item.id}.pdf`);
       }
 
-      function generateFormalRfqPDF() {
+      async function generateFormalRfqPDF() {
         if (!window.jspdf || !window.jspdf.jsPDF) { showToast('Cargando generador PDF...'); return; }
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF({ unit: 'mm', format: 'letter' });
-        drawOfficialPdfHeader(doc, `SOLICITUD DE COTIZACIÓN · ${state.folio || 'BORRADOR (sin folio)'}`);
+        const logoDataUrl = await getPdfLogoDataUrl();
+        drawOfficialPdfHeader(doc, `SOLICITUD DE COTIZACIÓN · ${state.folio || 'BORRADOR (sin folio)'}`, logoDataUrl);
 
         const razon = el('rfq-razon').value.trim() || 'Por definir';
         const rfc = (el('rfq-rfc').value.trim() || 'Por definir').toUpperCase();
@@ -3275,10 +3304,10 @@
         return code !== 'validacion';
       }
 
-      function tryGenerateRfqPdf() {
+      async function tryGenerateRfqPdf() {
         // El PDF NUNCA bloquea ni invalida el envío: se genera después de la confirmación.
         try {
-          generateFormalRfqPDF();
+          await generateFormalRfqPDF();
         } catch (pdfErr) {
           console.error('PDF error:', pdfErr);
           rfqTrack('rfq_error_pdf', { detalle: String(pdfErr && pdfErr.message || '').slice(0, 120) });
@@ -3287,9 +3316,67 @@
         }
       }
 
+      const RFQ_VALIDATORS = {
+        'rfq-razon': (v) => (v.trim().length >= 2 ? '' : 'Ingresa la razón social o nombre de tu empresa.'),
+        'rfq-email': (v) => {
+          const val = v.trim();
+          if (!val) return 'Ingresa tu correo corporativo para enviarte la cotización.';
+          return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val) ? '' : 'Revisa el formato del correo (ej. compras@empresa.com.mx).';
+        },
+        'rfq-phone': (v) => {
+          const val = v.trim();
+          if (!val) return '';
+          return val.replace(/\D/g, '').length >= 10 ? '' : 'Ingresa un teléfono de al menos 10 dígitos o déjalo vacío.';
+        },
+        'rfq-rfc': (v) => {
+          const val = v.trim().toUpperCase();
+          if (!val) return '';
+          return /^[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}$/.test(val) ? '' : 'RFC inválido (12 o 13 caracteres, o déjalo vacío).';
+        }
+      };
+
+      function validateRfqField(id) {
+        const input = el(id);
+        const errEl = el(`${id}-error`);
+        const validator = RFQ_VALIDATORS[id];
+        if (!input || !errEl || !validator) return true;
+        const msg = validator(input.value || '');
+        if (msg) {
+          errEl.textContent = msg;
+          errEl.classList.remove('hidden');
+          input.setAttribute('aria-invalid', 'true');
+          input.classList.remove('border-white/15');
+          input.classList.add('border-[#ed1c24]');
+          return false;
+        }
+        errEl.textContent = '';
+        errEl.classList.add('hidden');
+        input.removeAttribute('aria-invalid');
+        input.classList.remove('border-[#ed1c24]');
+        input.classList.add('border-white/15');
+        return true;
+      }
+
+      Object.keys(RFQ_VALIDATORS).forEach((id) => {
+        const input = el(id);
+        if (!input) return;
+        input.addEventListener('blur', () => validateRfqField(id));
+        input.addEventListener('input', () => {
+          if (input.getAttribute('aria-invalid') === 'true') validateRfqField(id);
+        });
+      });
+
       el('formal-rfq-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         if (el('rfq-honey') && el('rfq-honey').value.trim() !== '') return;
+        let firstInvalid = null;
+        Object.keys(RFQ_VALIDATORS).forEach((id) => {
+          if (!validateRfqField(id) && !firstInvalid) firstInvalid = el(id);
+        });
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
         if (state.cart.length > 0 && getCartTotalPairs() <= 0) {
           switchRfqTab('matrix');
           showToast('Indica al menos 1 par en tu matriz de tallas antes de enviar.');
@@ -4162,6 +4249,12 @@
       renderRfqMatrix();
       if (state.compare.length >= 2) openCompareModal();
       if (location.hash.startsWith('#modelo=')) openProductModal(decodeURIComponent(location.hash.replace('#modelo=', '')));
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp, { once: true });
+      } else {
+        initApp();
+      }
     })();
   </script>
 </body>
