@@ -237,6 +237,7 @@
       scroll-behavior: smooth;
       background-color: var(--bg);
       color: var(--ink);
+      overflow-x: clip;
     }
 
     section[id], footer[id] {
@@ -251,7 +252,65 @@
       font-size: var(--text-body);
       line-height: 1.6;
       font-variant-numeric: tabular-nums;
-      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 1rem;
+      z-index: 100;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.375rem;
+      background-color: var(--accent-solid);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: top 120ms ease;
+    }
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .modal-close-btn {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-stage {
+      min-height: 82vh;
+    }
+    .hero-spacer {
+      height: 5.5rem;
+    }
+    @media (min-width: 640px) {
+      .hero-spacer {
+        height: 9rem;
+      }
+    }
+    .hero-trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(9, 9, 11, 0.72);
+      color: #e4e4e7;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      backdrop-filter: blur(6px);
+    }
+    .hero-trust-dot {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 9999px;
+      background-color: #ed1c24;
+      flex-shrink: 0;
     }
 
     h1, h2 {
@@ -1423,6 +1482,9 @@
 </head>
 <body class="antialiased selection:bg-[#ed1c24]/30 selection:text-white">
 
+  <!-- Skip Link (WCAG 2.2 AA) -->
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
   <!-- Borderless Single-Line Header Bleeding Over Hero -->
   <header id="site-header" class="site-header fixed top-0 inset-x-0 z-40 border-b border-transparent">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-6">
@@ -1471,7 +1533,7 @@
     </div>
 
     <div id="mobile-nav" class="hidden lg:hidden border-t border-white/10 bg-[#09090b] px-5 py-4 space-y-2 meta-sm">
-      <a href="#catalogo" data-switch-tab="industrial" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Catálogo oficial (55 + 3)</a>
+      <a href="#catalogo" data-switch-tab="industrial" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Catálogo oficial (47 + 3)</a>
       <a href="#sectores" data-switch-tab="industrial" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Sectores y pruebas en planta</a>
       <a href="#calidad" data-switch-tab="industrial" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Certificaciones NOM-113 e ISO 9001</a>
       <a href="#division-tabs" data-switch-tab="corporativo" class="mobile-nav-link block py-2 text-[#d4d4d8] hover:text-white no-underline">Manufactura especial y línea corporativa</a>
@@ -1479,8 +1541,9 @@
     </div>
   </header>
 
+  <main id="main-content" tabindex="-1">
   <!-- Monumental Full-Bleed Photographic Hero (100% Faithful Official tiB-pu Boot on Dark Workshop Floor) -->
-  <section id="inicio" class="relative min-h-[94vh] flex flex-col justify-between overflow-hidden bg-[#09090b]">
+  <section id="inicio" class="hero-stage relative flex flex-col justify-between overflow-hidden bg-[#09090b]">
     <picture><source type="image/webp" srcset="hero_oficial-800.webp 800w, hero_oficial.webp 1344w" sizes="100vw"><img
       src="hero_oficial.jpg?v=2"
       alt="Modelo oficial tiB-pu de Workmastin (SUPRA Seguridad Industrial) sobre piso de taller industrial"
@@ -1517,13 +1580,15 @@
             Cotizar por WhatsApp
           </a>
         </div>
-        <p class="meta-sm text-[#d4d4d8] m-0 pt-1">
-          NOM-113-STPS-2009 (NYCE) · ISO 9001:2015 A501QA25-SGC-0805 · Planta propia en León, Gto.
-        </p>
+        <div class="pt-1 flex flex-wrap items-center justify-center gap-2" aria-label="Certificaciones y respaldo de planta">
+          <span class="hero-trust-pill"><span class="hero-trust-dot" aria-hidden="true"></span>NOM-113-STPS-2009 (NYCE)</span>
+          <span class="hero-trust-pill"><span class="hero-trust-dot" aria-hidden="true"></span>ISO 9001:2015 · A501QA25-SGC-0805</span>
+          <span class="hero-trust-pill"><span class="hero-trust-dot" aria-hidden="true"></span>Fabricante directo · León, Gto.</span>
+        </div>
       </div>
 
       <!-- Bottom spacer letting the real official tiB-pu boot breathe above the fold -->
-      <div class="h-56 sm:h-72 flex items-end justify-end">
+      <div class="hero-spacer flex items-end justify-end">
         <button type="button" data-open-model="tib-pu" class="meta-sm text-[#d4d4d8] hover:text-white underline underline-offset-4 bg-transparent border-0 p-0 cursor-pointer transition-colors">
           Modelo en pantalla: tiB-pu (Workmastin)
         </button>
@@ -2084,21 +2149,27 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           <figure class="m-0 space-y-3">
-            <video src="test_auto.mp4" poster="poster_auto.jpg" controls muted playsinline preload="none" class="w-full aspect-[4/5] object-cover rounded-lg bg-black"></video>
+            <video src="test_auto.mp4" poster="poster_auto.jpg" controls muted playsinline preload="none" class="w-full aspect-[4/5] object-cover rounded-lg bg-black">
+              <track kind="captions" srclang="es" label="Español" src="assets/test_auto.vtt" default />
+            </video>
             <figcaption>
               <div class="font-semibold text-white meta-sm">Compresión vehicular</div>
               <p class="meta-sm text-[#a1a1aa] m-0">Paso vehicular sobre puntera de policarbonato.</p>
             </figcaption>
           </figure>
           <figure class="m-0 space-y-3">
-            <video src="test_tabique.mp4" poster="poster_tabique.jpg" controls muted playsinline preload="none" class="w-full aspect-[4/5] object-cover rounded-lg bg-black"></video>
+            <video src="test_tabique.mp4" poster="poster_tabique.jpg" controls muted playsinline preload="none" class="w-full aspect-[4/5] object-cover rounded-lg bg-black">
+              <track kind="captions" srclang="es" label="Español" src="assets/test_tabique.vtt" default />
+            </video>
             <figcaption>
               <div class="font-semibold text-white meta-sm">Impacto sobre tabique</div>
               <p class="meta-sm text-[#a1a1aa] m-0">Integridad del casco frente a fractura de tabique.</p>
             </figcaption>
           </figure>
           <figure class="m-0 space-y-3">
-            <video src="test_block.mp4" poster="poster_block.jpg" controls muted playsinline preload="none" class="w-full aspect-[4/5] object-cover rounded-lg bg-black"></video>
+            <video src="test_block.mp4" poster="poster_block.jpg" controls muted playsinline preload="none" class="w-full aspect-[4/5] object-cover rounded-lg bg-black">
+              <track kind="captions" srclang="es" label="Español" src="assets/test_block.vtt" default />
+            </video>
             <figcaption>
               <div class="font-semibold text-white meta-sm">Impacto sobre block sólido</div>
               <p class="meta-sm text-[#a1a1aa] m-0">Resistencia estructural de suela y casco protector.</p>
@@ -2234,6 +2305,7 @@
       </div>
     </section>
   </div>
+  </main>
 
   <!-- Official Contact Directory & Footer -->
   <footer id="contacto" class="border-t border-white/10 bg-[#09090b] pt-20 pb-12">
@@ -2307,33 +2379,33 @@
   </div>
 
   <!-- Product Detail Modal -->
-  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="product-modal" role="dialog" aria-modal="true" aria-label="Ficha técnica del modelo" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-xl border border-white/15 bg-[#111114] shadow-2xl">
-      <button id="close-product-modal" type="button" aria-label="Cerrar ficha técnica" class="sticky top-4 float-right mr-4 z-10 w-9 h-9 rounded-full bg-[#09090b] border border-white/20 text-white hover:border-[#ed1c24] flex items-center justify-center cursor-pointer">✕</button>
+      <button id="close-product-modal" type="button" aria-label="Cerrar ficha técnica" class="modal-close-btn sticky top-4 float-right mr-4 z-10 rounded-full bg-[#09090b] border border-white/20 text-white hover:border-[#ed1c24] cursor-pointer">✕</button>
       <div id="product-modal-body" class="p-6 sm:p-10 clear-both"></div>
     </div>
   </div>
 
   <!-- Comparison Modal -->
-  <div id="compare-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="compare-modal" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-xl border border-white/15 bg-[#111114] shadow-2xl p-6 sm:p-8">
       <div class="flex items-center justify-between gap-4 mb-6">
-        <h3 class="text-xl font-bold text-white m-0">Comparativa técnica de modelos</h3>
-        <button id="close-compare-modal" type="button" class="w-9 h-9 rounded-full bg-[#09090b] border border-white/20 text-white cursor-pointer">✕</button>
+        <h3 id="compare-modal-title" class="text-xl font-bold text-white m-0">Comparativa técnica de modelos</h3>
+        <button id="close-compare-modal" type="button" aria-label="Cerrar comparativa técnica" class="modal-close-btn rounded-full bg-[#09090b] border border-white/20 text-white cursor-pointer">✕</button>
       </div>
       <div id="compare-modal-body" class="overflow-x-auto"></div>
     </div>
   </div>
 
   <!-- Formal RFQ Drawer -->
-  <div id="rfq-drawer" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex justify-end">
+  <div id="rfq-drawer" role="dialog" aria-modal="true" aria-labelledby="rfq-drawer-title" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex justify-end">
     <div class="w-full max-w-2xl bg-[#111114] border-l border-white/15 h-full flex flex-col">
       <div class="p-6 border-b border-white/10 flex items-center justify-between gap-3">
         <div>
-          <h3 class="text-lg font-bold text-white m-0">Solicitud de cotización (RFQ)</h3>
+          <h3 id="rfq-drawer-title" class="text-lg font-bold text-white m-0">Solicitud de cotización (RFQ)</h3>
           <p class="meta-sm text-[#a1a1aa] m-0 mt-0.5">Paso 1: captura tallas · Paso 2: envía para generar folio y PDF</p>
         </div>
-        <button id="close-rfq-btn" type="button" aria-label="Cerrar solicitud de cotización" class="w-9 h-9 rounded-full border border-white/15 bg-[#09090b] text-white cursor-pointer">✕</button>
+        <button id="close-rfq-btn" type="button" aria-label="Cerrar solicitud de cotización" class="modal-close-btn rounded-full border border-white/15 bg-[#09090b] text-white cursor-pointer">✕</button>
       </div>
 
       <div class="px-6 pt-3 pb-3 border-b border-white/10 flex flex-wrap gap-2 meta-sm">
@@ -2516,7 +2588,7 @@
   </div>
 
   <!-- Command Palette (⌘K) -->
-  <div id="cmdk-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-start justify-center pt-[12vh] p-4">
+  <div id="cmdk-modal" role="dialog" aria-modal="true" aria-label="Búsqueda rápida de modelos" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-start justify-center pt-[12vh] p-4">
     <div class="w-full max-w-xl rounded-xl border border-white/20 bg-[#111114] shadow-2xl overflow-hidden">
       <div class="p-4 border-b border-white/10 flex items-center gap-3">
         <input id="cmdk-input" type="text" aria-label="Buscar modelo, voltaje o suela" placeholder="Buscar modelo (wAR-h, DOVEL, MEGAOHM), voltaje o suela..." class="w-full bg-transparent border-0 text-white meta-sm focus:outline-none placeholder:text-[#a1a1aa]" />
@@ -2531,7 +2603,7 @@
     <div class="relative w-full max-w-xl max-h-[85vh] overflow-y-auto rounded-xl border border-white/15 bg-[#111114] shadow-2xl p-6 sm:p-8 space-y-4 meta-sm text-[#d4d4d8]">
       <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
         <h3 id="privacy-modal-title" class="text-lg font-bold text-white m-0">Aviso de Privacidad Simplificado</h3>
-        <button id="close-privacy-modal" type="button" aria-label="Cerrar aviso de privacidad" class="w-9 h-9 rounded-full bg-[#09090b] border border-white/20 text-white cursor-pointer">✕</button>
+        <button id="close-privacy-modal" type="button" aria-label="Cerrar aviso de privacidad" class="modal-close-btn rounded-full bg-[#09090b] border border-white/20 text-white cursor-pointer">✕</button>
       </div>
       <p class="m-0"><strong class="text-white">SUPRA Seguridad Industrial S.A. de C.V.</strong>, con sede en León de los Aldama, Guanajuato, México, es responsable del tratamiento de los datos personales que nos proporciones (razón social, correo corporativo y, de forma opcional, nombre/puesto, ciudad/planta, teléfono/WhatsApp y RFC).</p>
       <p class="m-0"><strong class="text-white">Finalidad y analítica:</strong> atender tu solicitud formal de cotización (RFQ), enviar fichas técnicas o dictámenes aplicables y dar seguimiento comercial B2B. Este sitio utiliza cookies y analítica agregada (Google Analytics 4) así como grabación de sesiones y mapas de calor (Microsoft Clarity) para detectar errores y mejorar la experiencia del catálogo. No vendemos ni compartimos tus datos con terceros.</p>
@@ -2882,8 +2954,50 @@
       }
       document.querySelectorAll('.rfq-tab').forEach((b) => b.addEventListener('click', () => switchRfqTab(b.dataset.rfqTab)));
 
-      function openRfqDrawer(tab = 'matrix') { renderRfqMatrix(); switchRfqTab(tab); el('rfq-drawer').classList.remove('hidden'); prefetchRfqToken(); if (typeof window.supraTrack === 'function') window.supraTrack('rfq_open', { tab, models_count: state.cart.length }); }
-      function closeRfqDrawer() { el('rfq-drawer').classList.add('hidden'); }
+      let activeDialogEl = null;
+      let lastDialogTrigger = null;
+      const FOCUSABLE_SEL = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      function getDialogFocusables(container) {
+        return Array.from(container.querySelectorAll(FOCUSABLE_SEL)).filter((node) => node.offsetParent !== null && !node.closest('.hidden'));
+      }
+      function openDialog(modalEl, initialFocusEl = null) {
+        if (!modalEl) return;
+        if (modalEl.classList.contains('hidden')) lastDialogTrigger = document.activeElement;
+        modalEl.classList.remove('hidden');
+        activeDialogEl = modalEl;
+        setTimeout(() => {
+          const target = initialFocusEl || getDialogFocusables(modalEl)[0];
+          if (target && typeof target.focus === 'function') target.focus();
+        }, 30);
+      }
+      function closeDialog(modalEl) {
+        if (!modalEl || modalEl.classList.contains('hidden')) return;
+        modalEl.classList.add('hidden');
+        if (activeDialogEl === modalEl) {
+          activeDialogEl = null;
+          if (lastDialogTrigger && typeof lastDialogTrigger.focus === 'function') {
+            lastDialogTrigger.focus();
+          }
+          lastDialogTrigger = null;
+        }
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab' || !activeDialogEl || activeDialogEl.classList.contains('hidden')) return;
+        const focusables = getDialogFocusables(activeDialogEl);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !activeDialogEl.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !activeDialogEl.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+
+      function openRfqDrawer(tab = 'matrix') { renderRfqMatrix(); switchRfqTab(tab); openDialog(el('rfq-drawer')); prefetchRfqToken(); if (typeof window.supraTrack === 'function') window.supraTrack('rfq_open', { tab, models_count: state.cart.length }); }
+      function closeRfqDrawer() { closeDialog(el('rfq-drawer')); }
       el('open-rfq-btn').addEventListener('click', () => openRfqDrawer('matrix'));
       el('close-rfq-btn').addEventListener('click', closeRfqDrawer);
       el('rfq-drawer').addEventListener('click', (e) => { if (e.target === el('rfq-drawer')) closeRfqDrawer(); });
@@ -3193,8 +3307,8 @@
         });
       }
 
-      function openPrivacyModal() { if (el('privacy-modal')) el('privacy-modal').classList.remove('hidden'); }
-      function closePrivacyModal() { if (el('privacy-modal')) el('privacy-modal').classList.add('hidden'); }
+      function openPrivacyModal() { openDialog(el('privacy-modal'), el('close-privacy-modal')); }
+      function closePrivacyModal() { closeDialog(el('privacy-modal')); }
       if (el('open-privacy-btn')) el('open-privacy-btn').addEventListener('click', openPrivacyModal);
       if (el('rfq-privacy-link')) el('rfq-privacy-link').addEventListener('click', openPrivacyModal);
       if (el('close-privacy-modal')) el('close-privacy-modal').addEventListener('click', closePrivacyModal);
@@ -3917,8 +4031,9 @@
           };
         }
         if (typeof window.supraTrack === 'function') window.supraTrack('compare_open', { models: models.map((m) => m.id).join(','), count: models.length });
-        el('compare-modal').classList.remove('hidden');
+        openDialog(el('compare-modal'), el('close-compare-modal'));
       }
+      function closeCompareModal() { closeDialog(el('compare-modal')); }
       function clearCompare() {
         state.compare = [];
         renderCompareDock();
@@ -3928,8 +4043,8 @@
       el('dock-clear-btn').addEventListener('click', clearCompare);
       el('open-compare-btn').addEventListener('click', openCompareModal);
       el('dock-compare-btn').addEventListener('click', openCompareModal);
-      el('close-compare-modal').addEventListener('click', () => el('compare-modal').classList.add('hidden'));
-      el('compare-modal').addEventListener('click', (e) => { if (e.target === el('compare-modal')) el('compare-modal').classList.add('hidden'); });
+      el('close-compare-modal').addEventListener('click', closeCompareModal);
+      el('compare-modal').addEventListener('click', (e) => { if (e.target === el('compare-modal')) closeCompareModal(); });
 
       // Filters
       document.querySelectorAll('.avail-tab').forEach((tab) => {
@@ -3989,9 +4104,9 @@
               </div>
               ${thumbsHtml}
               <div class="mt-4 flex flex-wrap items-center gap-2.5">
-                <img src="assets/badge_nom113.jpg" alt="NOM-113-STPS-2009" class="h-8 rounded bg-white p-0.5 object-contain" />
-                ${item.protection === 'esd' ? '<img src="assets/badge_esd.jpg" alt="ESD" class="h-8 rounded bg-white p-0.5 object-contain" />' : ''}
-                ${item.brand === 'Borsoni' ? '<img src="assets/brand_borsoni.jpg" alt="Borsoni" class="h-6 rounded object-contain" />' : ''}
+                <img src="assets/badge_nom113.jpg" alt="NOM-113-STPS-2009" width="258" height="98" loading="lazy" decoding="async" class="h-8 w-auto rounded bg-white p-0.5 object-contain" />
+                ${item.protection === 'esd' ? '<img src="assets/badge_esd.jpg" alt="ESD" width="416" height="331" loading="lazy" decoding="async" class="h-8 w-auto rounded bg-white p-0.5 object-contain" />' : ''}
+                ${item.brand === 'Borsoni' ? '<img src="assets/brand_borsoni.jpg" alt="Borsoni" width="603" height="208" loading="lazy" decoding="async" class="h-6 w-auto rounded object-contain" />' : ''}
               </div>
             </div>
 
@@ -4023,7 +4138,7 @@
           </div>
         `;
 
-        el('product-modal').classList.remove('hidden');
+        openDialog(el('product-modal'), el('close-product-modal'));
         let modalImgIdx = 0;
         const mainImgEl = el('modal-main-img');
         if (mainImgEl) {
@@ -4050,7 +4165,7 @@
       }
 
       function closeProductModal() {
-        el('product-modal').classList.add('hidden');
+        closeDialog(el('product-modal'));
         if (location.hash.startsWith('#modelo=')) history.replaceState(null, '', '#catalogo');
       }
       el('close-product-modal').addEventListener('click', closeProductModal);
@@ -4106,12 +4221,11 @@
       // Command Palette (⌘K)
       function openCmdK() {
         if (typeof window.supraTrack === 'function') window.supraTrack('search_cmd_k', { trigger: 'open' });
-        el('cmdk-modal').classList.remove('hidden');
         el('cmdk-input').value = '';
         renderCmdK('');
-        setTimeout(() => el('cmdk-input').focus(), 40);
+        openDialog(el('cmdk-modal'), el('cmdk-input'));
       }
-      function closeCmdK() { el('cmdk-modal').classList.add('hidden'); }
+      function closeCmdK() { closeDialog(el('cmdk-modal')); }
       function renderCmdK(q) {
         const trimmed = q.trim();
         const matches = CATALOG.filter((it) => {
@@ -4160,7 +4274,7 @@
 
       document.addEventListener('keydown', (e) => {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdK(); }
-        if (e.key === 'Escape') { closeProductModal(); closeRfqDrawer(); closeCmdK(); el('compare-modal').classList.add('hidden'); }
+        if (e.key === 'Escape') { closeProductModal(); closeRfqDrawer(); closeCmdK(); closeCompareModal(); closePrivacyModal(); }
       });
 
       // Top-level Division Tabs (Industrial NOM-113 vs. Manufactura Especial & Corporativa)
