@@ -9,7 +9,7 @@ const catalogPath = path.join(rootDir, 'catalog-data.js');
 const indexPath = path.join(rootDir, 'index.html');
 const sitemapPath = path.join(rootDir, 'sitemap.xml');
 
-const LASTMOD = '2026-12-15';
+const LASTMOD = '2026-12-19';
 const BASE_URL = 'https://supra.shoes';
 const ANALYTICS_SNIPPET = `  <!-- Google Analytics 4 + Microsoft Clarity (SUPRA Seguridad Industrial) -->
   <script>
@@ -17,6 +17,13 @@ const ANALYTICS_SNIPPET = `  <!-- Google Analytics 4 + Microsoft Clarity (SUPRA 
     window.SUPRA_CLARITY_ID = 'zs38az1120';
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
+    window.supraTrackWa = function (ctaLocation) {
+      try {
+        if (typeof gtag === 'function') {
+          gtag('event', 'wa_click', { target: 'jorge', cta_location: String(ctaLocation || 'seo') });
+        }
+      } catch (_) {}
+    };
     (function () {
       const isLocal = window.location.protocol === 'file:'
         || window.location.hostname === 'localhost'
@@ -81,13 +88,14 @@ const footwear = catalog.filter((x) => x.category !== 'accesorio');
 const PAGES = [
   {
     slug: 'calzado-dielectrico',
-    title: 'Calzado Dieléctrico Industrial (11 kV, 14 kV y 18 kV) | SUPRA Seguridad Industrial',
-    metaDesc: 'Catálogo de calzado dieléctrico industrial fabricado en León, Gto. Modelos de 11,000 V, 14,000 V y 18,000 V con casco de policarbonato no metálico. Cotización B2B directa de fábrica.',
+    title: 'Calzado Dieléctrico NOM-113 (11, 14 y 18 kV) · Fabricante en León | SUPRA',
+    metaDesc: 'Calzado y botas dieléctricas certificadas NOM-113-STPS-2009 (11 kV, 14 kV y 18 kV) con casco de policarbonato libre de metal. Stock y sobre pedido directo de planta León. Cotización B2B.',
     h1: 'Calzado dieléctrico industrial en México (11 kV, 14 kV y 18 kV)',
     kicker: 'LÍNEA DE RIESGO ELÉCTRICO · FABRICANTE EN LEÓN, GTO.',
     directAnswer: 'El calzado dieléctrico SUPRA está diseñado para reducir el riesgo de choque eléctrico en mantenimiento industrial, subestaciones y líneas de producción, con modelos validados en 11,000 V, 14,000 V y 18,000 V y casco de protección en policarbonato 100% libre de metal.',
     ctaHref: '../?protection=18000#catalogo',
-    ctaLabel: 'Filtrar dieléctricos en el catálogo completo →',
+    ctaLabel: 'Filtrar dieléctricos en el catálogo →',
+    waText: 'Hola SUPRA, quiero cotizar calzado dieléctrico NOM-113 (11/14/18 kV) para mi planta.',
     items: footwear.filter((x) => /dieléctric/i.test(x.protectionLabel || '')),
     faqs: [
       {
@@ -110,13 +118,14 @@ const PAGES = [
   },
   {
     slug: 'calzado-esd',
-    title: 'Calzado Antiestático ESD Industrial (100 kΩ – 1,000 MΩ) | SUPRA Seguridad Industrial',
-    metaDesc: 'Calzado de seguridad antiestático ESD (100 kΩ – 1,000 MΩ) fabricado en León, Gto. para electrónica, ensamble automotriz y cuartos controlados. Modelo MEGAOHM en stock y 5 modelos sobre pedido.',
+    title: 'Calzado Antiestático ESD NOM-113 (100 kΩ–1,000 MΩ) · Planta León | SUPRA',
+    metaDesc: '10 modelos de calzado de seguridad antiestático ESD (100 kΩ–1,000 MΩ) para electrónica, ensamble automotriz y áreas EPA. MEGAOHM en stock y 9 modelos sobre pedido directo de fábrica.',
     h1: 'Calzado antiestático ESD industrial (100 kΩ – 1,000 MΩ)',
     kicker: 'CONTROL DE DESCARGA ELECTROSTÁTICA · PLANTA LEÓN, GTO.',
     directAnswer: 'La línea antiestática ESD de SUPRA disipa la carga electrostática corporal dentro del rango técnico de 100 kΩ a 1,000 MΩ para proteger tarjetas electrónicas, arneses y líneas de ensamble automotriz, combinando suelas conductivas de PU o hule con casco de protección en policarbonato.',
     ctaHref: '../?protection=esd#catalogo',
-    ctaLabel: 'Filtrar modelos ESD en el catálogo completo →',
+    ctaLabel: 'Filtrar modelos ESD en el catálogo →',
+    waText: 'Hola SUPRA, quiero cotizar calzado antiestático ESD (100 kΩ–1,000 MΩ) para mi planta.',
     items: footwear.filter((x) => x.protection === 'esd' || /esd|antiestátic/i.test(x.protectionLabel || '')),
     faqs: [
       {
@@ -139,13 +148,14 @@ const PAGES = [
   },
   {
     slug: 'calzado-fundicion',
-    title: 'Botín Fundidor y Calzado con Suela de Hule Acrilonitrilo | SUPRA Seguridad Industrial',
-    metaDesc: 'Botín fundidor P401VUDG, PE402.1-DDAT y P401-PREMIER con suela de hule acrilonitrilo y modelos de uso rudo para fundición, soldadura, metalmecánica y contacto con aceites. Fabricante directo en León.',
+    title: 'Botín Fundidor NOM-113 y Suela Hule Acrilonitrilo · Directo de Fábrica | SUPRA',
+    metaDesc: 'Botines fundidores sin agujetas (P401VUDG, PE402.1-DDAT, P401-PREMIER) con suela de hule acrilonitrilo para fundición, soldadura, metalmecánica y aceites. Cotización B2B planta León.',
     h1: 'Botín fundidor y calzado con suela de hule acrilonitrilo',
     kicker: 'FUNDICIÓN, SOLDADURA Y USO RUDO · PLANTA LEÓN, GTO.',
     directAnswer: 'Para operaciones de fundición, soldadura, metalmecánica y contacto con aceites o hidrocarburos, SUPRA fabrica botines fundidores sin agujetas (P401VUDG, PE402.1-DDAT y P401-PREMIER) y borceguíes de uso rudo con suela de hule acrilonitrilo y opción de protector metatarsal dieléctrico.',
     ctaHref: '../?q=acrilonitrilo#catalogo',
     ctaLabel: 'Buscar modelos acrilonitrilo en el catálogo →',
+    waText: 'Hola SUPRA, quiero cotizar botín fundidor / calzado con suela de hule acrilonitrilo NOM-113 para mi planta.',
     items: footwear.filter((x) => /acrilonitrilo|fundi|hule/i.test([x.model, x.functionalTitle, x.description, JSON.stringify(x.specs || {})].join(' '))),
     faqs: [
       {
@@ -168,13 +178,14 @@ const PAGES = [
   },
   {
     slug: 'calzado-logistica',
-    title: 'Calzado de Seguridad en Stock para Logística y Manufactura | SUPRA Seguridad Industrial',
-    metaDesc: '14 modelos de calzado de seguridad en stock en planta León para logística, CEDIS, almacén y manufactura general. Suelas ligeras de poliuretano, EVA-hule y elastómero antiderrapante.',
+    title: 'Calzado de Seguridad en Stock NOM-113 para Logística y CEDIS | SUPRA',
+    metaDesc: '14 modelos de calzado industrial certificado NOM-113-STPS-2009 en stock en planta León para logística, CEDIS y manufactura. Suelas ligeras PU/TPU y cotización directa B2B.',
     h1: 'Calzado de seguridad en stock para logística, almacén y manufactura',
     kicker: 'STOCK EN PLANTA LEÓN · LOGÍSTICA, CEDIS Y OPERACIÓN DIARIA',
     directAnswer: 'Para cuadrillas de logística, CEDIS, almacén y manufactura general que requieren dotación ágil y comodidad en jornadas de 8 a 12 horas, SUPRA mantiene 14 modelos de calzado industrial en stock en planta León y 3 accesorios técnicos, con suelas ligeras de poliuretano, TPU y elastómero antiderrapante.',
     ctaHref: '../?avail=stock#catalogo',
-    ctaLabel: 'Ver los 14 modelos en stock en el catálogo →',
+    ctaLabel: 'Ver los 14 modelos en stock →',
+    waText: 'Hola SUPRA, quiero cotizar calzado de seguridad NOM-113 en stock para logística / almacén.',
     items: footwear.filter((x) => x.availability === 'stock'),
     faqs: [
       {
@@ -518,6 +529,7 @@ ${ANALYTICS_SNIPPET}
       <p class="lead">${esc(p.directAnswer)}</p>
       <div class="cta-row">
         <a class="btn-primary" href="${esc(p.ctaHref)}">${esc(p.ctaLabel)}</a>
+        <a class="btn-secondary" href="https://wa.me/524772169531?text=${encodeURIComponent(p.waText)}" target="_blank" rel="noopener noreferrer" onclick="window.supraTrackWa && window.supraTrackWa('seo_${esc(p.slug)}')">Cotizar por WhatsApp</a>
         <a class="btn-secondary" href="../#contacto">Contactar a planta León</a>
       </div>
 
@@ -563,7 +575,7 @@ ${faqsHtml}
         <a href="../guia-nom-113/">Guía NOM-113</a>
         <a href="../privacidad/">Aviso de Privacidad</a>
         <a href="mailto:info@supra.shoes">info@supra.shoes</a>
-        <a href="https://wa.me/524772169531" target="_blank" rel="noopener noreferrer">WhatsApp Ventas</a>
+        <a href="https://wa.me/524772169531?text=${encodeURIComponent(p.waText)}" target="_blank" rel="noopener noreferrer" onclick="window.supraTrackWa && window.supraTrackWa('seo_${esc(p.slug)}_footer')">WhatsApp Ventas</a>
       </div>
     </div>
   </footer>
@@ -887,6 +899,7 @@ ${ANALYTICS_SNIPPET}
       </p>
       <div class="cta-row">
         <a class="btn-primary" href="../#catalogo">Explorar catálogo paramétrico (47 + 3) →</a>
+        <a class="btn-secondary" href="https://wa.me/524772169531?text=${encodeURIComponent('Hola SUPRA, necesito asesoría técnica NOM-113-STPS-2009 y expediente NYCE/ISO para auditoría en mi planta.')}" target="_blank" rel="noopener noreferrer" onclick="window.supraTrackWa && window.supraTrackWa('seo_guia_nom_113')">Consultar por WhatsApp</a>
         <a class="btn-secondary" href="../#contacto">Solicitar expediente EH&amp;S a planta León</a>
       </div>
 
@@ -1039,7 +1052,7 @@ ${faqsHtml}
         <a href="../calzado-logistica/">Logística</a>
         <a href="../privacidad/">Aviso de Privacidad</a>
         <a href="mailto:info@supra.shoes">info@supra.shoes</a>
-        <a href="https://wa.me/524772169531" target="_blank" rel="noopener noreferrer">WhatsApp Ventas</a>
+        <a href="https://wa.me/524772169531?text=${encodeURIComponent('Hola SUPRA, necesito asesoría técnica NOM-113-STPS-2009 y expediente NYCE/ISO para auditoría en mi planta.')}" target="_blank" rel="noopener noreferrer" onclick="window.supraTrackWa && window.supraTrackWa('seo_guia_nom_113_footer')">WhatsApp Ventas</a>
       </div>
     </div>
   </footer>
@@ -1105,8 +1118,7 @@ console.log(`Synced Product JSON-LD (${catalog.length} products, norm-free per C
 const sitemapUrls = [
   { loc: `${BASE_URL}/`, priority: '1.0', changefreq: 'weekly' },
   { loc: `${BASE_URL}/guia-nom-113/`, priority: '0.95', changefreq: 'monthly' },
-  ...PAGES.map((p) => ({ loc: `${BASE_URL}/${p.slug}/`, priority: '0.9', changefreq: 'weekly' })),
-  { loc: `${BASE_URL}/privacidad/`, priority: '0.3', changefreq: 'yearly' }
+  ...PAGES.map((p) => ({ loc: `${BASE_URL}/${p.slug}/`, priority: '0.9', changefreq: 'weekly' }))
 ];
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>

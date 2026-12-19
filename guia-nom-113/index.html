@@ -32,8 +32,8 @@
       "headline": "Guía NOM-113-STPS-2009: Dieléctrico vs ESD vs Fundición para auditorías STPS",
       "description": "Tabla comparativa para auditorías STPS y comités de EH&S en México: diferencias entre calzado dieléctrico (11–18 kV), antiestático ESD (100 kΩ–1,000 MΩ) y botín fundidor con suela de hule 30% acrilonitrilo.",
       "inLanguage": "es-MX",
-      "datePublished": "2026-12-15",
-      "dateModified": "2026-12-15",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
       "author": {
         "@id": "https://supra.shoes/#organization"
       },
@@ -133,6 +133,13 @@
     window.SUPRA_CLARITY_ID = 'zs38az1120';
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
+    window.supraTrackWa = function (ctaLocation) {
+      try {
+        if (typeof gtag === 'function') {
+          gtag('event', 'wa_click', { target: 'jorge', cta_location: String(ctaLocation || 'seo') });
+        }
+      } catch (_) {}
+    };
     (function () {
       const isLocal = window.location.protocol === 'file:'
         || window.location.hostname === 'localhost'
@@ -356,6 +363,7 @@
       </p>
       <div class="cta-row">
         <a class="btn-primary" href="../#catalogo">Explorar catálogo paramétrico (47 + 3) →</a>
+        <a class="btn-secondary" href="https://wa.me/524772169531?text=Hola%20SUPRA%2C%20necesito%20asesor%C3%ADa%20t%C3%A9cnica%20NOM-113-STPS-2009%20y%20expediente%20NYCE%2FISO%20para%20auditor%C3%ADa%20en%20mi%20planta." target="_blank" rel="noopener noreferrer" onclick="window.supraTrackWa && window.supraTrackWa('seo_guia_nom_113')">Consultar por WhatsApp</a>
         <a class="btn-secondary" href="../#contacto">Solicitar expediente EH&amp;S a planta León</a>
       </div>
 
@@ -527,7 +535,7 @@
         <a href="../calzado-logistica/">Logística</a>
         <a href="../privacidad/">Aviso de Privacidad</a>
         <a href="mailto:info@supra.shoes">info@supra.shoes</a>
-        <a href="https://wa.me/524772169531" target="_blank" rel="noopener noreferrer">WhatsApp Ventas</a>
+        <a href="https://wa.me/524772169531?text=Hola%20SUPRA%2C%20necesito%20asesor%C3%ADa%20t%C3%A9cnica%20NOM-113-STPS-2009%20y%20expediente%20NYCE%2FISO%20para%20auditor%C3%ADa%20en%20mi%20planta." target="_blank" rel="noopener noreferrer" onclick="window.supraTrackWa && window.supraTrackWa('seo_guia_nom_113_footer')">WhatsApp Ventas</a>
       </div>
     </div>
   </footer>

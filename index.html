@@ -2372,10 +2372,10 @@
   </footer>
 
   <!-- Floating Comparison Bar -->
-  <div id="compare-bar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 rounded-lg border border-white/20 bg-[#111114]/95 backdrop-blur-lg shadow-2xl px-5 py-3 flex items-center gap-4 meta-sm">
-    <span class="text-[#d4d4d8]"><strong id="compare-count" class="text-white">0</strong>/3 modelos seleccionados</span>
-    <button id="open-compare-btn" type="button" class="btn-primary px-4 py-1.5 rounded meta-sm font-semibold border-0 cursor-pointer">Comparar</button>
-    <button id="clear-compare-btn" type="button" class="text-[#a1a1aa] hover:text-white bg-transparent border-0 cursor-pointer">Limpiar</button>
+  <div id="compare-bar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 rounded-lg border border-white/20 bg-[#111114]/95 backdrop-blur-lg shadow-2xl px-4 py-3 flex items-center gap-3 meta-sm" style="max-width:calc(100vw - 1.5rem);">
+    <button id="compare-count-btn" type="button" class="text-[#d4d4d8] hover:text-white bg-transparent border-0 p-0 cursor-pointer text-left"><strong id="compare-count" class="text-white">0</strong>/3 modelos seleccionados</button>
+    <button id="open-compare-btn" type="button" class="btn-primary px-4 py-1.5 rounded meta-sm font-semibold border-0 cursor-pointer shrink-0">Comparar</button>
+    <button id="clear-compare-btn" type="button" class="text-[#a1a1aa] hover:text-white bg-transparent border-0 cursor-pointer shrink-0">Limpiar</button>
   </div>
 
   <!-- Product Detail Modal -->
@@ -2461,6 +2461,11 @@
               <div class="text-[#a1a1aa]">Resumen actual</div>
               <div id="rfq-formal-summary" class="font-semibold text-white">0 modelos · 0 pares</div>
             </div>
+          </div>
+
+          <div class="rounded border border-white/15 bg-[#09090b] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-[#d4d4d8]">¿Cotizas desde celular o prefieres vía rápida?</span>
+            <button id="rfq-wa-fast" type="button" class="font-semibold text-white hover:text-[#ed1c24] underline underline-offset-4 bg-transparent border-0 p-0 cursor-pointer">Enviar resumen por WhatsApp →</button>
           </div>
 
           <div class="space-y-4">
@@ -3291,9 +3296,14 @@
         window.location.href = `mailto:info@supra.shoes?subject=${subject}&body=${encodeURIComponent(buildFormalEmailBody())}`;
       }
 
-      function openWaJorge() {
-        if (typeof window.supraTrack === 'function') window.supraTrack('wa_click', { target: 'jorge', cta_location: 'rfq' });
+      function openWaJorge(ctaLocation) {
+        const loc = typeof ctaLocation === 'string' ? ctaLocation : 'rfq';
+        if (typeof window.supraTrack === 'function') window.supraTrack('wa_click', { target: 'jorge', cta_location: loc });
         window.open(`https://wa.me/524772169531?text=${encodeURIComponent(buildFormalEmailBody())}`, '_blank', 'noopener,noreferrer');
+      }
+
+      if (el('rfq-wa-fast')) {
+        el('rfq-wa-fast').addEventListener('click', () => openWaJorge('rfq_top'));
       }
 
       function openWaVicente() {
@@ -4041,6 +4051,7 @@
       el('clear-compare-btn').addEventListener('click', clearCompare);
       el('dock-clear-btn').addEventListener('click', clearCompare);
       el('open-compare-btn').addEventListener('click', openCompareModal);
+      if (el('compare-count-btn')) el('compare-count-btn').addEventListener('click', openCompareModal);
       el('dock-compare-btn').addEventListener('click', openCompareModal);
       el('close-compare-modal').addEventListener('click', closeCompareModal);
       el('compare-modal').addEventListener('click', (e) => { if (e.target === el('compare-modal')) closeCompareModal(); });
@@ -4129,8 +4140,9 @@
                 `).join('')}
               </dl>
 
-              <div class="flex flex-wrap items-center gap-4 pt-1">
+              <div class="flex flex-wrap items-center gap-3 pt-1">
                 <button id="modal-add-rfq" type="button" class="btn-primary px-6 py-3 rounded meta-sm font-semibold border-0 cursor-pointer">Agregar a cotización</button>
+                <a id="modal-wa-cta" href="https://wa.me/524772169531?text=${encodeURIComponent(`Hola SUPRA, quiero cotizar el modelo ${item.model} (${item.protectionLabel}, ${isStock ? 'Stock en planta' : 'Sobre pedido'}).`)}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded border border-white/20 hover:border-white/40 text-white meta-sm font-semibold no-underline transition-colors">Cotizar por WhatsApp</a>
                 <button id="modal-download-pdf" type="button" class="meta-sm font-semibold text-white hover:text-[#ed1c24] underline underline-offset-4 bg-transparent border-0 p-0 cursor-pointer transition-colors">Descargar ficha técnica PDF</button>
               </div>
             </div>
@@ -4160,6 +4172,11 @@
           };
         });
         el('modal-add-rfq').onclick = () => { closeProductModal(); addToCart(item, 0, '', null, true); };
+        if (el('modal-wa-cta')) {
+          el('modal-wa-cta').onclick = () => {
+            if (typeof window.supraTrack === 'function') window.supraTrack('wa_click', { target: 'jorge', cta_location: 'product_modal', model: item.model });
+          };
+        }
         el('modal-download-pdf').onclick = () => generateProductPDF(item);
       }
 
