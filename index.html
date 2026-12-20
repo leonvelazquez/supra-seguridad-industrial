@@ -1585,10 +1585,10 @@
           <span class="hero-trust-pill"><span class="hero-trust-dot" aria-hidden="true"></span>ISO 9001:2015 · A501QA25-SGC-0805</span>
           <span class="hero-trust-pill"><span class="hero-trust-dot" aria-hidden="true"></span>Fabricante directo · León, Gto.</span>
         </div>
-        <div class="hero-brands" style="display:flex;gap:24px;align-items:center;justify-content:center;width:100%;margin-top:14px">
+        <div class="hero-brands" style="display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:center;width:100%;margin-top:14px">
           <span style="color:#a1a1aa;font-size:12px;letter-spacing:.14em;text-transform:uppercase">Nuestras marcas</span>
-          <img src="assets/brand_workmastin.png" alt="Workmastin" width="396" height="282" style="height:56px;width:auto">
-          <img src="assets/brand_borsoni_blanco.png" alt="Borsoni" width="398" height="172" style="height:46px;width:auto">
+          <img src="assets/brand_workmastin.png" alt="Workmastin" width="396" height="282" decoding="async" style="height:52px;width:auto">
+          <img src="assets/brand_borsoni_blanco.png" alt="Borsoni" width="398" height="172" decoding="async" style="height:42px;width:auto">
         </div>
       </div>
 
@@ -4081,7 +4081,12 @@
           renderCatalog();
         });
       });
-      el('catalog-search').addEventListener('input', (e) => { state.search = e.target.value; renderCatalog(); });
+      let searchDebounceTimer = null;
+      el('catalog-search').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(() => renderCatalog(), 120);
+      });
       el('protection-filter').addEventListener('change', (e) => { state.protection = e.target.value; renderCatalog(); });
       el('style-filter').addEventListener('change', (e) => { state.style = e.target.value; renderCatalog(); });
       el('brand-filter').addEventListener('change', (e) => { state.brand = e.target.value; renderCatalog(); });
@@ -4299,7 +4304,12 @@
         el('cmdk-results').querySelectorAll('[data-cmdk-corp]').forEach((b) => { b.onclick = () => { closeCmdK(); navigateToCorporateItem(b.dataset.cmdkCorp); }; });
       }
       el('open-cmdk-btn').addEventListener('click', openCmdK);
-      el('cmdk-input').addEventListener('input', (e) => renderCmdK(e.target.value));
+      let cmdkDebounceTimer = null;
+      el('cmdk-input').addEventListener('input', (e) => {
+        const val = e.target.value;
+        clearTimeout(cmdkDebounceTimer);
+        cmdkDebounceTimer = setTimeout(() => renderCmdK(val), 80);
+      });
       el('cmdk-modal').addEventListener('click', (e) => { if (e.target === el('cmdk-modal')) closeCmdK(); });
 
       document.addEventListener('keydown', (e) => {
@@ -4342,14 +4352,15 @@
         anchor.addEventListener('click', (e) => {
           const id = (anchor.getAttribute('href') || '').slice(1);
           if (!id) return;
+          if (anchor.dataset.switchTab) setDivisionTab(anchor.dataset.switchTab);
           const target = el(id);
           if (!target) return;
           e.preventDefault();
-          if (anchor.dataset.switchTab) setDivisionTab(anchor.dataset.switchTab);
           if (id === 'inicio') {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           } else {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const targetTop = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 84);
+            window.scrollTo({ top: targetTop, behavior: 'smooth' });
           }
           if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
         });
