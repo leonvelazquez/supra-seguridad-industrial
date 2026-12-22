@@ -163,7 +163,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" /></noscript>
 
   <link rel="stylesheet" href="assets/tailwind.min.css?v=20261215" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <!-- jsPDF se carga bajo demanda (ensureJsPdf) para no penalizar LCP/INP en la carga inicial móvil -->
   <script src="catalog-data.js?v=20261215b" defer></script>
   <!-- Google Analytics 4 (SUPRA Seguridad Industrial) -->
   <script>
@@ -207,6 +207,12 @@
           safeParams.cta_location = safeParams.cta_location || safeParams.source;
           delete safeParams.source;
         }
+        ['medium', 'campaign', 'term', 'content'].forEach(function (reserved) {
+          if (Object.prototype.hasOwnProperty.call(safeParams, reserved)) {
+            safeParams['supra_' + reserved] = safeParams['supra_' + reserved] || safeParams[reserved];
+            delete safeParams[reserved];
+          }
+        });
         if (typeof gtag === 'function' && window.SUPRA_GA4_ID && window.location.protocol !== 'file:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
           gtag('event', eventName, safeParams);
         }
@@ -1549,7 +1555,7 @@
       alt="Modelo oficial tiB-pu de Workmastin (SUPRA Seguridad Industrial) sobre piso de taller industrial"
       width="1344" height="756"
       fetchpriority="high"
-      decoding="async"
+      decoding="sync"
       class="absolute inset-0 w-full h-full object-cover object-[50%_72%] sm:object-[50%_62%] pointer-events-none select-none"
     /></picture>
     <div
@@ -3015,7 +3021,7 @@
         }
       });
 
-      function openRfqDrawer(tab = 'matrix') { renderRfqMatrix(); switchRfqTab(tab); openDialog(el('rfq-drawer')); prefetchRfqToken(); if (typeof window.supraTrack === 'function') window.supraTrack('rfq_open', { tab, models_count: state.cart.length }); }
+      function openRfqDrawer(tab = 'matrix') { renderRfqMatrix(); switchRfqTab(tab); openDialog(el('rfq-drawer')); prefetchRfqToken(); ensureJsPdf().catch(() => {}); if (typeof window.supraTrack === 'function') window.supraTrack('rfq_open', { tab, models_count: state.cart.length }); }
       function closeRfqDrawer() { closeDialog(el('rfq-drawer')); }
       el('open-rfq-btn').addEventListener('click', () => openRfqDrawer('matrix'));
       el('close-rfq-btn').addEventListener('click', closeRfqDrawer);
@@ -3117,6 +3123,21 @@
         return cachedPdfLogo;
       }
 
+      let jsPdfLoadPromise = null;
+      function ensureJsPdf() {
+        if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+        if (jsPdfLoadPromise) return jsPdfLoadPromise;
+        jsPdfLoadPromise = new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+          s.async = true;
+          s.onload = () => (window.jspdf && window.jspdf.jsPDF ? resolve(window.jspdf.jsPDF) : reject(new Error('jsPDF no disponible')));
+          s.onerror = () => { jsPdfLoadPromise = null; reject(new Error('Error al cargar jsPDF')); };
+          document.head.appendChild(s);
+        });
+        return jsPdfLoadPromise;
+      }
+
       function drawOfficialPdfHeader(doc, subtitleRight, logoDataUrl) {
         doc.setFillColor(9, 9, 11); doc.rect(0, 0, 216, 30, 'F');
         doc.setFillColor(237, 28, 36); doc.rect(0, 30, 216, 1.8, 'F');
@@ -3129,8 +3150,14 @@
 
       async function generateProductPDF(item, customSpecs = null) {
         if (typeof window.supraTrack === 'function') window.supraTrack('tds_download', { model: item.model, brand: item.brand });
-        if (!window.jspdf || !window.jspdf.jsPDF) { showToast('Cargando generador PDF...'); return; }
-        const { jsPDF } = window.jspdf;
+        let jsPDF;
+        try {
+          if (!window.jspdf || !window.jspdf.jsPDF) showToast('Cargando generador PDF...');
+          jsPDF = await ensureJsPdf();
+        } catch (_) {
+          showToast('No se pudo cargar el generador PDF. Intenta de nuevo.');
+          return;
+        }
         const doc = new jsPDF({ unit: 'mm', format: 'letter' });
         const logoDataUrl = await getPdfLogoDataUrl();
         drawOfficialPdfHeader(doc, 'FICHA TÉCNICA OFICIAL', logoDataUrl);
@@ -3177,8 +3204,14 @@
       }
 
       async function generateFormalRfqPDF() {
-        if (!window.jspdf || !window.jspdf.jsPDF) { showToast('Cargando generador PDF...'); return; }
-        const { jsPDF } = window.jspdf;
+        let jsPDF;
+        try {
+          if (!window.jspdf || !window.jspdf.jsPDF) showToast('Cargando generador PDF...');
+          jsPDF = await ensureJsPdf();
+        } catch (_) {
+          showToast('No se pudo cargar el generador PDF. Intenta de nuevo.');
+          return;
+        }
         const doc = new jsPDF({ unit: 'mm', format: 'letter' });
         const logoDataUrl = await getPdfLogoDataUrl();
         drawOfficialPdfHeader(doc, `SOLICITUD DE COTIZACIÓN · ${state.folio || 'BORRADOR (sin folio)'}`, logoDataUrl);
@@ -4115,6 +4148,7 @@
       function openProductModal(modelId) {
         const item = CATALOG.find((x) => x.id === modelId);
         if (!item) return;
+        ensureJsPdf().catch(() => {});
         history.replaceState(null, '', `#modelo=${item.id}`);
         const isStock = item.availability === 'stock';
         const specEntries = Object.entries(item.specs || {});
