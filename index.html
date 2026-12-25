@@ -164,7 +164,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" /></noscript>
 
-  <link rel="stylesheet" href="assets/tailwind.min.css?v=20261215" />
+  <link rel="stylesheet" href="assets/tailwind.min.css?v=20261224" />
   <!-- jsPDF se carga bajo demanda (ensureJsPdf) para no penalizar LCP/INP en la carga inicial móvil -->
   <script src="catalog-data.js?v=20261215b" defer></script>
   <!-- Google Analytics 4 (SUPRA Seguridad Industrial) -->
@@ -2151,41 +2151,32 @@
         </div>
       </div>
 
-      <!-- Field Demonstrations (Original Client Videos with Safari Posters) -->
+      <!-- Field Demonstrations (Official Edited PANTHER-PUPU Videos with Safari Posters) -->
       <div class="pt-14">
         <div class="max-w-2xl space-y-2 mb-8">
           <h3 class="text-xl font-bold text-white m-0">Pruebas visuales de campo</h3>
           <p class="body-copy m-0">
-            Demostraciones reales con casco de policarbonato. Material complementario que no sustituye los informes calibrados de laboratorio NOM-113-STPS-2009.
+            Demostraciones reales con casco de policarbonato en modelo PANTHER-PUPU. Material complementario que no sustituye los informes calibrados de laboratorio NOM-113-STPS-2009.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-2xl">
           <figure class="m-0 space-y-3">
-            <video src="test_auto.mp4" poster="poster_auto.jpg" controls muted playsinline preload="none" class="w-full aspect-[4/5] object-cover rounded-lg bg-black">
-              <track kind="captions" srclang="es" label="Español" src="assets/test_auto.vtt" default />
+            <video src="test_auto.mp4?v=20261224" poster="poster_auto.jpg?v=20261224" controls playsinline preload="none" class="w-full aspect-[9/16] object-cover rounded-lg bg-black">
+              <track kind="captions" srclang="es" label="Español" src="assets/test_auto.vtt?v=20261224" default />
             </video>
             <figcaption>
-              <div class="font-semibold text-white meta-sm">Compresión vehicular</div>
-              <p class="meta-sm text-[#a1a1aa] m-0">Paso vehicular sobre puntera de policarbonato.</p>
+              <div class="font-semibold text-white meta-sm">Compresión vehicular (PANTHER-PUPU)</div>
+              <p class="meta-sm text-[#a1a1aa] m-0">Paso de vehículo sobre puntera de policarbonato dieléctrica hasta 18,000 V.</p>
             </figcaption>
           </figure>
           <figure class="m-0 space-y-3">
-            <video src="test_tabique.mp4" poster="poster_tabique.jpg" controls muted playsinline preload="none" class="w-full aspect-[4/5] object-cover rounded-lg bg-black">
-              <track kind="captions" srclang="es" label="Español" src="assets/test_tabique.vtt" default />
+            <video src="test_impacto.mp4?v=20261224" poster="poster_impacto.jpg?v=20261224" controls playsinline preload="none" class="w-full aspect-[9/16] object-cover rounded-lg bg-black">
+              <track kind="captions" srclang="es" label="Español" src="assets/test_impacto.vtt?v=20261224" default />
             </video>
             <figcaption>
-              <div class="font-semibold text-white meta-sm">Impacto sobre tabique</div>
-              <p class="meta-sm text-[#a1a1aa] m-0">Integridad del casco frente a fractura de tabique.</p>
-            </figcaption>
-          </figure>
-          <figure class="m-0 space-y-3">
-            <video src="test_block.mp4" poster="poster_block.jpg" controls muted playsinline preload="none" class="w-full aspect-[4/5] object-cover rounded-lg bg-black">
-              <track kind="captions" srclang="es" label="Español" src="assets/test_block.vtt" default />
-            </video>
-            <figcaption>
-              <div class="font-semibold text-white meta-sm">Impacto sobre block sólido</div>
-              <p class="meta-sm text-[#a1a1aa] m-0">Resistencia estructural de suela y casco protector.</p>
+              <div class="font-semibold text-white meta-sm">Impacto extremo: tabique y block (PANTHER-PUPU)</div>
+              <p class="meta-sm text-[#a1a1aa] m-0">Resistencia de casco de policarbonato y suela PU/PU doble densidad.</p>
             </figcaption>
           </figure>
         </div>
