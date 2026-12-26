@@ -20,7 +20,7 @@ const ANALYTICS_SNIPPET = `  <!-- Google Analytics 4 + Microsoft Clarity (SUPRA 
     window.supraTrackWa = function (ctaLocation) {
       try {
         if (typeof gtag === 'function') {
-          gtag('event', 'wa_click', { target: 'jorge', cta_location: String(ctaLocation || 'seo') });
+          gtag('event', 'wa_click', { target: 'ventas_b2b', cta_location: String(ctaLocation || 'seo') });
         }
       } catch (_) {}
     };

@@ -2555,8 +2555,8 @@
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
               <span class="text-xs text-[#a1a1aa]">El respaldo en PDF se descarga al enviar.</span>
               <div class="flex gap-4">
-                <button id="rfq-wa-jorge" type="button" class="text-[#a1a1aa] hover:text-white bg-transparent border-0 p-0 cursor-pointer">WhatsApp Ventas B2B</button>
-                <button id="rfq-wa-vicente" type="button" class="text-[#a1a1aa] hover:text-white bg-transparent border-0 p-0 cursor-pointer">WhatsApp Clientes</button>
+                <button id="rfq-wa-ventas" type="button" class="text-[#a1a1aa] hover:text-white bg-transparent border-0 p-0 cursor-pointer">WhatsApp Ventas B2B</button>
+                <button id="rfq-wa-clientes" type="button" class="text-[#a1a1aa] hover:text-white bg-transparent border-0 p-0 cursor-pointer">WhatsApp Clientes</button>
               </div>
             </div>
           </div>
@@ -2583,10 +2583,10 @@
             <div class="font-semibold text-white">¿Requieres atención inmediata?</div>
             <p class="text-[#a1a1aa] m-0">Puedes dar seguimiento directo por WhatsApp con el folio y tu matriz de tallas ya prellenados:</p>
             <div class="flex flex-col sm:flex-row gap-3">
-              <button id="rfq-confirm-wa-jorge" type="button" class="flex-1 px-4 py-2.5 rounded bg-emerald-700 hover:bg-emerald-600 text-white font-semibold border-0 cursor-pointer">
+              <button id="rfq-confirm-wa-ventas" type="button" class="flex-1 px-4 py-2.5 rounded bg-emerald-700 hover:bg-emerald-600 text-white font-semibold border-0 cursor-pointer">
                 WhatsApp Ventas B2B
               </button>
-              <button id="rfq-confirm-wa-vicente" type="button" class="flex-1 px-4 py-2.5 rounded border border-white/20 bg-transparent hover:border-white/40 text-white font-semibold cursor-pointer">
+              <button id="rfq-confirm-wa-clientes" type="button" class="flex-1 px-4 py-2.5 rounded border border-white/20 bg-transparent hover:border-white/40 text-white font-semibold cursor-pointer">
                 WhatsApp Atención a Clientes
               </button>
             </div>
@@ -3336,24 +3336,24 @@
         window.location.href = `mailto:info@supra.shoes?subject=${subject}&body=${encodeURIComponent(buildFormalEmailBody())}`;
       }
 
-      function openWaJorge(ctaLocation) {
+      function openWaVentas(ctaLocation) {
         const loc = typeof ctaLocation === 'string' ? ctaLocation : 'rfq';
-        if (typeof window.supraTrack === 'function') window.supraTrack('wa_click', { target: 'jorge', cta_location: loc });
+        if (typeof window.supraTrack === 'function') window.supraTrack('wa_click', { target: 'ventas_b2b', cta_location: loc });
         window.open(`https://wa.me/524772169531?text=${encodeURIComponent(buildFormalEmailBody())}`, '_blank', 'noopener,noreferrer');
       }
 
       if (el('rfq-wa-fast')) {
-        el('rfq-wa-fast').addEventListener('click', () => openWaJorge('rfq_top'));
+        el('rfq-wa-fast').addEventListener('click', () => openWaVentas('rfq_top'));
       }
 
-      function openWaVicente() {
-        if (typeof window.supraTrack === 'function') window.supraTrack('wa_click', { target: 'vicente', cta_location: 'rfq' });
+      function openWaClientes() {
+        if (typeof window.supraTrack === 'function') window.supraTrack('wa_click', { target: 'atencion_clientes', cta_location: 'rfq' });
         window.open(`https://wa.me/524772395338?text=${encodeURIComponent(buildFormalEmailBody())}`, '_blank', 'noopener,noreferrer');
       }
 
       if (el('hero-wa-cta')) {
         el('hero-wa-cta').addEventListener('click', () => {
-          if (typeof window.supraTrack === 'function') window.supraTrack('wa_click', { target: 'jorge', cta_location: 'hero' });
+          if (typeof window.supraTrack === 'function') window.supraTrack('wa_click', { target: 'ventas_b2b', cta_location: 'hero' });
         });
       }
 
@@ -3564,7 +3564,7 @@
           console.error('RFQ no confirmado:', err);
           const openWa = showRfqFailure(err);
           showToast('Solicitud NO registrada · usa WhatsApp o correo');
-          if (openWa) { try { openWaJorge(); } catch (waErr) { /* el panel ya muestra el botón */ } }
+          if (openWa) { try { openWaVentas(); } catch (waErr) { /* el panel ya muestra el botón */ } }
           submitBtn.disabled = false;
           submitBtn.textContent = originalLabel;
           return;
@@ -3588,11 +3588,11 @@
       el('rfq-confirm-pdf-btn').addEventListener('click', () => { tryGenerateRfqPdf(); showToast(`${state.folio || 'RFQ-BORRADOR'}.pdf descargado`); });
       el('rfq-confirm-edit-btn').addEventListener('click', resetRfqConfirmation);
       el('rfq-fallback-mailto').addEventListener('click', openFallbackMailto);
-      el('rfq-fallback-wa').addEventListener('click', openWaJorge);
-      el('rfq-wa-jorge').addEventListener('click', openWaJorge);
-      el('rfq-wa-vicente').addEventListener('click', openWaVicente);
-      el('rfq-confirm-wa-jorge').addEventListener('click', openWaJorge);
-      el('rfq-confirm-wa-vicente').addEventListener('click', openWaVicente);
+      el('rfq-fallback-wa').addEventListener('click', openWaVentas);
+      el('rfq-wa-ventas').addEventListener('click', openWaVentas);
+      el('rfq-wa-clientes').addEventListener('click', openWaClientes);
+      el('rfq-confirm-wa-ventas').addEventListener('click', openWaVentas);
+      el('rfq-confirm-wa-clientes').addEventListener('click', openWaClientes);
 
       el('request-weartrial-btn').addEventListener('click', () => {
         resetRfqConfirmation();
@@ -4220,7 +4220,7 @@
         el('modal-add-rfq').onclick = () => { closeProductModal(); addToCart(item, 0, '', null, true); };
         if (el('modal-wa-cta')) {
           el('modal-wa-cta').onclick = () => {
-            if (typeof window.supraTrack === 'function') window.supraTrack('wa_click', { target: 'jorge', cta_location: 'product_modal', model: item.model });
+            if (typeof window.supraTrack === 'function') window.supraTrack('wa_click', { target: 'ventas_b2b', cta_location: 'product_modal', model: item.model });
           };
         }
         el('modal-download-pdf').onclick = () => generateProductPDF(item);
